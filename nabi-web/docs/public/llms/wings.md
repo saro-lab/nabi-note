@@ -55,6 +55,9 @@ A footnote is a childless inline node between characters, for example `{ "w": "f
 | `h` | `headingWing` | `a.h`, integer 1..6 |
 | `align` | `alignWing` | `a.a`, `l|c|r` |
 | `dc` | `dropCapWing` | `a.dc`, numeric 1 |
+| `small` | `smallParagraphWing` | `a.small`, numeric 1 |
+
+The Small paragraph button in the heading group runs `toggleSmallParagraph()` on the current or selected text paragraphs. A mixed selection applies it to all eligible paragraphs. Repeating it clears the style. Headings and object wrappers are skipped. Enter continues the style in the new paragraph. Links and inline formatting stay editable. HTML uses `<p data-nabi-small>`, including the HTML fallback for Markdown. Editor and reader default to the table sans-serif stack (`--nabi-font`, falling back to `--nabi-font-fallback`). Inline typeface marks override it. Both use a font size of 0.875em, a line height of 1.45 and 0.25em of spacing between adjacent small paragraphs.
 
 H1 displays sequential numbers through CSS; H2 remains unnumbered. Optional `mountOutline()` from `nabi-note/viewer` builds the draggable H1/H2 outline from the body. Numbers are not stored in heading text or JSON.
 
@@ -260,7 +263,7 @@ The image button's default URL prompt can be replaced with host UI through `moun
 | `diff` | `diffWing` | `mountDiffWing` and toolbar `onHost` |
 | `clearFormat` | `clearFormatWing` | None |
 
-`clearFormat` removes built-in marks and the `h`, `a`, and `dc` paragraph attributes. It preserves object-wrapper alignment, attachment link shells, and table cell backgrounds. Pressing Escape twice within the surface double-key window invokes it.
+`clearFormat` removes built-in marks and the `h`, `a`, `dc`, and `small` paragraph attributes. It preserves object-wrapper alignment, attachment link shells, and table cell backgrounds. Pressing Escape twice within the surface double-key window invokes it.
 
 ## Picker behavior
 

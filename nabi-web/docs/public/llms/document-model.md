@@ -42,7 +42,7 @@ Every load and every successful command passes through the same normalization la
 - Inline terminals (the official `fn` footnote) stay between characters, lose children, and run their wing repair; a rejected one is removed. At the root they are wrapped in a paragraph like other inline content.
 - Wing repair hooks validate wing-specific values and structures.
 - Unregistered wrappers are removed, their children are normalized in place, and their attributes are discarded.
-- A text paragraph keeps only `h` 1..6, `a` `l|c|r`, and `dc` 1.
+- A text paragraph keeps only `h` 1..6, `a` `l|c|r`, `dc` 1, and `small` 1. Headings drop `small`.
 - A valid heading removes `a`; headings never retain paragraph alignment.
 - An object wrapper paragraph keeps only alignment, unless the object declares `noAlign`.
 - Boolean attributes declared by a wing keep numeric `1` only.

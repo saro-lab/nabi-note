@@ -97,7 +97,7 @@ Prompt actions, prompt context controls, and `PromptOptions` accept `submitOnOut
 - `mark`: inline wrapper around text/content.
 - `void`: block object with no children. A custom wing cannot declare an inline terminal; that capability is internal to the official `fn` footnote wing.
 - `container`: block object; declare `holds: 'blocks'|'inline'`.
-- `attr`: changes a paragraph attribute; current core keys are only `h`, `a`, and `dc`.
+- `attr`: changes a paragraph attribute; current core keys are `h`, `a`, `dc`, and `small`.
 - `tool`: creates no document node.
 - `parts` belongs only to a container. Every part needs a matching `partHtml`.
 - `singleParagraph` makes Enter insert a line rather than split structure.

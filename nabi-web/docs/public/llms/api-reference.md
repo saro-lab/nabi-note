@@ -344,7 +344,7 @@ Catalog exports:
 
 - marks: `boldWing`, `italicWing`, `underlineWing`, `strikeWing`, `superscriptWing`, `subscriptWing`, `simpleMarkWings`;
 - value marks: `typefaceWing`, `fontSizeWing`, `textColorWing`, `highlightWing`, `valueMarkWings`, `makeTypefaceWing`, `makeFontSizeWing`, `makeTextColorWing`, `makeHighlightWing`, and `TYPEFACES`, `FONT_SIZES`, `TEXT_COLORS`, `HIGHLIGHT_COLORS`;
-- inline/block: `linkWing`, `footnoteWing`, `headingWing`, `alignWing`, `dropCapWing`, `paragraphAttrWings`, `bulletListWing`, `orderedListWing`, `taskListWing`, `listWings`, `quoteWing`, `floatWing`, `FLOAT_WIDTHS`, `detailsWing`, `codeWing`, `dividerWing`, `tableWings`;
+- inline/block: `linkWing`, `footnoteWing`, `headingWing`, `alignWing`, `dropCapWing`, `smallParagraphWing`, `paragraphAttrWings`, `bulletListWing`, `orderedListWing`, `taskListWing`, `listWings`, `quoteWing`, `floatWing`, `FLOAT_WIDTHS`, `detailsWing`, `codeWing`, `dividerWing`, `tableWings`;
 - media/tools: `imageWing`, `youtubeWing`, `uploadWing`, `saveFileWing`, `openFileWing`, `localHistoryWing`, `diffWing`, `clearFormatWing`;
 - groups: `defaultWings`, `fileWings`;
 - picker: `wings`, `wingNames`.
