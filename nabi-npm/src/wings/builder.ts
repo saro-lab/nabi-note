@@ -15,7 +15,7 @@ import {
 } from './values/values.js';
 import { linkWing } from './link/link.js';
 import { footnoteWing } from './footnote/footnote.js';
-import { alignWing, dropCapWing, headingWing } from './attrs/attrs.js';
+import { alignWing, dropCapWing, headingWing, smallParagraphWing } from './attrs/attrs.js';
 import { bulletListWing, orderedListWing, taskListWing } from './list/list.js';
 import { quoteWing } from './quote/quote.js';
 import { floatWing } from './float/float.js';
@@ -53,6 +53,7 @@ const CATALOG = [
   { w: 'h', wing: headingWing },
   { w: 'align', wing: alignWing },
   { w: 'dc', wing: dropCapWing },
+  { w: 'small', wing: smallParagraphWing },
   { w: 'ul', wing: bulletListWing },
   { w: 'ol', wing: orderedListWing },
   { w: 'tl', wing: taskListWing },

@@ -57,6 +57,7 @@ const OFFICIAL_WINGS = new Set([
   'h',
   'align',
   'dc',
+  'small',
   'ul',
   'ol',
   'tl',
@@ -319,10 +320,10 @@ export function makeRegistry(wings: readonly Wing[], extra?: RegistryExtra): Reg
 
     if (wing.place === 'attr') {
       if (!wing.attrKey) fail(`"${wing.w}" 는 문단 속성 wing이지만 attrKey가 없습니다`);
-      // cocoon의 문단 화이트리스트(h·a·dc)가 곧 이 계약의 한계다 — 밖의 키는 어차피 걷힌다.
-      // cocoon's paragraph attribute whitelist (h, a, dc) is this contract's actual limit; a key outside it gets stripped anyway.
-      if (!['h', 'a', 'dc'].includes(wing.attrKey)) {
-        fail(`"${wing.w}" 의 attrKey "${wing.attrKey}" 는 허용된 문단 속성(h·a·dc)에 포함되지 않습니다`);
+      // cocoon의 문단 화이트리스트(h·a·dc·small)가 곧 이 계약의 한계다 — 밖의 키는 어차피 걷힌다.
+      // cocoon's paragraph attribute whitelist (h, a, dc, small) is this contract's actual limit; a key outside it gets stripped anyway.
+      if (!['h', 'a', 'dc', 'small'].includes(wing.attrKey)) {
+        fail(`"${wing.w}" 의 attrKey "${wing.attrKey}" 는 허용된 문단 속성(h·a·dc·small)에 포함되지 않습니다`);
       }
     }
 

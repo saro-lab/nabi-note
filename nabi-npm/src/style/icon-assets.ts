@@ -11,6 +11,10 @@ export const ICON_ASSETS: Readonly<Record<string, readonly [string, string]>> = 
     new URL('./icons/attrs-dropcap.svg?no-inline', import.meta.url).href,
     new URL('./icons/attrs-dropcap-dark.svg?no-inline', import.meta.url).href,
   ],
+  'attrs-small': [
+    new URL('./icons/attrs-small.svg?no-inline', import.meta.url).href,
+    new URL('./icons/attrs-small-dark.svg?no-inline', import.meta.url).href,
+  ],
   'attrs-heading': [
     new URL('./icons/attrs-heading.svg?no-inline', import.meta.url).href,
     new URL('./icons/attrs-heading-dark.svg?no-inline', import.meta.url).href,

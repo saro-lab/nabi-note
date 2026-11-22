@@ -1,5 +1,5 @@
-// 서식 지우기 clearFormat — 마크 전부(b·i·u·s·sub·sup·hl·tc·fs·tf·a)와 문단 속성 전부(h·a·dc)를 한 번에 걷는다.
-// clearFormat wipes every mark (b/i/u/s/sub/sup/hl/tc/fs/tf/a) and every paragraph attr (h/a/dc) in one pass.
+// 서식 지우기 clearFormat — 마크 전부(b·i·u·s·sub·sup·hl·tc·fs·tf·a)와 문단 속성 전부(h·a·dc·small)를 한 번에 걷는다.
+// clearFormat wipes every mark (b/i/u/s/sub/sup/hl/tc/fs/tf/a) and every paragraph attr (h/a/dc/small) in one pass.
 //
 // 예외 둘 — 래퍼문단의 정렬은 물건이 서는 자리라 남기고, 첨부 링크(`a`+`file`)는 벗기면 되살릴 수 없어 남긴다.
 // Two exceptions: a wrapper paragraph's align describes placement (kept), and an attachment link (`a`+`file`) would go dead if stripped (kept).
@@ -44,9 +44,7 @@ const CLEAR_ICON = 'clear-format-clear';
 
 export const CLEARED_MARKS: readonly string[] = ['b', 'i', 'u', 's', 'sub', 'sup', 'hl', 'tc', 'fs', 'tf', 'a'];
 
-// 문단 속성은 이 셋뿐이다.
-// These three are the only paragraph attrs that exist.
-export const CLEARED_ATTRS: readonly string[] = ['h', 'a', 'dc'];
+export const CLEARED_ATTRS: readonly string[] = ['h', 'a', 'dc', 'small'];
 
 // 벗길 수 있는 마크인가 — 첨부 링크만 불가침이다.
 // Whether a mark may be stripped — an attachment link is the one exception.

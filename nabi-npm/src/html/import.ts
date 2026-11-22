@@ -230,6 +230,7 @@ function paragraphOf(el: ParseElement, cx: Cx): ElementNode {
   if (level) a['h'] = Number(level[1]);
   const align = el.attrs['data-nabi-align'];
   if (align === 'l' || align === 'c' || align === 'r') a['a'] = align;
+  if (el.tag === 'p' && 'data-nabi-small' in el.attrs) a['small'] = 1;
   if ('data-nabi-dropcap' in el.attrs) a['dc'] = 1;
   return node(P, a, dressMoved(el, dropFiller(inline(el, cx))));
 }

@@ -150,3 +150,43 @@ test('code, tables, and details keep compact defaults in editor and reader', asy
     }
   }
 });
+
+test('small paragraph button formats source links in both editor and reader', async ({ page }) => {
+  await page.evaluate(() => {
+    const nabi = (globalThis as unknown as { nabi: Nabi }).nabi;
+    nabi.setHtml(
+      '<h2>Sources</h2><p><a href="https://example.com/ref">A long source title</a></p><p><span data-nabi-typeface="serif">Second source</span></p>',
+    );
+    nabi.select({ anchor: { path: [0], offset: 0 }, focus: { path: [2], offset: 6 } });
+  });
+  const button = page.locator('#toolbar [data-name="small"]');
+  await button.click();
+  await page.evaluate(() => {
+    const nabi = (globalThis as unknown as { nabi: Nabi }).nabi;
+    const reader = document.createElement('article');
+    reader.id = 'sources-reader';
+    reader.className = 'nabi-content';
+    reader.innerHTML = nabi.getHtml();
+    document.body.append(reader);
+    for (const root of [reader, document.querySelector<HTMLElement>('#content')!]) {
+      root.style.cssText = 'font: 16px monospace; --nabi-font: Arial, sans-serif; --nabi-font-serif: Georgia, serif';
+    }
+  });
+  for (const root of ['#content', '#sources-reader']) {
+    const sources = page.locator(root + ' > p[data-nabi-small]');
+    await expect(sources).toHaveCount(2);
+    await expect(sources.first()).toHaveCSS('font-family', 'Arial, sans-serif');
+    await expect(sources.first().locator('a')).toHaveCSS('font-family', 'Arial, sans-serif');
+    await expect(sources.last().locator('span')).toHaveCSS('font-family', 'Georgia, serif');
+    await expect(sources.first()).toHaveCSS('font-size', '14px');
+    const lineHeight = await sources.first().evaluate((p) => parseFloat(getComputedStyle(p).lineHeight));
+    expect(lineHeight).toBeCloseTo(20.3, 2);
+    await expect(sources.first()).toHaveCSS('padding-block-end', '3.5px');
+    await expect(sources.last()).toHaveCSS('padding-block-end', '0px');
+    await expect(sources.first().locator('a')).toHaveAttribute('href', 'https://example.com/ref');
+    await expect(page.locator(root + ' > h2')).not.toHaveAttribute('data-nabi-small', '');
+  }
+  await button.click();
+  await expect(page.locator('#content [data-nabi-small]')).toHaveCount(0);
+  await expect(page.locator('#content > p').first()).toHaveCSS('font-family', 'monospace');
+});

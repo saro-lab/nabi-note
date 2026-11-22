@@ -507,7 +507,7 @@ ok(
 }
 
 const CLOSED_KEYS: Readonly<Record<string, readonly string[]>> = {
-  p: ['h', 'a', 'dc'],
+  p: ['h', 'a', 'dc', 'small'],
   br: [],
   b: [],
   i: [],

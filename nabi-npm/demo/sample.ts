@@ -100,7 +100,15 @@ export const SAMPLE: unknown[] = [
   { w: 'p', ch: [{ w: 'quote', ch: [{ w: 'p', ch: ['Quote — typing "> " makes one.'] }] }] },
   {
     w: 'p',
-    ch: [{ w: 'details', ch: [{ w: 'summary', ch: ['Details summary'] }, { w: 'p', ch: ['Folded away.'] }] }],
+    ch: [
+      {
+        w: 'details',
+        ch: [
+          { w: 'summary', ch: ['Details summary'] },
+          { w: 'p', ch: ['Folded away.'] },
+        ],
+      },
+    ],
   },
   { w: 'p', ch: [{ w: 'code', a: { lang: 'ts' }, ch: ['const nabi = createNabiWith(defaultWings);'] }] },
 
@@ -147,4 +155,21 @@ export const SAMPLE: unknown[] = [
     ch: [{ w: 'img', a: { src: 'https://nabi.saro.me/logo/nabi-mark-demo.svg', alt: 'NABI NOTE', w: '60' }, ch: [] }],
   },
   { w: 'p', a: { a: 'c' }, ch: [{ w: 'youtube', a: { v: '6j-gQmaZ9Zk', w: '60' }, ch: [] }] },
+  { w: 'p', a: { h: 2 }, ch: ['Sources and further reading'] },
+  {
+    w: 'p',
+    a: { small: 1 },
+    ch: [{ w: 'a', a: { href: 'https://www.woolmark.com/care/' }, ch: ['Woolmark — Wool Washing & Wool Care'] }],
+  },
+  {
+    w: 'p',
+    a: { small: 1 },
+    ch: [
+      {
+        w: 'a',
+        a: { href: 'https://propercloth.com/reference/what-makes-a-fabric-wrinkle-resistant/' },
+        ch: ['Proper Cloth — What Makes a Fabric Wrinkle Resistant?'],
+      },
+    ],
+  },
 ];

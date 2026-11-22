@@ -255,7 +255,7 @@ function runTool(tool: LabTool): void {
     render();
     top.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true });
   } else if (
-    ['b', 'i', 'u', 's', 'sup', 'sub', 'align', 'ul', 'ol', 'tl', 'dc', 'clearFormat'].includes(tool.wing) ||
+    ['b', 'i', 'u', 's', 'sup', 'sub', 'align', 'ul', 'ol', 'tl', 'dc', 'small', 'clearFormat'].includes(tool.wing) ||
     (tool.id.startsWith('context:') &&
       !['fs', 'img', 'youtube', 'a', 'tc', 'hl'].includes(tool.wing) &&
       tool.id !== 'context:code:lang')

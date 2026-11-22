@@ -45,6 +45,7 @@ const EXPECTED_WINGS = [
   'h',
   'align',
   'dc',
+  'small',
   'ul',
   'ol',
   'tl',

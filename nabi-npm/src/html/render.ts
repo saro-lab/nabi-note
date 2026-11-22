@@ -311,6 +311,7 @@ function renderParagraph(p: ElementNode, job: Job): string {
   // A wrapper paragraph only ever takes alignment — a dropcap attaches to the first letter of actual text.
   if (!wrapper && p.a?.['dc'] === 1) attrs['data-nabi-dropcap'] = '1';
 
+  if (tag === 'p' && p.a?.['small'] === 1) attrs['data-nabi-small'] = '';
   const dropCap = job.keys && attrs['data-nabi-dropcap'] === '1' ? { pending: true } : undefined;
   const inner = renderChildren(p.ch, job, true, true, dropCap);
   return tagOf(tag, bodyOf(inner, job, p.ch), attrs);

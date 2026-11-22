@@ -137,7 +137,7 @@ export function setMark(doc: NabiDoc, range: DocRange, w: string, a: Attrs | nul
 function validParagraphAttr(key: string, value: AttrValue): boolean {
   if (key === 'h') return typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= 6;
   if (key === 'a') return value === 'l' || value === 'c' || value === 'r';
-  if (key === 'dc') return value === 1;
+  if (key === 'dc' || key === 'small') return value === 1;
   return false;
 }
 
@@ -175,6 +175,7 @@ export function setParagraphAttr(
     // An inline holder (summary/code) isn't a place for paragraph attrs.
     if (!node || node.w !== P) continue;
     if (isWrapper(node, env) && key !== 'a') continue;
+    if (key === 'small' && node.a?.['h'] !== undefined) continue;
     if (key === 'a' && !takesAlign(node, env)) continue;
     const attrs: Record<string, AttrValue> = { ...(node.a ?? {}) };
     if (value === null) delete attrs[key];

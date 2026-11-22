@@ -120,7 +120,7 @@ function renderNode(node: NabiNode, job: Job): string {
 // Branches purely on attrs: aligned/drop-cap falls to html, a wrapper paragraph is just its contents, a heading becomes `#`xn, else plain text.
 function renderParagraph(p: ElementNode, job: Job): string {
   const align = p.a?.['a'];
-  if ((typeof align === 'string' && ALIGNS.has(align)) || p.a?.['dc'] === 1) {
+  if ((typeof align === 'string' && ALIGNS.has(align)) || p.a?.['dc'] === 1 || p.a?.['small'] === 1) {
     return renderParagraphHtml(p, job.html);
   }
   if (isWrapper(p, job.env)) return joined(p.ch, job, '\n\n', '');

@@ -304,4 +304,52 @@ export const dropCapWing: Wing = {
   styles: PARAGRAPH_CSS,
 };
 
-export const paragraphAttrWings: readonly Wing[] = [headingWing, alignWing, dropCapWing];
+export const smallParagraphWing: Wing = {
+  w: 'small',
+  place: 'attr',
+  clearable: true,
+  basic: true,
+  attrKey: 'small',
+  attrValues: [1],
+  currentValue: (node) => (node.a?.['small'] === 1 ? '1' : undefined),
+  commands: {
+    toggleSmallParagraph: attrCommand('small', (raw) => (raw === undefined || raw === 1 || raw === '1' ? 1 : null)),
+  },
+  button: {
+    group: 'heading',
+    icon: 'attrs-small',
+    label: {
+      ko: '작은 문단',
+      en: 'Small paragraph',
+      ja: '小さい段落',
+      zh: '小字号段落',
+      de: 'Kleiner Absatz',
+      fr: 'Paragraphe en petits caractères',
+      es: 'Párrafo en letra pequeña',
+      pt: 'Parágrafo em letra pequena',
+      ru: 'Абзац мелким шрифтом',
+      ar: 'فقرة بخط صغير',
+      hi: 'छोटे अक्षरों वाला अनुच्छेद',
+      bn: 'ছোট অক্ষরের অনুচ্ছেদ',
+      ur: 'چھوٹے حروف والا پیراگراف',
+      id: 'Paragraf berhuruf kecil',
+      fa: 'پاراگراف با قلم کوچک',
+      mr: 'लहान अक्षरांचा परिच्छेद',
+      vi: 'Đoạn chữ nhỏ',
+      te: 'చిన్న అక్షరాల పేరా',
+      ha: 'Sakin layi mai ƙananan haruffa',
+      tr: 'Küçük yazılı paragraf',
+      sw: 'Aya ya herufi ndogo',
+      ta: 'சிறிய எழுத்துப் பத்தி',
+      th: 'ย่อหน้าตัวอักษรเล็ก',
+      it: 'Paragrafo in caratteri piccoli',
+    },
+    action: { kind: 'command', command: 'toggleSmallParagraph' },
+  },
+  styles: `
+.nabi-content p[data-nabi-small] { font-family: var(--nabi-font, var(--nabi-font-fallback)); font-size: .875em; line-height: 1.45; }
+.nabi-content p[data-nabi-small]:has(+ p[data-nabi-small]) { padding-block-end: .25em; }
+`,
+};
+
+export const paragraphAttrWings: readonly Wing[] = [headingWing, alignWing, dropCapWing, smallParagraphWing];

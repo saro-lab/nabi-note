@@ -73,8 +73,8 @@ function sameAttrs(a: Attrs | undefined, b: Attrs | undefined): boolean {
   return ka.every((key) => a[key] === b[key]);
 }
 
-// 글 문단은 h·a·dc 만, 래퍼문단은 정렬(a)만 남기고 나머진 걷는다 — 옛 저장본의 무효값도 여기서 씻긴다.
-// Text paragraphs keep only h/a/dc, wrapper paragraphs only alignment; stale invalid values are dropped here too.
+// 글 문단은 h·a·dc·small만, 래퍼문단은 정렬(a)만 남기고 나머진 걷는다 — 옛 저장본의 무효값도 여기서 씻긴다.
+// Text paragraphs keep only h/a/dc/small, wrapper paragraphs only alignment; stale invalid values are dropped here too.
 function paragraphAttrs(a: Attrs | undefined, wrapper: boolean, align = true): Attrs | undefined {
   if (!a) return undefined;
   const out: Record<string, AttrValue> = {};
@@ -83,9 +83,12 @@ function paragraphAttrs(a: Attrs | undefined, wrapper: boolean, align = true): A
     if (wrapper) continue;
     if (key === 'h' && typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= 6)
       out['h'] = value;
-    if (key === 'dc' && value === 1) out['dc'] = 1;
+    if ((key === 'dc' || key === 'small') && value === 1) out[key] = 1;
   }
-  if (out['h'] !== undefined) delete out['a'];
+  if (out['h'] !== undefined) {
+    delete out['a'];
+    delete out['small'];
+  }
   return Object.keys(out).length > 0 ? out : undefined;
 }
 

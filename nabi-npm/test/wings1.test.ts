@@ -121,6 +121,7 @@ roundTrip('링크와 첨부', [
   p([el('a', ['링크'], { href: 'https://example.com/' }), el('a', ['첨부'], { href: '/f/x.png', file: '첨부.png' })]),
 ]);
 roundTrip('제목·정렬·드롭캡', [p(['제목글'], { h: 2 }), p(['가운데'], { a: 'c' }), p(['드롭캡'], { dc: 1 })]);
+roundTrip('작은 문단 안의 링크', [p([el('a', ['출처'], { href: 'https://example.com' })], { small: 1 })]);
 roundTrip('라인', [p(['첫 줄', el('br'), '둘째 줄'])]);
 roundTrip('글머리 목록', [el('ul', [el('li', [p(['하나'])]), el('li', [p(['둘'])])])]);
 roundTrip('번호 목록', [el('ol', [el('oli', [p(['하나'])])])]);
@@ -761,6 +762,7 @@ for (const fam of FAMILIES) {
   for (const [name, cmd, args, key, value] of [
     ['정렬', 'setAlign', { value: 'c' }, 'a', 'c'],
     ['제목', 'setHeading', { value: 2 }, 'h', 2],
+    ['작은 문단', 'toggleSmallParagraph', {}, 'small', 1],
     ['드롭캡', 'toggleDropCap', {}, 'dc', 1],
   ] as const) {
     const n = make(three());

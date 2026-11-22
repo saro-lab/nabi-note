@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Dates use Korea Standard Time (KST).
 
+## [1.6.3] - Unreleased
+
+### Added
+
+- Added the Small paragraph toolbar button for sources and other compact paragraphs. In both the editor and published content, small paragraphs use the same default sans-serif typeface as tables, with reduced font size, line height, and spacing between consecutive items.
+
 ## [1.6.2] - 2026-11-04
 
 ### Added

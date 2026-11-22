@@ -36,6 +36,7 @@ function splitAttrs(a: Attrs | undefined, keepDc: boolean, hasText: boolean): At
   const out: Record<string, AttrValue> = {};
   if (hasText && a['h'] !== undefined) out['h'] = a['h'];
   if (a['a'] !== undefined) out['a'] = a['a'];
+  if (a['small'] === 1) out['small'] = 1;
   if (keepDc && a['dc'] !== undefined) out['dc'] = a['dc'];
   return Object.keys(out).length > 0 ? out : undefined;
 }

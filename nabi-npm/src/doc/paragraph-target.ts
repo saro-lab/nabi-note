@@ -44,6 +44,7 @@ const ordered = (selection: DocRange): readonly [Position, Position] =>
     : [selection.focus, selection.anchor];
 
 export function $acceptsParagraphAttr(target: HolderAt, key: string, env: EditEnv): boolean {
+  if (key === 'small' && target.node.a?.['h'] !== undefined) return false;
   return target.node.w === P && (key === 'a' ? takesAlign(target.node, env) : !isWrapper(target.node, env));
 }
 
