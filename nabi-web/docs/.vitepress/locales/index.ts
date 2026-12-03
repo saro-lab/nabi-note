@@ -24,8 +24,6 @@ import { th } from './th.ts'
 import { it } from './it.ts'
 import { DEFAULT_LOCALE, localeCodes, type LocaleCode } from './codes.ts'
 
-// 언어 추가는 codes.ts 목록과 이 사전 둘 다 고친다 — satisfies가 어긋나면 타입 검사에서 걸린다.
-// Adding a language means editing both codes.ts's list and this map; satisfies catches any drift.
 export const messages = { en, ko, ja, zh, de, fr, es, pt, ru, ar, hi, bn, ur, id, fa, mr, vi, te, ha, tr, sw, ta, th, it } satisfies Record<
   LocaleCode,
   Record<keyof typeof ko, string>

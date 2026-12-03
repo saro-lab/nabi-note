@@ -1,5 +1,3 @@
-// io 그물 — 붙여넣기 후보 수집 규칙, 레지스트리의 IO 필터·md 조립 접기, 내장 필터 셋, 붙여넣기 정책(DOM 없이)을 검사한다.
-// IO test net covering paste-candidate collection rules, the registry's IO-filter/md-builder folding, the built-in filter set, and the DOM-free paste policy.
 import {
   collectCandidates,
   makeBuiltinFilters,
@@ -55,7 +53,6 @@ const data = (draft: Partial<PasteData>): PasteData => ({
 
 const stub = (id: string): PasteCandidate => ({ id, label: id, build: () => [] });
 
-// 글자가 있으면 늘 답하는 필터 하나 — 순서만 보는 그물이라 속은 비어 있어도 된다.
 const always = (id: string): IoFilter => ({
   id,
   label: id,
@@ -74,7 +71,6 @@ function throws(name: string, fn: () => void, wants?: string): void {
   }
 }
 
-// --- 후보 수집 -----------------------------------------------------------------------------
 {
   const file = { name: 'sheet.png', type: 'image/png', size: 12 };
 
@@ -120,7 +116,6 @@ function throws(name: string, fn: () => void, wants?: string): void {
   ]);
 }
 
-// --- 레지스트리 접기 -----------------------------------------------------------------------
 {
   const wingFilter: IoFilter = { id: 'exNabi', label: 'nabi' };
   const hostFilter: IoFilter = { id: 'exHost', label: '호스트' };
@@ -223,7 +218,6 @@ function throws(name: string, fn: () => void, wants?: string): void {
     'non-empty',
   );
 
-  // 부품의 md 조립 — partHtml 과 같은 한 줄이다.
   const list: Wing = {
     w: 'exList',
     place: 'container',
@@ -236,7 +230,6 @@ function throws(name: string, fn: () => void, wants?: string): void {
   ok('partMd 도 타입 이름으로 md 조립 맵에 든다', typeof makeRegistry([list]).mdBuilders['exItem'] === 'function');
 }
 
-// --- 내장 필터 셋 -----------------------------------------------------------------------------
 {
   const { registry } = createNabiWith(defaultWings, {});
   const mdOf = (reg: Registry): MdEnv => ({ has: (w) => reg.wingOf(w) !== null || reg.ownerOf(w) !== null });
@@ -271,7 +264,6 @@ function throws(name: string, fn: () => void, wants?: string): void {
   eq('html 읽기 확장자는 명시적이다', builtin()[1]?.read?.extensions, ['.nhtml', '.html', '.htm', '.xhtml', '.shtml']);
   ok('nabi 필터는 붙여넣기에 안 선다', builtin()[0]?.paste === undefined);
 
-  // 저장·열기의 왕복 — 판을 안 띄우고 필터 자신에게 묻는다.
   const source = { json: () => [{ w: 'p', ch: ['글'] }], html: () => '<p>글</p>', md: () => '글' };
   const written = builtin()[0]?.save?.write(source) ?? '';
   eq('nabi 필터가 쓴 것을 nabi 필터가 되읽는다', readNabiFile(written), [{ w: 'p', ch: ['글'] }]);
@@ -312,16 +304,12 @@ function throws(name: string, fn: () => void, wants?: string): void {
   ]);
 }
 
-// --- 붙여넣기 한 걸음 (surface/paste — DOM 이 없다) ---------------------------------------------
 {
   interface Rig {
     readonly nabi: Nabi;
     readonly take: (draft: Partial<PasteData>, files?: readonly unknown[]) => boolean;
-    // 판이 받은 자리들 — 판을 안 띄우고 가짜 ask 로 답한다.
     readonly asked: string[][];
-    // 그 자리마다 그림을 들었나 — 내장 셋은 들고, 호스트 필터는 안 든다.
     readonly icons: boolean[][];
-    // 마지막 처리기가 불린 횟수.
     readonly dropped: () => number;
   }
 
@@ -342,7 +330,6 @@ function throws(name: string, fn: () => void, wants?: string): void {
     let dropped = 0;
     hostOf(nabi).bindChoose((_question, choices) => {
       asked.push(choices.map((choice) => choice.label));
-      // 내장 셋은 이름과 함께 그림도 든다 — 판이 이름만 받던 때와 갈리는 자리다.
       icons.push(choices.map((choice) => choice.icon !== undefined));
       return answer;
     });
@@ -364,18 +351,14 @@ function throws(name: string, fn: () => void, wants?: string): void {
     };
   };
 
-  // 판의 답은 나중에 온다 — 마이크로태스크 하나를 비운다.
   const settled = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 0));
 
   ok('한 줄은 셋까지다', CHOOSE_COLS === 3);
   ok('물을 사람이 없으면 답은 첫째다', silentAsk.choose?.('무엇을', [{ label: '하나' }, { label: '둘' }]) === 0);
 
-  // 열릴 때의 첫 겨눔 — 셋 이상이면 첫 줄 가운데(자리 1), 아니면 맨 앞. 화면 없는 답과는 다른
-  // 산수다: silentAsk 는 여전히 0 이다(바로 위 줄이 그것을 잡는다).
   eq('셋 미만이면 첫 겨눔은 맨 앞이다', [0, 1, 2].map(initialChoice), [0, 0, 0]);
   eq('셋 이상이면 첫 겨눔은 첫 줄 가운데다', [3, 4, 5, 6].map(initialChoice), [1, 1, 1, 1]);
 
-  // 격자 걸음 — 셋씩 두 줄(0..2 / 3..5)에 여섯을 세워 놓고 잡는다.
   {
     const six = (at: number, key: string, rtl = false): number => gridStep(at, 6, key, CHOOSE_COLS, rtl);
     ok('좌우는 한 칸씩 간다', six(1, 'ArrowRight') === 2 && six(1, 'ArrowLeft') === 0);
@@ -383,17 +366,14 @@ function throws(name: string, fn: () => void, wants?: string): void {
     ok('좌우는 판 끝에서 처음으로 돈다', six(5, 'ArrowRight') === 0 && six(0, 'ArrowLeft') === 5);
     ok('상하는 줄 사이를 같은 열로 오간다', six(0, 'ArrowDown') === 3 && six(5, 'ArrowUp') === 2);
     ok('상하는 세로로도 순환한다', six(3, 'ArrowDown') === 0 && six(0, 'ArrowUp') === 3);
-    // rtl(ar·ur)에서는 좌우만 뒤집힌다 — 상하는 그대로 격자를 오른다.
     ok('rtl 은 좌우가 뒤집힌다', six(1, 'ArrowRight', true) === 0 && six(1, 'ArrowLeft', true) === 2);
     ok('rtl 이라도 상하는 그대로다', six(0, 'ArrowDown', true) === 3 && six(3, 'ArrowUp', true) === 0);
   }
-  // 마지막 줄이 모자란 열(다섯이면 0..2 / 3,4 의 열 2)에서는 그 줄의 가장 가까운 칸에 붙는다.
   {
     const five = (at: number, key: string): number => gridStep(at, 5, key, CHOOSE_COLS);
     ok('모자란 열로 내려가면 끝 칸에 붙는다', five(2, 'ArrowDown') === 4);
     ok('모자란 열로 올라가도 같은 자리다', five(2, 'ArrowUp') === 4);
   }
-  // 줄이 하나뿐이면(후보 셋 이하) 위아래도 그 줄을 걷는다 — 안 움직이는 화살표보다 낫다.
   ok('한 줄짜리 판은 셋이 다 걷는다', gridStep(2, 3, 'ArrowDown') === 0 && gridStep(0, 3, 'ArrowUp') === 2);
   eq(
     '화살표가 아닌 키는 겨눔을 안 건드린다',
@@ -402,9 +382,6 @@ function throws(name: string, fn: () => void, wants?: string): void {
   );
   ok('줄이 없으면 겨눌 것도 없다', gridStep(0, 0, 'ArrowRight') === -1);
 
-  // --- 판에 서는 그림 넷 -------------------------------------------------------------------------
-  // path 모양 자체는 안 고정한다 — 지킬 것은 넷이 한 벌로 보이는 성질(같은 16 껍데기, 제 굵기를 안 드는 속, 선으로만 그림)뿐이다.
-  // The four icons — the exact path shapes aren't pinned down, only that they read as one set (shared 16-unit viewBox, no self-declared stroke width, drawn with lines only).
   {
     const marks: readonly (readonly [string, string])[] = [
       ['HTML', HTML_ICON],
@@ -416,53 +393,40 @@ function throws(name: string, fn: () => void, wants?: string): void {
       '그림 넷이 다 서 있다',
       marks.every(([, body]) => body.length > 0),
     );
-    // 굵기는 밖에서 하나로 온다 — 속이 제 굵기를 들면 그 그림만 굵거나 가늘어진다.
     eq(
       '어느 그림도 제 굵기를 안 든다',
       marks.filter(([, body]) => body.includes('stroke-width')).map(([name]) => name),
       [],
     );
-    // 선으로만 그린다 — rect·circle 이 섞이면 같은 붓으로 그린 것처럼 안 보인다.
     eq(
       '넷 다 path 로만 그린다',
       marks.filter(([, body]) => !/^(?:<path d="[^"]*"\/>)+$/.test(body)).map(([name]) => name),
       [],
     );
-    // 판이 칠하는 굵기가 껍데기의 기본과 같다 — 한 값이 두 곳에서 갈리지 않는다.
     ok('굵기 한 값이 껍데기의 기본과 같다', iconSvg('<path d="M0 0"/>').includes(`stroke-width="${MARK_STROKE}"`));
     ok(
       '껍데기는 16×16 하나다',
       marks.every(([, body]) => iconSvg(body, MARK_STROKE).includes('viewBox="0 0 16 16"')),
     );
 
-    // MARKDOWN 은 `MD` 두 글자다 — 획 둘, 테두리 상자 없음.
     ok('MARKDOWN 은 글자 둘이다', MARKDOWN_ICON.split('<path').length - 1 === 2);
-    // TEXT 는 글줄만이다 — 종이 테두리 없이 가로 선 몇, 길이는 서로 다르다.
     const runs = [...TEXT_ICON.matchAll(/h(\d+(?:\.\d+)?)/g)].map((hit) => Number(hit[1]));
     ok('TEXT 는 가로 줄만 긋는다', runs.length === TEXT_ICON.split('<path').length - 1 && runs.length >= 3);
     ok('그 줄들은 길이가 다르다', new Set(runs).size >= 3);
   }
 
-  // --- 저장 판의 그림 — 붙여넣기 판의 것을 그대로 쓴다 ---------------------------------------
-  // 앞서 쓰던 "종이에 확장자를 적은" 그림 셋은 물렀다 — 지킬 것은 한 벌로 보이는 성질이다: 같은 껍데기, 제 굵기를 안 드는 선(나비만 예외, 칠 기반이라), html·md는 글자 그대로 같은 그림.
-  // The save picker's icons reuse the paste picker's — an earlier "paper with an extension" icon set was reverted. What matters is reading as one set: shared viewBox, no self-declared stroke (except the fill-based butterfly), and html/md icons literally identical to the paste picker's.
   {
     eq('html 은 붙여넣기 판의 그 그림이다', saveMark(NHTML_FILE_EXTENSION), HTML_ICON);
     eq('밖에서 온 .html 도 같은 얼굴이다', saveMark('.html'), HTML_ICON);
     eq('md 도 붙여넣기 판의 그 그림이다', saveMark('.md'), MARKDOWN_ICON);
     eq('nabi 는 OG 의 나비 마크다', saveMark('.nabi'), NABI_MARK);
     eq('대문자 확장자도 같은 답이다', saveMark('.NABI'), NABI_MARK);
-    // 호스트가 끼운 형식은 그림이 없다 — 판이 그 칸의 그림 자리를 아예 안 만든다.
     eq('모르는 확장자는 그림이 없다', saveMark('.docx'), '');
-    // 나비 마크는 `assets/nabi-butterfly.svg` 그대로다 — 색은 하나, 톤은 불투명도로만.
     ok('나비 마크는 한 색뿐이다', !/(fill|stroke)="(?!currentColor")[^"]+"/.test(NABI_MARK));
     ok('나비 마크의 날개는 넷이다', NABI_MARK.split('<path').length - 1 === 4);
-    // 톤 넷은 서로 달라야 한다 — 색이 하나뿐이라 겹친 날개 층은 불투명도로만 구별된다. 값은 마스터(1/.78/.55/.40)보다 한 단계 올려, 아이콘 크기(24px)에서 옅은 날개 둘이 안 사라지게 잡았다.
-    // The four opacity tones must differ — with one color, layering is legible only through opacity. Values are bumped one notch above the master (1/.78/.55/.40) so the two faintest wings stay visible at icon size (24px).
     const tones = [...NABI_MARK.matchAll(/opacity="([\d.]+)"/g)].map((hit) => Number(hit[1]));
     ok('나비 마크의 톤은 불투명도로만 난다', tones.length === 4 && new Set(tones).size === 4, String(tones));
     ok('옅은 날개도 아이콘 크기에서 보인다', Math.min(...tones) >= 0.5, String(Math.min(...tones)));
-    // 칠 기반이라 선 둘 옆에서 무거워진다 — 줄여 앉힌 그 값이 여기 박혀 있다(눈으로 맞춘 값).
     ok('나비 마크는 16 상자에 맞춰 줄여 앉힌다', /scale\(\.\d+\)/.test(NABI_MARK) && NABI_MARK.includes('translate('));
     ok(
       '셋 다 같은 16×16 껍데기를 쓴다',
@@ -470,16 +434,12 @@ function throws(name: string, fn: () => void, wants?: string): void {
         iconSvg(saveMark(ext), MARK_STROKE).includes('viewBox="0 0 16 16"'),
       ),
     );
-    // 선 굵기는 밖에서 오는 한 값이다 — 선 둘은 제 굵기를 안 든다.
     ok(
       '선으로 그린 둘은 제 굵기를 안 든다',
       !HTML_ICON.includes('stroke-width') && !MARKDOWN_ICON.includes('stroke-width'),
     );
   }
 
-  // --- 저장 판의 순수 판정 ----------------------------------------------------------------------
-  // 판을 안 띄우고 잡는다 — 겨눈 칸을 따라가는 확장자 산수와 칸 이름. 열릴 때 겨눔은 붙여넣기 판과 같은 initialChoice를 쓴다(예전 기본이던 "원본(.nabi)"을 뒤집은 자리 — 형식 셋이면 HTML이 첫 겨눔이다).
-  // The save picker's pure logic, tested without opening the picker — the extension math and cell names. The initial focus reuses the same initialChoice as the paste picker (reversing the old default of "original (.nabi)" — with three formats, HTML gets initial focus).
   {
     const fmt = (id: string, extension: string, lossy = false): SaveFormat => ({ id, label: id, extension, lossy });
     const three = [fmt('nabi', '.nabi'), fmt('html', NHTML_FILE_EXTENSION), fmt('markdown', '.md', true)];
@@ -492,12 +452,10 @@ function throws(name: string, fn: () => void, wants?: string): void {
     eq('형식이 하나도 없어도 답은 있다', extensionFor([], 0), '.nabi');
     eq('열릴 때 겨눔은 첫 줄 가운데다 (붙여넣기 판과 같은 산수)', initialChoice(three.length), 1);
     eq('그 겨눔의 표식은 .nhtml 이다', extensionFor(three, initialChoice(three.length)), '.nhtml');
-    // 칸의 이름은 **점 없는 소문자 확장자**다(주인 지시 2026-08-23) — 사전에 안 산다.
     eq('칸의 이름은 점 없는 소문자 확장자다', three.map(formatName), ['nabi', 'nhtml', 'md']);
     eq('확장자가 없는 형식은 제 id 로 답한다', formatName(fmt('docx', '')), 'docx');
   }
 
-  // --- `.html` 한 장 — 자립형인가 --------------------------------------------------------------
   {
     const page = writeHtmlFile({ title: '내 <글> & 그것', sheets: ['.a { color: red; }'], body: '<h1>글</h1>' });
     ok('한 장은 doctype 으로 시작한다', page.startsWith('<!doctype html>'));
@@ -515,8 +473,6 @@ function throws(name: string, fn: () => void, wants?: string): void {
     );
   }
 
-  // 엑셀에서 온 붙여넣기 — 표(html) + 탭 글자(plain) + 그림(png) 이 한 번에 온다.
-  // **그림은 후보가 아니다**: 글자가 하나라도 있으면 파일 처리기는 안 불린다.
   {
     const r = rig(0, [{ w: 'p', ch: [] }]);
     r.take(
@@ -534,7 +490,6 @@ function throws(name: string, fn: () => void, wants?: string): void {
     ok('첫째를 고르면 표가 선다', JSON.stringify(r.nabi.getJson()).includes('"table"'));
   }
 
-  // HTML은 custom MIME 다음의 고정 fallback이라 선택 판보다 먼저 적용한다.
   {
     const r = rig(-1, [{ w: 'p', ch: ['그대로'] }]);
     r.take({ html: '<p>새 글</p>', plain: '새 글\n둘째 줄' });
@@ -542,7 +497,6 @@ function throws(name: string, fn: () => void, wants?: string): void {
     eq('HTML fallback은 선택 판의 -1과 무관하게 적용된다', r.nabi.getJson(), [{ w: 'p', ch: ['새 글그대로'] }]);
   }
 
-  // HTML이 있으면 custom host 후보보다도 안전한 HTML fallback이 먼저다.
   {
     const mine: IoFilter = {
       id: '내 형식',
@@ -557,7 +511,6 @@ function throws(name: string, fn: () => void, wants?: string): void {
     eq('HTML fallback이 원래 캐럿에 붙는다', r.nabi.getJson(), [{ w: 'p', ch: ['글'] }]);
   }
 
-  // 파일만 온 붙여넣기 — 후보가 0 이라 마지막 처리기가 받는다.
   {
     const r = rig(0, [{ w: 'p', ch: ['글'] }]);
     r.take({ types: ['Files'] }, [{ name: 'a.png', type: 'image/png', size: 3 }]);
@@ -567,7 +520,6 @@ function throws(name: string, fn: () => void, wants?: string): void {
     eq('문서도 안 바뀐다', r.nabi.getJson(), [{ w: 'p', ch: ['글'] }]);
   }
 
-  // 한 줄 평문 — 후보가 하나뿐이라 판이 안 뜨고, 문단을 안 쪼갠다.
   {
     const r = rig(0, [{ w: 'p', ch: ['앞'] }]);
     r.nabi.select(caretAt({ path: [0], offset: 1 }));
@@ -577,7 +529,6 @@ function throws(name: string, fn: () => void, wants?: string): void {
     eq('그 길에는 판이 안 뜬다', r.asked, []);
   }
 
-  // --- versioned custom MIME -> safe HTML -> plain fallback -----------------------------------
   {
     const body = [{ w: 'p', ch: [{ w: 'b', ch: ['나비 글'] }] }];
     const internal = encodeClipboardBody(body);
@@ -771,9 +722,6 @@ function throws(name: string, fn: () => void, wants?: string): void {
     ]);
   }
 
-  // --- 클립보드에 직접 싣기 ----------------------------------------------------
-  // 봉해진 첨부는 `user-select: none` 이라 크롬이 클립보드에 아예 안 실었다(실측) — 그래서 실을 글자를 직접 짓는다. 조각 다듬기는 DOM 없이 여기서 잡히고, 조상 훑기만 실기의 몫이다.
-  // Writing to the clipboard directly — a sealed attachment (`user-select: none`) simply doesn't get copied by Chrome (measured), so the clipboard text is built by hand instead. Fragment cleanup is a pure function tested here; only ancestor-walking is left to the real DOM.
   {
     const raw =
       '<a href="https://x/f.txt" data-nabi-file="txt" download="" contenteditable="false"' +
@@ -787,8 +735,6 @@ function throws(name: string, fn: () => void, wants?: string): void {
       '<a href="https://x/f.txt" data-nabi-file="txt" download="">첨부파일</a>',
     );
 
-    // 받침 br 은 **노드째** 걷는다 — 속성만 걷으면 진짜 라인이 되어 없던 줄이 생긴다.
-    // A filler br is stripped as a whole node — stripping just the attribute would turn it into a real line break that never existed.
     eq(
       '받침 br 은 노드째 걷힌다',
       dressClipHtml('<p data-key="k1">글<br data-nabi-filler=""></p>'),
@@ -807,7 +753,6 @@ function throws(name: string, fn: () => void, wants?: string): void {
     );
     ok('data-key 는 HTML fallback에 남긴다', dressClipHtml('<p data-key="k1">글</p>').includes('data-key="k1"'));
 
-    // 블록 맥락 되씌우기 — 조상은 안쪽부터 온다.
     eq('조상을 안쪽부터 두른다', wrapClipHtml('글', ['<b>', '<h1 data-key="k1">']), '<h1 data-key="k1"><b>글</b></h1>');
     eq('조상이 없으면 조각 그대로다', wrapClipHtml('글', []), '글');
 
@@ -859,9 +804,6 @@ function throws(name: string, fn: () => void, wants?: string): void {
     );
   }
 
-  // --- 첨부는 문단으로 감싸고 빈 문단을 잇는다 ------------------------------------
-  // 파일링크는 링크와 달리 object로 인식해야 맞기 때문에 예외적으로 빈 줄을 하나 더 넣는다 — 안 그러면 파일링크끼리 엉켜 길어지는 문제가 생긴다.
-  // A file link, unlike a plain link, should be treated as an object — so an extra blank paragraph follows it; without it, consecutive file links run together oddly.
   {
     const link = '<a href="https://x/f.txt" data-nabi-file="txt" download="">첨부파일</a>';
 

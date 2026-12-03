@@ -1,8 +1,3 @@
-// 물어보는 판 하나 — 링크·유튜브·그림 주소·대체 글·코드 언어가 전부 이 문을 지난다. 넣을 때와 고칠 때가 같은 코드다.
-// One prompt panel — link, YouTube, image src, alt text, code language all pass through this. Insert and edit share the same code path.
-//
-// 갓 열린 입력 칸에는 preventScroll을 안 건다 — 여기서 막으면 입력 칸이 키보드 뒤로 숨는다.
-// A freshly opened input field skips preventScroll — blocking the scroll here would leave the field hidden behind the keyboard.
 import { make } from './dom.js';
 import { suppressMousedownTap } from './button.js';
 import { openPanel, type Panel, type PanelOptions } from './panel.js';
@@ -17,8 +12,6 @@ export interface PromptField {
   readonly optional?: boolean;
   readonly kind?: 'text' | 'url' | 'textarea';
   readonly singleLine?: boolean;
-  // 이 칸의 형식 검사 — wing이 선언한 WingField.validate가 그대로 실려 온다.
-  // This field's validation — carried straight through from the wing's declared WingField.validate.
   readonly validate?: (value: string) => boolean;
 }
 
@@ -27,14 +20,10 @@ export interface PromptOptions extends PanelOptions {
   readonly fields: readonly PromptField[];
   readonly okLabel: string;
   readonly submitOnOutside?: boolean;
-  // 값 묶음이 쓸 만한가 — 거짓이면 확인이 안 눌린다. 없으면 "필수 칸이 비지 않았나"만 본다.
-  // Whether the whole set of values is usable — false locks the OK button. Absent, only "no required field is blank" is checked.
   readonly validate?: (values: Readonly<Record<string, string>>) => boolean;
   readonly onSubmit: (values: Readonly<Record<string, string>>) => void;
 }
 
-// 확인이 눌리는가는 칸 선언과 값 묶음만으로 답이 나오는 물음이라 DOM 없는 순수 함수로 서 있다. 규칙은 둘: 필수 칸이 비면 잠기고, 값이 든 칸이 형식 검사를 못 지나면 잠긴다. 빈 선택 칸은 형식을 안 묻는다.
-// Whether the OK button unlocks depends only on the field declarations and current values, so this is a pure, DOM-free function. Two rules: a blank required field locks it, and a filled field failing its own validation locks it too. An empty optional field is never validated — absence isn't a value.
 export function promptValid(fields: readonly PromptField[], values: Readonly<Record<string, string>>): boolean {
   for (const field of fields) {
     const value = (values[field.name] ?? '').trim();
@@ -80,8 +69,6 @@ export function openPrompt(owner: Document, options: PromptOptions): Panel {
     for (const field of options.fields) {
       const input = make(owner, field.kind === 'textarea' ? 'textarea' : 'input', 'nabi-input', {
         ...(field.kind === 'textarea' ? { rows: '4' } : { type: field.kind ?? 'text' }),
-        // 선언한 자리표시가 먼저고, 없으면 이름표를 자리표시로 쓴다.
-        // The declared placeholder wins; without one, the field's label is used as the placeholder.
         placeholder: field.placeholder ?? field.label,
         'aria-label': field.label,
         'data-name': field.name,
@@ -93,8 +80,6 @@ export function openPrompt(owner: Document, options: PromptOptions): Panel {
       inputs.push(input);
     }
 
-    // 확인은 글자다 — 재생 화살표(▶)였을 때는 주소를 적고 나면 "이걸 누르면 재생되나?"로 읽혔다. aria-label은 남기고 data-nabi-tip은 뗀다(이름이 이미 보이는데 같은 말풍선을 또 띄우면 가림막일 뿐이다).
-    // The confirm button is text, not an icon — a play arrow (▶) here used to read as "does this play the address I just typed?" The aria-label stays (accessible naming is fragile here), but data-nabi-tip is dropped — a tooltip repeating a name already visible is just clutter.
     const ok = options.submitOnOutside
       ? null
       : (make(owner, 'button', 'nabi-btn nabi-go', {
@@ -129,7 +114,6 @@ export function openPrompt(owner: Document, options: PromptOptions): Panel {
       return values;
     };
 
-    // 칸마다의 답이 먼저고(순수부), 묶음 전체를 보는 검사가 있으면 그 뒤다.
     const good = (values: Readonly<Record<string, string>>): boolean =>
       promptValid(options.fields, values) && (options.validate?.(values) ?? true);
 
@@ -184,8 +168,6 @@ export function openPrompt(owner: Document, options: PromptOptions): Panel {
     const keys = new Map<HTMLElement, (event: KeyboardEvent) => void>();
     for (const input of inputs) {
       input.addEventListener('input', sync);
-      // 키는 편집기로 새면 안 된다 — 여기 있는 동안은 글을 여기에 쓰는 것이다.
-      // Keys must not leak to the editor — while focus is here, typing belongs to this field.
       const onKey = keydown(input);
       keys.set(input, onKey);
       input.addEventListener('keydown', onKey as EventListener);

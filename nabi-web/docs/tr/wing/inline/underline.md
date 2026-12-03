@@ -9,7 +9,7 @@ import WingDemo from '../../../.vitepress/ui/WingDemo.vue'
 
 # Altı çizili
 
-Seçili metnin altını çizer. Bağlantıya benzeyebilir, ancak yalnızca metin biçimidir; adres veya gezinme davranışı eklemez.
+Seçili metnin altını çizer. Bağlantıya benzese de adresi veya gezinme işlevi yoktur.
 
 <WingDemo path="/wing/inline/underline" />
 

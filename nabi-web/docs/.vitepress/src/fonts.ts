@@ -1,7 +1,5 @@
 import type { LocaleCode } from '../locales/codes.ts'
 
-// 서체 wing은 갈래만 고른다. 펜글씨는 로케일과 떼고, 본문 보조 글꼴만 현재 문자권별로 붙인다.
-// The typeface wing picks only a genus. Handwriting is locale-independent; only body fallbacks follow the current script.
 const FONT_GROUPS = {
   cursive: [
     'Caveat:wght@400..700',
@@ -67,8 +65,6 @@ const LOCALE_FONT_GROUP = {
 
 const LINK_ID_PREFIX = 'nabi-editor-fonts-'
 
-// Google Fonts는 CSS 안에서 unicode-range로 다시 자른다. 여기서는 CSS 요청도 문자권별로 갈라 한 데모가 지원 언어 전체를 받지 않게 한다.
-// Google Fonts splits files again with unicode-range. Splitting the CSS requests here keeps one demo from fetching every supported script's @font-face list.
 function editorFontHref(group: FontGroup): string {
   return `https://fonts.googleapis.com/css2?${FONT_GROUPS[group]
     .map((family) => `family=${family}`)
@@ -91,8 +87,6 @@ function loadFontGroup(group: FontGroup): void {
   document.head.append(link)
 }
 
-// 펜글씨 한 벌은 로케일과 상관없이 붙인다. 무거운 본문 보조 글꼴만 현재 페이지나 언어 칩의 문자권을 따른다.
-// The handwriting sheet is locale-independent. Only the heavier body fallbacks follow the page or selected chip's script.
 export function loadEditorFonts(locale: string): void {
   if (typeof document === 'undefined') return
 

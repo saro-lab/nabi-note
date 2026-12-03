@@ -1,5 +1,3 @@
-// 키 소유 판정 — 캐럿 자리를 품는 가장 안쪽 노드의 wing을 찾는다(문단이면 코어 = null).
-// Resolves key ownership by finding the innermost node's wing at the caret; a paragraph means the core owns it (null).
 import { P, isWrapper, type NabiDoc } from '../schema/index.js';
 import { documentIndex, isolationPath, nodeAt, type EditEnv } from '../doc/index.js';
 import { isCollapsed, isObjectSelection, type Selection } from '../caret/index.js';
@@ -13,8 +11,6 @@ export interface KeyOwner {
   readonly owner: OwnerAt;
 }
 
-// focus 경로의 안쪽부터 올라가며 소유 wing을 찾는다 — 문단(래퍼문단 포함)은 코어 소관이라 건너뛴다.
-// Walks up from the focus path's innermost node; paragraphs (including wrapper paragraphs) belong to the core, so they're skipped.
 export function keyOwnerAt(doc: NabiDoc, sel: Selection, registry: Registry): KeyOwner | null {
   const index = documentIndex(doc, registry.env);
   const path = sel.focus.path;

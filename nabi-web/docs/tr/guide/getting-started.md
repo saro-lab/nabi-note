@@ -5,8 +5,7 @@ description: Tarayıcıda NABI NOTE düzenleyicisini kurmanın, kaydetmenin ve g
 
 # Temel kullanım
 
-Bu belge, tarayıcıda çalışan bir CSR düzenleyicisini temel alır. Kullanacağınız kanatları seçer, düzenleyiciyi
-ekrana bağlar, ardından NABI TREE JSON'u kaydedip yeniden yüklersiniz.
+Wing’leri seçin, düzenleyiciyi ve arayüzü tarayıcıda (CSR) kurun, ardından NABI TREE JSON’u kaydedip yükleyin.
 
 ## Kurulum ve temel HTML
 

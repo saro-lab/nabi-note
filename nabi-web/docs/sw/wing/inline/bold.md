@@ -9,7 +9,7 @@ import WingDemo from '../../../.vitepress/ui/WingDemo.vue'
 
 # Nzito
 
-Hufanya maandishi yaliyochaguliwa yawe mazito. Ukikitumia tena kwenye sehemu ileile, huondoa uumbizaji. Alama hii hubaki pamoja na maandishi katika hati zilizohifadhiwa.
+Hukoleza maandishi uliyochagua na huhifadhi umbizo lake. Tumia tena kwenye sehemu ileile ili kuliondoa.
 
 <WingDemo path="/wing/inline/bold" />
 

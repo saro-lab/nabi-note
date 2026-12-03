@@ -1,15 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
 
-  // 문서 사이트 — Cloudflare Workers 정적 자산으로 나간다.
-  // 플레이그라운드 데모는 이것이 아니라 별도 Pages 프로젝트로 배포한다 — 이름이 겹치면 서로 덮어쓴다.
   "name": "nabi-note",
   "compatibility_date": "2026-05-03",
   "observability": {
     "enabled": true
   },
-  // 언어 없이 들어온 주소(`/intro`)를 엣지에서 제 언어로 302 시키는 워커다 — 까닭은 그 파일에.
-  // The worker 302s language-less URLs to the reader's language at the edge (see the file).
   "main": "worker/index.ts",
 
   "assets": {

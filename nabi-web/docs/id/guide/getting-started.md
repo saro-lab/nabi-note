@@ -5,7 +5,7 @@ description: Rangkai editor NABI NOTE berbasis browser, lalu simpan dan pulihkan
 
 # Penggunaan dasar
 
-Panduan ini membahas editor client-side rendered (CSR) di browser: pilih wing, mount editor dan UI-nya, lalu simpan dan pulihkan NABI TREE JSON.
+Pilih wing, pasang editor dan antarmuka di browser (CSR), lalu simpan dan muat ulang JSON NABI TREE.
 
 ## Instal dan tambahkan markup dasar
 

@@ -1,7 +1,3 @@
-// 선택 — 자리(Position) 둘의 쌍이 전부다. 곁방 상태가 없다.
-// A selection is just a pair of positions, with no side state.
-// 물건 골라짐(object selection)은 래퍼문단 0~1 범위를 덮는 보통 선택일 뿐이라, 판별 함수만 둔다.
-// An object being "selected" is just an ordinary selection spanning a wrapper paragraph's 0~1, so only a predicate is needed.
 import { isWrapper, type NabiDoc, type SchemaEnv } from '../schema/index.js';
 import {
   comparePositions,
@@ -39,8 +35,6 @@ export function sameSelection(a: Selection | null, b: Selection | null): boolean
   return samePosition(a.anchor, b.anchor) && samePosition(a.focus, b.focus);
 }
 
-// anchor 가 focus 뒤에 설 수 있어, 문서 순서로 정렬한 [시작, 끝]을 낸다.
-// anchor can sit after focus, so this returns [start, end] sorted in document order.
 export function ordered(sel: Selection): readonly [Position, Position] {
   return comparePositions(sel.anchor, sel.focus) <= 0 ? [sel.anchor, sel.focus] : [sel.focus, sel.anchor];
 }

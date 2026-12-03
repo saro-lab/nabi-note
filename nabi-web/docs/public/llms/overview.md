@@ -1,6 +1,6 @@
 # Architecture and boundaries
 
-NABI NOTE separates the stored document, pure editing commands, DOM input handling, host UI, and reader-side behavior. A `Wing` is the unit that adds vocabulary and behavior. `makeRegistry()` validates wings and derives all runtime tables from them.
+Wings add document vocabulary and behavior. `makeRegistry()` validates them and derives the runtime tables. Stored data, editing commands, DOM input, host UI, and published behavior have separate owners.
 
 ## Public entry points
 
@@ -14,7 +14,7 @@ NABI NOTE separates the stored document, pure editing commands, DOM input handli
 | `nabi-note/nabi.css` | CSS | Core CSS plus all built-in wing styles |
 | `nabi-note/icons/*` | Image files | Default light/dark SVG icons; see `icons.md` |
 
-`nabi-note/viewer` deliberately does not import editor, surface, UI, or schema code. `nabi-note/ssr` deliberately excludes surface and UI code.
+`nabi-note/viewer` excludes editor, surface, UI, and schema code. `nabi-note/ssr` excludes surface and UI code.
 
 ## Runtime ownership
 
@@ -52,7 +52,7 @@ Unknown or unowned node types are not a plugin preservation mechanism. Normaliza
 
 The package uses registered builders and an allow-list importer rather than emitting arbitrary input HTML. Text and attributes are escaped centrally. Dangerous imported subtrees are dropped. URLs pass `safeUrl()`.
 
-This is not permission to register unsafe custom builders or filters. Custom code is inside the trust boundary and must validate command args, imported elements, URLs, and returned nodes. See `io-security.md`.
+Trusted custom builders and filters must validate command args, imported elements, URLs, and returned nodes. See `io-security.md`.
 
 ## Environment and lifecycle rules
 

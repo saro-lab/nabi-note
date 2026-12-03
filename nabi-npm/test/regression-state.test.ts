@@ -1,5 +1,3 @@
-// 0.9 상태 회귀망 - API 경계의 값 객체, keyed 순서, 비동기 입력의 revision을 따로 고정한다.
-// 0.9 state regression net — separately pins down value objects at the API boundary, keyed ordering, and revisions for async input.
 import { JSDOM } from 'jsdom';
 import type { Selection } from '../src/caret/index.js';
 import type { IoFilter, PasteData } from '../src/io/index.js';
@@ -50,10 +48,7 @@ function deferred<T>(): { promise: Promise<T>; resolve: (value: T) => void } {
   ok('selection snapshot - 범위 선택을 받는다', nabi.select(offered));
   try {
     (offered.focus as { offset: number }).offset = 0;
-  } catch {
-    // 동결된 값이면 외부 쓰기가 거절되는 것이 계약이다.
-    // A frozen value is contractually expected to reject external writes.
-  }
+  } catch {}
   eq(
     'selection snapshot - select에 넘긴 객체의 뒤늦은 변이가 내부 상태를 못 바꾼다',
     nabi.getSelection().focus.offset,
@@ -79,10 +74,7 @@ function deferred<T>(): { promise: Promise<T>; resolve: (value: T) => void } {
   const exposed = nabi.getSelection();
   try {
     (exposed.anchor as { offset: number }).offset = 1;
-  } catch {
-    // 동결된 snapshot이면 이 쓰기가 거절된다.
-    // A frozen snapshot rejects this write.
-  }
+  } catch {}
   eq('selection snapshot - getSelection 반환값의 변이가 내부 상태를 못 바꾼다', nabi.getSelection().anchor.offset, 0);
 }
 
@@ -146,24 +138,16 @@ function deferred<T>(): { promise: Promise<T>; resolve: (value: T) => void } {
         commandRuns += 1;
         try {
           (doc as unknown[]).push('poison');
-        } catch {
-          /* frozen callback tree */
-        }
+        } catch {}
         try {
           (selection.focus.path as number[]).push(9);
-        } catch {
-          /* frozen selection */
-        }
+        } catch {}
         try {
           (args['nested'] as { value: number }).value = 9;
-        } catch {
-          /* frozen args */
-        }
+        } catch {}
         try {
           (env.lumps as Set<string>).add('poison');
-        } catch {
-          /* read-only facade */
-        }
+        } catch {}
         throw new Error('command exploded');
       },
       returnBadSelection(doc, selection) {

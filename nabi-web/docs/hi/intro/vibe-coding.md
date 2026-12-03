@@ -5,7 +5,7 @@ description: coding agents को मौजूदा public API और दस्
 
 # AI वाइब कोडिंग
 
-NABI NOTE में AI और automation tools के लिए [`llms.txt`](/llms.txt) है। agent से पूरी library का अनुमान लगवाने के बजाय पहले यह index पढ़वाएँ और फिर केवल आवश्यक विषय दस्तावेज़ों तक भेजें; उत्तर और implementation दोनों अधिक सटीक होंगे।
+AI और ऑटोमेशन टूल के लिए [`llms.txt`](/llms.txt) से शुरू करें और सिर्फ़ काम के लिए ज़रूरी दस्तावेज़ पढ़ें।
 
 ## तुरंत उपयोग करने योग्य prompt
 
@@ -27,8 +27,6 @@ implementation के बाद type check और build चलाएँ, और 
 यदि agent URL नहीं पढ़ सकता, तो `llms.txt` और इस काम से संबंधित subdocuments की सामग्री conversation में दें।
 
 ## केवल आवश्यक दस्तावेज़ चुनवाएँ
-
-`llms.txt` छोटा guide index है। शुरू से सारे दस्तावेज़ देने के बजाय काम से मेल खाने वाले दस्तावेज़ चुनना बेहतर है।
 
 - npm से editor assemble करने के लिए [`quickstart-npm.md`](https://nabi.saro.me/llms/quickstart-npm.md) पढ़वाएँ।
 - CDN example के लिए [`quickstart-cdn.md`](https://nabi.saro.me/llms/quickstart-cdn.md) उपयोग करें।

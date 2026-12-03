@@ -1,6 +1,6 @@
 # CDN quickstart
 
-The browser build exposes the root API as a single global. Pin a package version in production.
+The browser build exposes the root API as `NabiNote`. Pin a version in production.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nabi-note@1.0.0/dist/nabi.css">

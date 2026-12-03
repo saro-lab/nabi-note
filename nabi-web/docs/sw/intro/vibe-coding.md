@@ -5,7 +5,7 @@ description: Huwasaidia mawakala wa programu kutumia NABI NOTE kwa usahihi kwa k
 
 # Uandishi wa msimbo kwa mtindo wa AI
 
-NABI NOTE hutoa [`llms.txt`](/llms.txt) kwa zana za AI na uendeshaji otomatiki. Badala ya kumwomba wakala akisie maktaba nzima, anza na faharasa hiyo na umwambie asome nyaraka zinazohitajika kwa kazi husika tu.
+Kwa zana za AI na otomatiki, anza na [`llms.txt`](/llms.txt) kisha soma nyaraka zinazohitajika kwa kazi hiyo tu.
 
 ## Prompt ya kuanzia
 
@@ -27,8 +27,6 @@ Baada ya utekelezaji, endesha ukaguzi wa types na build, kisha ripoti faili zili
 Ikiwa wakala hawezi kufungua URL, jumuisha `llms.txt` na nyaraka husika zilizounganishwa kwenye mazungumzo.
 
 ## Mwelekeze kwenye anachohitaji tu
-
-`llms.txt` ni faharasa fupi. Kumpa wakala kurasa zinazohusika tu kwa kawaida kuna faida zaidi kuliko kutuma nyaraka zote kwa wakati mmoja.
 
 - kuunda kwa npm: [`quickstart-npm.md`](https://nabi.saro.me/llms/quickstart-npm.md)
 - usanidi wa CDN: [`quickstart-cdn.md`](https://nabi.saro.me/llms/quickstart-cdn.md)

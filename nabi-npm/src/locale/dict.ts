@@ -1,15 +1,9 @@
-// 말 사전은 하나뿐이다 — 코어가 쓰는 말만 여기 살고, wing 버튼·상황 줄 이름은 그 wing 선언에 붙어야 wing을 빼면 이름도 함께 사라진다.
-// One dictionary only — only the words core itself uses live here; a wing's button/context names stay attached to that wing's declaration, so removing the wing removes its words too.
 import { normalizedLocale } from './normalize.js';
 import { completeLocaleTree } from './complete.js';
 
-// 로케일 코드 → 그 말. `en` 은 폴백이라 사실상 필수다.
-// Locale code to its text; `en` is the fallback, so it's effectively required.
 export type LocaleText = Readonly<Record<string, string>>;
 export type Dictionary = Readonly<Record<string, LocaleText>>;
 
-// 코어가 제공하는 언어 목록. 사전이 이 목록을 강제하지는 않는다 — 목록은 호스트가 고르는 자리의 안내다.
-// The languages core ships; the dictionary doesn't enforce this list — it's just guidance for wherever a host builds a picker.
 export const LOCALES: readonly string[] = [
   'en',
   'zh',
@@ -37,12 +31,8 @@ export const LOCALES: readonly string[] = [
   'it',
 ];
 
-// 오른쪽에서 왼쪽으로 쓰는 말. 사전의 폴백은 글 방향과 독립적이다.
-// Right-to-left languages; the dictionary's fallback is independent of text direction.
 export const RTL_LOCALES: readonly string[] = ['ar', 'ur', 'fa'];
 
-// 말 하나의 글 방향 — 모르는 말은 en과 같은 결로 좌횡서다. 방향은 그 말에 딸린 사실이라 사전 옆에 살고, 서버(nabi-note/ssr)도 미리 그릴 HTML에 같은 dir을 적으려면 이 답이 필요하다.
-// A locale's text direction — an unknown locale defaults ltr, the same fallback logic as en. Direction lives beside the dictionary since it's a fact about the language, and the server (nabi-note/ssr) needs this same answer to set `dir` on pre-rendered HTML.
 export function localeDirection(code: string | undefined): 'ltr' | 'rtl' {
   return RTL_LOCALES.includes(normalizedLocale(code)) ? 'rtl' : 'ltr';
 }
@@ -127,9 +117,6 @@ const RAW_DICTIONARY: Dictionary = {
     it: 'Scorri l’indice verso il basso',
   },
 
-  // --- 갈래의 이름 (`wing.<w>`) ----------------------------------------------------------------
-  // ui가 이름을 찾는 마지막 자리다(t.pick(decl.label, `wing.${wing.w}`)). 대개 선언이 제 이름을 들고 있어 여기 올 일이 없지만, 단추를 여럿 내는 갈래(정렬처럼)는 갈래 자체엔 이름이 없어 한 낱말로 불러야 할 때 이걸 쓴다.
-  // The last place ui looks up a name (t.pick(decl.label, `wing.${wing.w}`)). Usually the declaration already carries its own name, but a wing exposing several buttons (like alignment) has none for the group itself, so anywhere needing to name the group in one word falls back here.
   'wing.align': {
     ko: '정렬',
     en: 'Alignment',
@@ -147,7 +134,6 @@ const RAW_DICTIONARY: Dictionary = {
     id: 'Perataan',
   },
 
-  // --- old 코어 아홉 마디 (모든 로케일 그대로) -------------------------------------------------
   preview: {
     ko: '미리보기',
     en: 'Preview',
@@ -244,8 +230,6 @@ const RAW_DICTIONARY: Dictionary = {
     ur: 'براہ کرم فائلیں یہاں چھوڑیں',
     id: 'Silakan letakkan berkas di sini',
   },
-  // confirm과 다른 확인 단추 글자 — confirm은 물음에 답하는 말(정말 지울까요?)이고 이건 주소 칸 옆의 짧은 한 줄짜리 단추라, 나라마다 그 화면 관례의 확인 글자를 쓴다(러시아어 Подтвердить처럼 confirm을 그대로 쓰면 칸을 넘친다). 사람이 읽고 누르는 자리라 모든 로케일을 다 채운다.
-  // A confirm-button label distinct from `confirm` — `confirm` answers a question ("Really delete?"), while this is a short button beside an address field, so each locale uses its own screen convention for OK (many just keep "OK" as-is, which is convention, not an invented translation; reusing `confirm` would overflow the field, e.g. Russian "Подтвердить"). Filled for every locale since it's read and pressed directly.
   ok: {
     ko: '확인',
     en: 'OK',
@@ -262,8 +246,6 @@ const RAW_DICTIONARY: Dictionary = {
     ur: 'ٹھیک ہے',
     id: 'OK',
   },
-  // 마크 단추를 눌렀는데 캐럿이 접혀 있을 때의 말 — 포인터는 선택을 안 만드니 이 말이 그 침묵을 대신한다. 한 마디로 끝낸다(사실만 말하면 할 일은 저절로 읽힌다).
-  // Shown when a mark button is clicked with the caret collapsed — a pointer click makes no selection, so this fills that silence. Kept to one short sentence; stating only what's missing makes the next step obvious.
   noTarget: {
     ko: '선택된 글자가 없습니다.',
     en: 'No text selected.',
@@ -313,7 +295,6 @@ const RAW_DICTIONARY: Dictionary = {
     id: 'Kesalahan format — data tidak dapat dibaca',
   },
 
-  // --- 새 판이 더 쓰는 말 ---------------------------------------------------------------------
   cancel: { ko: '취소', en: 'Cancel', ru: 'Отмена' },
   apply: { ko: '적용', en: 'Apply' },
   toolbar: { ko: '도구 모음', en: 'Toolbar' },
@@ -609,17 +590,11 @@ const RAW_DICTIONARY: Dictionary = {
     it: 'L’inserimento è stato annullato perché il documento è cambiato.',
   },
   gridSize: { ko: '{rows} × {cols}', en: '{rows} × {cols}' },
-  // 힌트(Shift 연타) 안내 — 버튼 툴팁 꼬리에 붙는다.
-  // A shortcut-hint suffix (Shift double-tap), appended to a button's tooltip.
   hintTail: { ko: '{label} (⇧⇧ {key})', en: '{label} (⇧⇧ {key})' },
-  // 연타 이름표 — 힌트의 ⇧⇧와 같은 무늬로 '그 키를 두 번'을 그린다. 자판 글자뿐이라 옮길 말이 없다(hintTail과 같은 판단).
-  // A double-tap label — draws "press that key twice" with the same pattern as the ⇧⇧ hint. Just a keyboard glyph, nothing to translate (same call as hintTail).
   twiceTail: { ko: '{label} ({key} {key})', en: '{label} ({key} {key})' },
   hintsOn: { ko: '단축 힌트', en: 'Shortcut hints' },
   lightbox: { ko: '크게 보기', en: 'View image' },
   chooseFile: { ko: '파일 선택', en: 'Choose files' },
-  // 빈 편집기의 안내글 — 아무것도 없을 때 첫 줄에 흐리게 선다(시트가 --nabi-placeholder로 읽는다). 문서를 열자마자 눈에 드는 말이라 모든 로케일을 다 채운다.
-  // The empty-editor hint — shown faded on the first line when there's nothing else (read by the stylesheet as --nabi-placeholder). Filled for every locale since it's the first thing seen on opening a document.
   placeholder: {
     ko: '여기에 글을 입력해 주세요',
     en: 'Please write here…',
@@ -637,7 +612,6 @@ const RAW_DICTIONARY: Dictionary = {
     id: 'Silakan tulis di sini…',
   },
 
-  // --- 로컬 기록 판 -----------------------------------------------------------------------------
   'history.title': {
     ko: '로컬 기록',
     en: 'Local history',
@@ -718,8 +692,6 @@ const RAW_DICTIONARY: Dictionary = {
     ur: 'یہ اندراج حذف کریں',
     id: 'Hapus entri ini',
   },
-  // 지우기는 되돌리기가 없다 — 되돌리기는 문서의 것이지 저장소의 것이 아니다. 그래서 묻는다.
-  // Clearing has no undo — undo belongs to the document, not the store — so this asks first.
   'history.clearAsk': {
     ko: '로컬 기록을 전부 지웁니다. 되돌릴 수 없습니다. 계속할까요?',
     en: 'This clears the whole local history. It cannot be undone. Continue?',
@@ -752,8 +724,6 @@ const RAW_DICTIONARY: Dictionary = {
     ur: 'یہ اندراج حذف ہو جائے گا۔ واپس نہیں لایا جا سکتا۔ جاری رکھیں؟',
     id: 'Entri ini akan dihapus dan tidak bisa dikembalikan. Lanjutkan?',
   },
-  // 저장소가 막힌 자리에서 wing 단추를 눌렀을 때의 말 — 무엇을 해야 하는지까지 담아 모든 로케일을 다 채운다. 폴백 영어만 뜨면 '안 되는구나'만 남고 해결법이 안 읽힌다.
-  // Shown when a wing button is pressed where storage is blocked — filled for every locale since it also states what to do; an English fallback alone would leave only "it doesn't work," losing the fix.
   'history.blocked': {
     ko: '브라우저의 저장소 접근 제한으로 로컬 기록을 사용할 수 없습니다.\n로컬 파일(file://)로 열었다면 서버를 통해 페이지를 열어 주세요.',
     en: 'Local history is unavailable because the browser has restricted access to storage.\nIf you opened a local file (file://), please open the page through a web server.',
@@ -770,17 +740,12 @@ const RAW_DICTIONARY: Dictionary = {
     ur: 'براؤزر نے اسٹوریج تک رسائی محدود کر دی ہے، اس لیے مقامی تاریخ دستیاب نہیں ہے۔\nاگر آپ نے مقامی فائل (file://) کھولی ہے تو براہ کرم صفحہ ویب سرور کے ذریعے کھولیں۔',
     id: 'Riwayat lokal tidak tersedia karena peramban membatasi akses ke penyimpanan.\nJika Anda membuka berkas lokal (file://), silakan buka halaman melalui server web.',
   },
-  // 목록의 만든 때 — 고친 때와 벌어진 줄에만 선다. `{when}` 은 아래의 "얼마 전" 한 마디다.
-  // The list's created-time label — shown only on a row where it differs from the modified time; `{when}` is one of the "time ago" entries below.
   'history.created': { ko: '만든 때 {when}', en: 'created {when}' },
   'history.now': { ko: '방금', en: 'just now' },
   'history.minutes': { ko: '{n}분 전', en: '{n} min ago' },
   'history.hours': { ko: '{n}시간 전', en: '{n} h ago' },
   'history.days': { ko: '{n}일 전', en: '{n} d ago' },
 
-  // --- 붙여넣기 판 (모든 로케일 — 사람이 읽고 고르는 자리다) -----------------------------------
-  // 판이 뜨는 자리는 하나 — 붙여넣은 것을 읽는 길이 둘 이상일 때다. 제목은 지금 무슨 동작 중인지만 말한다(형식은 나란히 선 셋이 이미 보여 준다). 형식 이름(HTML·MARKDOWN·TEXT·NABI)은 사전에 안 산다 — 확장자에 가깝고 줄이 흔들리면 안 되니 io/marks.ts에 영어 고정 대문자로 둔다.
-  // The panel appears in exactly one place: when a paste can be read more than one way. The title just names the action underway — the three format choices shown side by side already say what was detected. Format names (HTML/MARKDOWN/TEXT/NABI) don't live in the dictionary — closer to extensions than words, and translating them would jitter the row, so they stay fixed English caps in io/marks.ts.
   'io.title': {
     ko: '붙여넣기',
     en: 'Paste',
@@ -797,9 +762,6 @@ const RAW_DICTIONARY: Dictionary = {
     ur: 'پیسٹ کریں',
     id: 'Tempel',
   },
-  // --- 저장 판 (모든 로케일 — 사람이 읽고 누르는 자리다) ---------------------------------------
-  // 판이 뜨는 자리는 하나 — 저장 단추와 ⌘S(형식이 여럿이 된 뒤로는 '그대로 저장' 하나로 안 끝난다). 제목은 한 낱말이다(주인 지시: '문서저장 → 저장') — 판 가운데 서는 글자라 길면 아래 격자 셋과 무게가 안 맞는다.
-  // The panel appears in exactly one place: the save button and Cmd+S — once there were several formats, "just save as-is" stopped being a single answer. The title is one word by design (owner's call: "Save document" shortened to "Save"), since it sits centered above the three format cells and a longer title would outweigh them.
   'save.title': {
     ko: '저장',
     en: 'Save',
@@ -816,8 +778,6 @@ const RAW_DICTIONARY: Dictionary = {
     ur: 'محفوظ کریں',
     id: 'Simpan',
   },
-  // 이름 칸의 이름 — 저장 wing 의 선언에서 옮겨 왔다(칸이 wing 이 아니라 판의 것이 되었다).
-  // The name-field label, moved here from the save wing's own declaration now that the field belongs to the panel, not the wing.
   'save.name': {
     ko: '파일 이름',
     en: 'File name',
@@ -834,8 +794,6 @@ const RAW_DICTIONARY: Dictionary = {
     ur: 'فائل کا نام',
     id: 'Nama berkas',
   },
-  // 형식 칸의 도우미 말 — {ext}는 확장자다(판엔 점 없는 대문자 MD가 서고 이 말이 그 칸의 aria-label이 된다). 칸이 곧 저장이다(확인 단추 없음).
-  // The helper text for a format cell — `{ext}` is the extension (the panel shows a bare uppercase like MD, and this text becomes that cell's aria-label). Clicking the cell saves directly; there's no separate confirm button.
   'save.as': {
     ko: '{ext} 로 저장',
     en: 'Save as {ext}',
@@ -852,8 +810,6 @@ const RAW_DICTIONARY: Dictionary = {
     ur: '{ext} کے طور پر محفوظ کریں',
     id: 'Simpan sebagai {ext}',
   },
-  // 되돌아오지 못한다는 표시 — 막는 게 아니라 알리는 것(md가 그 자리)이다. 이름 아래 아주 작은 글씨라 짧아야 한다(주인 지시: '(손실저장)').
-  // Flags a lossy round trip — informs, doesn't block (md is the case that needs it). Rendered as tiny text under the name, so it must stay short (owner's call: "(lossy)").
   'save.lossy': {
     ko: '(손실저장)',
     en: '(lossy)',
@@ -871,9 +827,6 @@ const RAW_DICTIONARY: Dictionary = {
     id: '(ada yang hilang)',
   },
 
-  // --- 업로드가 거절할 때의 말 (모든 로케일 — 무엇을 고쳐야 하는지 아는 자리라 폴백 영어를 안 보인다) --
-  // 자리표 {name}·{max}는 파일 이름과 한도다. 올라가는 첨부의 이름이지 파일 이름이 아니다 — 무엇이 들어오는 중인지가 중요하고, 끝난 뒤엔 링크 글자가 그 파일이 뭐였는지 말한다.
-  // Placeholders `{name}`/`{max}` are the file name and the limit. Names the in-flight attachment, not the final file — what matters while uploading is what's coming in; once done, the link's own text says what it was.
   'upload.attachment': {
     ko: '첨부파일',
     en: 'Attachment',
@@ -954,9 +907,6 @@ const RAW_DICTIONARY: Dictionary = {
     ur: 'ایک بار میں زیادہ سے زیادہ {max}',
     id: 'maksimal {max} sekali unggah',
   },
-  // --- 업로드가 실패했을 때의 말 (예전엔 전부 침묵이던 자리) ------------------------------------
-  // 전송 훅이 던졌거나 주소를 못 돌려준 파일. 한 파일이면 이름을, 여럿이면 수를 말한다(이름 다섯을 늘어놓으면 몇 개가 안 됐는지가 안 읽힌다).
-  // A file whose upload hook threw or never returned an address. Names it if there's one, counts it if there are several; listing five names would bury how many actually failed.
   'upload.failed': {
     ko: '{name} — 업로드하지 못했습니다.',
     en: '{name} — upload failed',
@@ -989,8 +939,6 @@ const RAW_DICTIONARY: Dictionary = {
     ur: '{n} فائلیں اپ لوڈ نہیں ہو سکیں',
     id: '{n} berkas gagal diunggah',
   },
-  // 도는 배치가 있는 동안 떨어뜨린 파일 — 무시되지만, 무시됐다는 것만은 말한다(다시 하면 된다).
-  // A file dropped while a batch is already running — it's ignored, but this at least says so (just try again).
   'upload.busy': {
     ko: '파일을 업로드하고 있습니다. 완료된 후 다시 시도해 주세요.',
     en: 'An upload is in progress. Please try again after it finishes.',
@@ -1007,7 +955,6 @@ const RAW_DICTIONARY: Dictionary = {
     ur: 'اپ لوڈ جاری ہے۔ براہ کرم مکمل ہونے کے بعد دوبارہ کوشش کریں۔',
     id: 'Unggahan sedang berlangsung. Silakan coba lagi setelah selesai.',
   },
-  // --- diff 화면의 말 --------------------------------------------------------------------------
   'diff.mergePrevious': { ko: '이전 내용 반영', en: 'Apply previous content' },
   'merge.base': { ko: '편집 시작 버전', en: 'Base version' },
   'merge.result': { ko: '현재 편집 결과', en: 'Editable result' },

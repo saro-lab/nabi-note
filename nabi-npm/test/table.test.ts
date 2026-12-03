@@ -1,5 +1,3 @@
-// 표 그물 — 옛 표 버그 다섯 가지가 구조적으로 재발하지 않는지 고정한다: grid 수학, repair(들쭉 행·span 초과 등), 병합 토글, 제목 행/열 토글, onKey(tab 이동·경계 보호).
-// Table test net pinning down five historical table bugs so they can't structurally recur — grid math, repair (ragged rows, span overflow, etc.), merge toggling, header row/column toggling, and onKey (tab movement, boundary guards).
 import { cocoon, isElement, type ElementNode, type NabiNode } from '../src/schema/index.js';
 import { nodeAt, positionExists, type Position } from '../src/doc/index.js';
 import { caretAt, type Selection } from '../src/caret/index.js';
@@ -23,8 +21,6 @@ import {
 import { tinyHtml } from './tiny-html.js';
 import { done, eq, ok } from './net.js';
 
-// defaultWings 가 이제 표를 품는다 — 중복 등록을 피한다.
-// defaultWings now includes the table wing — avoid double registration.
 const WINGS = defaultWings.some((w) => w.w === 'table') ? [...defaultWings] : [...defaultWings, tableWing];
 const registry = makeRegistry(WINGS);
 const env = registry.env;
@@ -39,11 +35,7 @@ const range = (a: Position, b: Position): Selection => ({ anchor: a, focus: b })
 
 const make = (doc: readonly unknown[]) => $createNabiWith(WINGS, { doc, parseHtml: tinyHtml }).nabi;
 
-// 2×2 표(a·b / c·d)를 래퍼문단에 세운 문서.
-// A 2x2 table (a·b / c·d) wrapped in a paragraph.
 const grid22 = (): ElementNode => p([el('table', [tr(td(['a']), td(['b'])), tr(td(['c']), td(['d']))])]);
-
-// --- registry — 표가 계약을 지난다 -------------------------------------------------------------
 
 ok('표 wing 이 defaultWings 와 함께 등록된다', registry.wings.length === WINGS.length);
 ok('tr·td 는 표의 부품이다', registry.ownerOf('tr') === tableWing && registry.ownerOf('td') === tableWing);
@@ -55,8 +47,6 @@ ok(
   '칸 드래그 부속이 선언형으로 실린다',
   tableWing.attach !== undefined && registry.attaches.includes(tableWing.attach),
 );
-
-// --- grid 수학 ---------------------------------------------------------------------------------
 
 {
   const t = el('table', [tr(td(['a']), td(['b'])), tr(td(['c']), td(['d']))]);
@@ -154,8 +144,6 @@ eq('spanOf — 숫자도 받는다', spanOf(3), 3);
   eq('withSpans — 값은 문자열', grown.a?.['colspan'], '2');
 }
 
-// --- repair — 모든 입력 경로가 한 규칙 --------------------------------------------------
-
 {
   const ragged = el('table', [tr(td(['a']), td(['b'])), tr(td(['c']))]);
   const fixed = repairTable(ragged);
@@ -221,8 +209,6 @@ eq('spanOf — 숫자도 받는다', spanOf(3), 3);
   ok('칸 repair 도 멱등이다(참조 유지)', repairCell(fixed) === fixed);
 }
 {
-  // cocoon 경로 — 맨몸 표·들쭉 행·칸 속 중첩 표도 setJson 급 입력처럼 같은 규칙을 탄다.
-  // cocoon path — bare tables, ragged rows, and nested tables all go through the same repair rule as setJson-level input.
   const nested = el('td', [el('table', [tr(td(['깊은']))])]);
   const doc = cocoon([el('table', [tr(nested, td(['b'])), tr(td(['c']))])], env);
   const table = (doc[0] as ElementNode).ch[0] as ElementNode;
@@ -233,8 +219,6 @@ eq('spanOf — 숫자도 받는다', spanOf(3), 3);
   ok('칸 속 중첩 표는 글줄로 눌린다', isElement(first) && first.w === 'p' && first.ch.includes('깊은'));
 }
 {
-  // 빈 칸(<td></td>)에서 isElement 가 undefined 를 못 걸러 repairCell 이 터졌었다 — 옛 글이 반드시 밟는 길이라 입구 셋을 다 세운다.
-  // Empty <td></td> used to crash repairCell because isElement let undefined slip through — legacy content always hits this path, so all three entry points are covered.
   const emptyCellShape = { w: 'td', ch: [{ w: 'p', ch: [] }] };
   const nabi = make([]);
   ok('빈 칸 HTML — setHtml 이 참', nabi.setHtml('<table><tr><td>a</td><td></td></tr></table>'));
@@ -257,8 +241,6 @@ eq('spanOf — 숫자도 받는다', spanOf(3), 3);
   eq('repairCell 직접 — 빈 칸은 문단 하나', repairCell(el('td', [])).ch, [{ w: 'p', ch: [] }]);
 }
 {
-  // 실전 원문(제목행+링크 칸+빈 칸) — 안 터지는 것으로 끝이 아니다, 내용 유지와 빈 칸 교정이 둘 다 맞아야 한다.
-  // Real-world input (header row + link cell + empty cell) — not crashing isn't enough; content must survive and the empty cell must be repaired in place.
   const nabi = make([]);
   ok(
     '실전 원문 — setHtml 이 참',
@@ -285,8 +267,6 @@ eq('spanOf — 숫자도 받는다', spanOf(3), 3);
   ok('칸 속 그림은 보존된다', isElement(para) && para.ch.some((n) => isElement(n) && n.w === 'img'));
 }
 
-// --- HTML — th 왕복·횡스크롤 겉옷 --------------------------------------------------------------
-
 {
   const nabi = make([grid22()]);
   const html = nabi.getHtml();
@@ -311,8 +291,6 @@ eq('spanOf — 숫자도 받는다', spanOf(3), 3);
   eq('setHtml 경로도 격자 복구를 탄다', cellGrid(table).cells.length, 4);
 }
 
-// --- 커맨드 — 행·열·병합·제목 ------------------------------------------------------------------
-
 const caretExists = (name: string, nabi: ReturnType<typeof make>): void => {
   const sel = nabi.getSelection();
   ok(name, positionExists(hostOf(nabi).doc(), sel.focus, env) && positionExists(hostOf(nabi).doc(), sel.anchor, env));
@@ -327,8 +305,6 @@ const caretExists = (name: string, nabi: ReturnType<typeof make>): void => {
   caretExists('insertTable — 캐럿 실재', nabi);
   eq('insertTable — 캐럿은 첫 칸', nabi.getSelection().focus.path, [0, 0, 0, 0, 0]);
 }
-
-// --- 새 표의 첫 행은 예외 없이 제목 행 ----------------------------------------------------------
 
 {
   const nabi = make([p([])]);
@@ -377,8 +353,6 @@ const caretExists = (name: string, nabi: ReturnType<typeof make>): void => {
   );
 }
 {
-  // 행 수와 무관하게 첫 행은 제목이다 — 한 행짜리 표도 예외 없다.
-  // The rule ignores row count — even a single-row table gets a header row, no exception.
   const nabi = make([p([])]);
   nabi.applyCommand('insertTable', { rows: 1, cols: 3 });
   const g = cellGrid((hostOf(nabi).doc()[0] as ElementNode).ch[0] as ElementNode);
@@ -389,8 +363,6 @@ const caretExists = (name: string, nabi: ReturnType<typeof make>): void => {
   );
 }
 {
-  // 제목 행 자동 지정은 생성 경로에만 선다 — 들여오거나 이미 있는 문서는 그대로 둔다.
-  // Auto header-row assignment applies only on the create path — imported or existing docs are left as-is.
   const imported = make([]);
   imported.setHtml('<table><tr><td>a</td><td>b</td></tr><tr><td>c</td><td>d</td></tr></table>');
   const g = cellGrid((hostOf(imported).doc()[0] as ElementNode).ch[0] as ElementNode);
@@ -400,8 +372,6 @@ const caretExists = (name: string, nabi: ReturnType<typeof make>): void => {
   const g2 = cellGrid((hostOf(loaded).doc()[0] as ElementNode).ch[0] as ElementNode);
   eq('setJson(cocoon) 로 들어온 표도 그대로다', g2.cells.filter((c) => c.cell.a?.['th'] === 1).length, 0);
 }
-
-// --- 상황 줄에서 표삭제 단추를 걷었다 — 지우는 길은 남는다 ------------------------------------
 
 {
   const names = (tableWing.context?.controls ?? []).map((control) => control.name);
@@ -421,8 +391,6 @@ const caretExists = (name: string, nabi: ReturnType<typeof make>): void => {
   );
 }
 
-// --- 표 만들기 격자 — 작은 화면에서는 5×5 -------------------------------------------------------
-
 {
   const css = tableWing.styles ?? '';
   ok('작은 화면 분기가 표 시트에 있다', css.includes('.nabi-narrow .nabi-grid'));
@@ -435,7 +403,7 @@ const caretExists = (name: string, nabi: ReturnType<typeof make>): void => {
 }
 {
   const nabi = make([grid22()]);
-  nabi.select(caretAt(at([0, 0, 0, 0, 0], 0))); // a 칸
+  nabi.select(caretAt(at([0, 0, 0, 0, 0], 0)));
   nabi.applyCommand('addRowBelow');
   eq('addRowBelow — 행 셋', cellGrid((hostOf(nabi).doc()[0] as ElementNode).ch[0] as ElementNode).rows, 3);
   caretExists('addRowBelow — 캐럿 실재(새 행)', nabi);
@@ -484,11 +452,9 @@ const caretExists = (name: string, nabi: ReturnType<typeof make>): void => {
   );
 }
 {
-  // 위에서 내려온 rowspan 행 삭제 — 병합 칸이 아랫줄로 옮겨 한 칸을 메운다.
-  // Deleting a row under an inbound rowspan — the merged cell moves down to fill the gap.
   const t = el('table', [tr(td(['a'], { rowspan: '2' }), td(['b'])), tr(td(['c'])), tr(td(['d']), td(['e']))]);
   const nabi = make([p([t])]);
-  nabi.select(caretAt(at([0, 0, 0, 0, 0], 0))); // a(병합 시작 줄)
+  nabi.select(caretAt(at([0, 0, 0, 0, 0], 0)));
   nabi.applyCommand('deleteRow');
   const g = cellGrid((hostOf(nabi).doc()[0] as ElementNode).ch[0] as ElementNode);
   eq('병합 시작 줄 삭제 — 남은 격자도 직사각형', [g.rows, g.columns], [2, 2]);
@@ -499,11 +465,9 @@ const caretExists = (name: string, nabi: ReturnType<typeof make>): void => {
   caretExists('병합 행 삭제 뒤 캐럿 실재', nabi);
 }
 
-// --- 병합 토글 하나 --------------------------------------------------------------------
-
 {
   const nabi = make([grid22()]);
-  const sel = range(at([0, 0, 0, 0, 0], 0), at([0, 0, 1, 1, 0], 1)); // a 처음 ~ d 끝
+  const sel = range(at([0, 0, 0, 0, 0], 0), at([0, 0, 1, 1, 0], 1));
   const boxed = selectionBox(hostOf(nabi).doc(), sel);
   eq('selectionBox — 2×2 네 칸', boxed?.cells.length, 4);
   eq('selectionBox — 접힌 캐럿은 null', selectionBox(hostOf(nabi).doc(), caretAt(at([0, 0, 0, 0, 0], 0))), null);
@@ -541,8 +505,6 @@ const caretExists = (name: string, nabi: ReturnType<typeof make>): void => {
   nabi.select(range(at([0, 0, 0, 0, 0], 0), at([1, 0, 0, 0, 0], 1)));
   eq('다른 표에 걸친 병합은 pass', nabi.applyCommand('mergeCells'), false);
 }
-
-// --- 제목 행·열 토글 -------------------------------------------------------------------
 
 {
   const nabi = make([grid22()]);
@@ -590,8 +552,6 @@ const caretExists = (name: string, nabi: ReturnType<typeof make>): void => {
   );
 }
 
-// --- onKey — tab 칸 이동 · Shift+방향키/삭제는 pass ---------------------------------------
-
 {
   const nabi = make([grid22()]);
   const doc = hostOf(nabi).doc();
@@ -612,8 +572,6 @@ const caretExists = (name: string, nabi: ReturnType<typeof make>): void => {
   );
   eq('마지막 칸의 tab — 캐럿은 새 행 첫 칸', grown?.selection.focus.path, [0, 0, 2, 0, 0]);
 
-  // 화살표는 격자를 따라 걷는다 — 화면 좌표 기준 브라우저 걸음은 칸 폭이 다르면 옆 열로 샌다.
-  // Arrows move along the grid — screen-coordinate movement drifts into the wrong column when cell widths differ.
   const arrow = (dir: 'left' | 'right' | 'up' | 'down', sel: Selection) =>
     routeKey({ key: 'arrow', dir }, doc, sel, env, registry);
 
@@ -655,8 +613,6 @@ const caretExists = (name: string, nabi: ReturnType<typeof make>): void => {
   );
 }
 {
-  // 칸 경계 보호 — 칸 첫머리 백스페이스는 코어 삭제 표에서도 무반응이다(형제 문단이 없어서).
-  // Cell-boundary guard — backspace at a cell's start is a no-op even in the core delete table (no sibling paragraph to merge with).
   const nabi = make([grid22()]);
   nabi.select(caretAt(at([0, 0, 0, 0, 0], 0)));
   const before = hostOf(nabi).doc();

@@ -1,5 +1,3 @@
-// cocoon 을 지나면 나비트리 불변식이 선다(래퍼문단·attrs 화이트리스트 등) — 세부는 각 함수 주석에.
-// Passing through cocoon establishes nabi-tree invariants; per-invariant detail lives on each function below.
 import { BR, P } from './reserved.js';
 import { canonicalTextLines } from './text.js';
 import { $callbackTree, $snapshotNodes } from './raw.js';
@@ -14,8 +12,6 @@ import {
   type SchemaEnv,
 } from './env.js';
 
-// 정렬 값은 첫 글자 표기 하나로 통일한다.
-// Alignment values are normalized to a single first-letter code.
 const ALIGNS: ReadonlySet<string> = new Set(['l', 'c', 'r']);
 
 const BUILTIN_ATTRS: Readonly<Record<string, ReadonlySet<string>>> = {
@@ -62,8 +58,6 @@ export function $hasBuiltinAttrSchema(w: string): boolean {
   return Object.prototype.hasOwnProperty.call(BUILTIN_ATTRS, w);
 }
 
-// --- attrs ---------------------------------------------------------------------------------
-
 function sameAttrs(a: Attrs | undefined, b: Attrs | undefined): boolean {
   if (a === b) return true;
   if (!a || !b) return false;
@@ -73,8 +67,6 @@ function sameAttrs(a: Attrs | undefined, b: Attrs | undefined): boolean {
   return ka.every((key) => a[key] === b[key]);
 }
 
-// 글 문단은 h·a·dc·small만, 래퍼문단은 정렬(a)만 남기고 나머진 걷는다 — 옛 저장본의 무효값도 여기서 씻긴다.
-// Text paragraphs keep only h/a/dc/small, wrapper paragraphs only alignment; stale invalid values are dropped here too.
 function paragraphAttrs(a: Attrs | undefined, wrapper: boolean, align = true): Attrs | undefined {
   if (!a) return undefined;
   const out: Record<string, AttrValue> = {};
@@ -92,8 +84,6 @@ function paragraphAttrs(a: Attrs | undefined, wrapper: boolean, align = true): A
   return Object.keys(out).length > 0 ? out : undefined;
 }
 
-// wing attrs 는 일반 규칙만 본다(문자열/유한수, `_` 접두 걷기, 불리언은 1만) — 이름별 화이트리스트는 wing 몫.
-// Wing attrs only get generic checks; per-name whitelisting is each wing's own job.
 function wingAttrs(w: string, a: Attrs | undefined, env: SchemaEnv): Attrs | undefined {
   if (!a) return undefined;
   const closed = $hasClosedBuiltinAttrs(env, w);
@@ -116,8 +106,6 @@ function wingAttrs(w: string, a: Attrs | undefined, env: SchemaEnv): Attrs | und
   }
   return Object.keys(out).length > 0 ? out : undefined;
 }
-
-// --- 재조립 도우미 — 바뀐 것이 없으면 원래 참조를 지킨다 ------------------------------------
 
 function sameChildren(a: readonly NabiNode[], b: readonly NabiNode[]): boolean {
   return a.length === b.length && a.every((node, i) => node === b[i]);
@@ -170,8 +158,6 @@ function runRepair(
   return value === null ? null : repairResult(value, original, env, given.originals);
 }
 
-// --- 인라인 정리 ----------------------------------------------------------------------------
-
 function splitAtBlocks(children: NabiNode[], env: SchemaEnv): (NabiNode[] | ElementNode)[] {
   const parts: (NabiNode[] | ElementNode)[] = [];
   let start = 0;
@@ -222,8 +208,6 @@ function inlineChildren(nodes: readonly NabiNode[], env: SchemaEnv, liftBlocks =
       if (block) push(block);
       continue;
     }
-    // 인라인 단말은 br처럼 속을 비워 세운다 — repair가 거절하면 남길 속이 없으니 통째로 걷는다.
-    // An inline terminal stands with its content emptied like br; if repair rejects it there is nothing to keep, so it goes entirely.
     if (isInlineTerminal(node.w, env)) {
       const fixed = rebuild(node, node.w, wingAttrs(node.w, node.a, env), node.ch.length === 0 ? node.ch : []);
       const repair = repairOf(env, fixed.w);
@@ -235,10 +219,6 @@ function inlineChildren(nodes: readonly NabiNode[], env: SchemaEnv, liftBlocks =
       for (const inner of inlineChildren(node.ch, env, liftBlocks)) push(inner);
       continue;
     }
-    // 마크의 repair 를 여기서 태우는 게 JSON 입구의 값 검사다 — 안 태우면 `javascript:` href 가
-    // HTML 입구와 달리 JSON 입구에선 트리에 그대로 남아 오염된 값이 백엔드로 간다.
-    // Running repair here is JSON's own validation gate — skip it and a `javascript:` href
-    // survives via JSON while HTML strips it, leaking a poisoned value to storage.
     const children = inlineChildren(
       node.ch,
       env,
@@ -260,12 +240,6 @@ function inlineChildren(nodes: readonly NabiNode[], env: SchemaEnv, liftBlocks =
   return out;
 }
 
-// --- 블록 정리 ------------------------------------------------------------------------------
-
-// repair 가 null 을 답하면 물건은 통째로 뺀다(마크처럼 벗기지 않음) — HTML 입구가 못 믿을 그림을
-// 아예 안 들이는 것과 JSON 입구의 답을 맞추기 위해서다.
-// A null repair drops the whole lump (unlike marks, which get unwrapped) so JSON matches
-// HTML's door, which never admits an untrusted image in the first place.
 function lumpNode(node: ElementNode, env: SchemaEnv): ElementNode | null {
   const a = wingAttrs(node.w, node.a, env);
   let next: ElementNode;
@@ -283,8 +257,6 @@ function lumpNode(node: ElementNode, env: SchemaEnv): ElementNode | null {
   return runRepair(repair, next, env);
 }
 
-// p가 아닌 블록 노드 하나 — 갈래(단말/블록 홀더/인라인 홀더)에 따라 속을 고치고 repair를 태운다.
-// One non-`p` block node — its content is cleaned per grade (terminal/block holder/inline holder), then repair runs.
 function blockNode(node: ElementNode, env: SchemaEnv): ElementNode {
   const a = wingAttrs(node.w, node.a, env);
   let next: ElementNode;
@@ -295,13 +267,9 @@ function blockNode(node: ElementNode, env: SchemaEnv): ElementNode {
   } else if (env.inlineHolders.has(node.w)) {
     next = rebuild(node, node.w, a, inlineChildren(node.ch, env));
   } else {
-    // 모르는 타입 — 속을 인라인으로만 고르고 그대로 둔다. 걸러내는 것은 wing 계약의 몫이다.
-    // An unknown type — only its content gets cleaned (as inline) and it's left standing; filtering it out is the wing contract's job.
     next = rebuild(node, node.w, a, inlineChildren(node.ch, env));
   }
   const repair = repairOf(env, next.w);
-  // 블록 자리에서는 벗기지 않는다 — 껍데기만 벗기면 속의 블록들이 갈 곳을 잃는다.
-  // Never unwrapped in a block slot — stripping just the wrapper would leave its inner blocks with nowhere to go.
   if (!repair) return next;
   return runRepair(repair, next, env) ?? next;
 }
@@ -315,8 +283,6 @@ function unwrapUnknown(nodes: readonly NabiNode[], env: SchemaEnv): NabiNode[] {
   return out;
 }
 
-// 문단 하나를 문단 목록으로 — 물건이 섞여 있으면 쪼개지고, 물건 하나뿐이면 래퍼문단이 된다.
-// One paragraph into a list of paragraphs — mixed-in lumps split it apart; a single lone lump becomes a wrapper.
 function paragraph(node: ElementNode, env: SchemaEnv): ElementNode[] {
   const parts = splitAtBlocks(inlineChildren(node.ch, env, true), env);
   return parts.map((part) => {
@@ -328,8 +294,6 @@ function paragraph(node: ElementNode, env: SchemaEnv): ElementNode[] {
   });
 }
 
-// 블록 자리(루트·블록 홀더의 속)의 자식들 — 문단·물건·컨테이너는 블록으로 서고 떠도는 인라인은 이웃끼리 모여 문단 하나로 감싸진다.
-// Children of a block slot (the root or a block holder's content) — paragraphs, lumps, and containers stand as blocks; stray inline neighbors get wrapped together into one paragraph.
 function blockChildren(nodes: readonly NabiNode[], env: SchemaEnv): NabiNode[] {
   const out: NabiNode[] = [];
   let buffer: NabiNode[] = [];
@@ -347,8 +311,6 @@ function blockChildren(nodes: readonly NabiNode[], env: SchemaEnv): NabiNode[] {
       continue;
     }
     if (isLump(node, env)) {
-      // 맨몸 물건 — 래퍼문단을 입는다.
-      // A bare lump — gets a wrapper paragraph put on.
       const wrapped = lumpNode(node, env);
       if (!wrapped) continue;
       flush();
@@ -357,23 +319,15 @@ function blockChildren(nodes: readonly NabiNode[], env: SchemaEnv): NabiNode[] {
     }
     if (isElement(node) && (env.blockHolders.has(node.w) || env.inlineHolders.has(node.w))) {
       flush();
-      // 물건 아닌 구조 조각(행·칸·항목·제목) — 제자리 블록이다.
-      // A structural piece that isn't a lump (row, cell, item, heading) — a block in its own right.
       out.push(blockNode(node, env));
       continue;
     }
-    // 글자·라인·마크·모르는 타입 — 인라인으로 모은다.
-    // Text, line, mark, or an unknown type — collected as inline.
     buffer.push(node);
   }
   flush();
   return out;
 }
 
-// --- _id — 결정적 유도 ----------------------------------------------------------------------
-
-// data-key 로 그대로 나가도 안전한 글자만 받는다 — 밖에서 온 JSON 이 키를 마음대로 정하기 때문이다.
-// Only accepts characters safe to emit as-is in data-key, since incoming JSON can set the key to anything.
 const SAFE_ID = /^[A-Za-z0-9._~-]+$/;
 
 function collectIds(nodes: readonly NabiNode[], seen: Map<string, number>): void {
@@ -386,8 +340,6 @@ function collectIds(nodes: readonly NabiNode[], seen: Map<string, number>): void
   }
 }
 
-// 기존 유효 _id 는 지키고(구조 공유 전제), 빈 자리는 경로에서 결정적으로 유도한다(hydrate 전제).
-// Existing valid `_id`s are kept for structural sharing; empty ones are derived deterministically from path, for hydrate.
 function assignIds(doc: readonly ElementNode[]): NabiDoc {
   const existing = new Map<string, number>();
   collectIds(doc, existing);
@@ -418,19 +370,11 @@ function assignIds(doc: readonly ElementNode[]): NabiDoc {
   return doc.map((node, i) => walk(node, String(i)));
 }
 
-// --- 문 -------------------------------------------------------------------------------------
-
-// 나비트리 전체를 고친다 — 들어오는 것은 느슨한 노드 목록이어도 되고(맨몸 물건·떠도는 글자), 나가는 것은 불변식이 선 문단 배열이다. 문서가 통째로 비면 캐럿이 설 빈 문단 하나를 세운다.
-// Repairs an entire nabi-tree — the input may be a loose node list (a bare lump, stray text); the output is a paragraph array with invariants established. An entirely empty doc gets one empty paragraph for the caret.
 export function cocoon(input: readonly NabiNode[], env: SchemaEnv): NabiDoc {
   const blocks = blockChildren(input, env);
-  // blockChildren은 블록만 내놓지만 타입을 좁혀 둔다.
-  // blockChildren only ever emits blocks; this narrows the type accordingly.
   const doc = blocks.filter(isElement);
   const settled = doc.length > 0 ? doc : [{ w: P, ch: [] } as ElementNode];
   const withIds = assignIds(settled);
-  // 아무것도 안 바뀌었으면 입력 배열 참조를 그대로 돌려준다 — 매 커맨드 호출이 공짜가 되는 길.
-  // If nothing changed, the input array reference is returned as-is — the path that makes every command call free.
   if (withIds.length === input.length && withIds.every((node, i) => node === input[i])) {
     return input as NabiDoc;
   }

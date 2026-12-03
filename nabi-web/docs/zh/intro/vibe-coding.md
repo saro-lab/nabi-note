@@ -5,7 +5,7 @@ description: 帮助编码 agent 读取当前公开 API 和文档边界，从而�
 
 # AI 氛围编程
 
-NABI NOTE 为 AI 和自动化工具提供 [`llms.txt`](/llms.txt)。不要让 agent 猜测整个库，而是先从这个索引开始，只读取任务所需的文档。
+使用 AI 或自动化工具时，先读 [`llms.txt`](/llms.txt)，再按需查阅相关文档。
 
 ## 起始 prompt
 
@@ -27,8 +27,6 @@ After implementation, run type checking and a build, then report changed files a
 如果 agent 无法打开 URL，请把 `llms.txt` 和相关链接文档直接放进对话中。
 
 ## 只指向需要的内容
-
-`llms.txt` 是一个紧凑索引。通常，把相关页面交给 agent 比一次发送所有文档更有用。
 
 - npm 组装: [`quickstart-npm.md`](https://nabi.saro.me/llms/quickstart-npm.md)
 - CDN 设置: [`quickstart-cdn.md`](https://nabi.saro.me/llms/quickstart-cdn.md)

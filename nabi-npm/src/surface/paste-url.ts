@@ -58,8 +58,6 @@ export function resolvePastedUrl(
     const [from, to] = ordered(previousSelection);
     const samePath = (a: readonly number[], b: readonly number[]): boolean =>
       a.length === b.length && a.every((index, at) => b[at] === index);
-    // 같은 URL이 이어지면 텍스트 차이만으로 삽입·삭제 위치를 구분할 수 없다.
-    // Adjacent identical URLs need the editing selection to disambiguate insertions and deletions.
     if (
       change &&
       isCollapsed(selection) &&

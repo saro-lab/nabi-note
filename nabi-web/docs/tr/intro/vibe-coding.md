@@ -5,9 +5,7 @@ description: Kodlama ajanlarının güncel açık API'yi ve belge sınırların�
 
 # Yapay zekâyla vibe coding
 
-NABI NOTE'ta yapay zekâ ve otomasyon araçları için [`llms.txt`](/llms.txt) bulunur. Ajandan tüm kütüphaneyi
-tahmin etmesini istemek yerine önce bu dizini okumasını, sonra yalnızca gerekli konu belgelerine gitmesini
-sağlamak cevapları ve uygulamaları daha doğru yapar.
+Yapay zekâ ve otomasyon araçları için [`llms.txt`](/llms.txt) ile başlayın ve yalnızca görev için gereken belgeleri okuyun.
 
 ## Hemen kullanılabilecek istem
 
@@ -29,9 +27,6 @@ Uygulamadan sonra tür denetimini ve build'i çalıştırın; değişen dosyalar
 URL'leri okuyamayan bir ajansa `llms.txt` içeriğini ve bu işte gereken alt belgeleri konuşmaya ekleyin.
 
 ## Yalnızca gerekli belgeleri seçtirin
-
-`llms.txt` kısa bir yönlendirme dizinidir. Başlangıçta tüm belgeleri vermek yerine işe uygun belgeleri
-belirtmek daha iyidir.
 
 - Düzenleyici npm ile kuruluyorsa [`quickstart-npm.md`](https://nabi.saro.me/llms/quickstart-npm.md) okutun.
 - CDN örnekleri için [`quickstart-cdn.md`](https://nabi.saro.me/llms/quickstart-cdn.md) kullanın.

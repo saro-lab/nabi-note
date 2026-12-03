@@ -9,7 +9,7 @@ import WingDemo from '../../../.vitepress/ui/WingDemo.vue'
 
 # Subrayado
 
-Subraya el texto seleccionado. Aunque puede parecer un enlace, solo es un formato de texto: no añade una dirección ni una acción de navegación.
+Subraya la selección. Puede parecer un enlace, pero no tiene dirección ni lleva a otra página.
 
 <WingDemo path="/wing/inline/underline" />
 

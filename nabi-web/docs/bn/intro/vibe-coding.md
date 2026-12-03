@@ -5,7 +5,7 @@ description: বর্তমান public API ও নথির সীমা ধ�
 
 # AI ভাইব কোডিং
 
-NABI NOTE AI ও automation tool-এর জন্য [`llms.txt`](/llms.txt) দেয়। agent-কে পুরো library অনুমান করতে না বলে, এই সূচক থেকে শুরু করে কাজটির প্রয়োজনীয় নথিগুলোই পড়ান।
+AI ও অটোমেশন টুলের জন্য [`llms.txt`](/llms.txt) দিয়ে শুরু করুন। তারপর শুধু কাজের জন্য প্রয়োজনীয় নথিগুলো পড়ান।
 
 ## শুরু করার prompt
 
@@ -27,8 +27,6 @@ After implementation, run type checking and a build, then report changed files a
 agent URL খুলতে না পারলে কথোপকথনে `llms.txt` ও প্রাসঙ্গিক linked document দিন।
 
 ## কেবল প্রয়োজনীয় বিষয় দেখান
-
-`llms.txt` একটি সংক্ষিপ্ত index। সব নথি একসঙ্গে পাঠানোর চেয়ে agent-কে শুধু প্রাসঙ্গিক পৃষ্ঠা দেওয়া সাধারণত বেশি কাজে লাগে।
 
 - npm assembly: [`quickstart-npm.md`](https://nabi.saro.me/llms/quickstart-npm.md)
 - CDN setup: [`quickstart-cdn.md`](https://nabi.saro.me/llms/quickstart-cdn.md)

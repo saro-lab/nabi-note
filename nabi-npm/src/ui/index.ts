@@ -1,5 +1,3 @@
-// 이 파일의 export는 순수 판정 / 공통 부품 / mount 문, 세 갈래로 묶여 있다 — 아래층(surface·wing·editor)은 이 파일을 모른다.
-// Exports here are grouped in three bands — pure logic, shared parts, mount functions; lower layers (surface, wing, editor) never import this file.
 export {
   aimNode,
   controlValueOf,

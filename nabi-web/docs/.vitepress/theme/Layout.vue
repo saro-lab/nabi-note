@@ -4,8 +4,6 @@
       <header class="g-glass drop-none @min-md:border-b! absolute w-full z-50 text-[0.9rem]">
         <div class="g-frame g-frame-full">
           <div class="header-content select-none flex items-center h-[3rem] gap-1 px-1.5 @max-[46rem]:px-2">
-            <!-- 문턱은 `ui/Menu.vue`의 층 전환과 같은 값이어야 한다 — 어긋나면 버튼 없는 폭이 생긴다. -->
-            <!-- This breakpoint must match `ui/Menu.vue` exactly, or some widths get a menu with no button. -->
             <div v-if="hasMenu" class="hdr-btn g-link-hover min-[60rem]:hidden!" @click="onMenu = !onMenu">
               <Icon name="menu" :weight="1.2" class="text-xl!" />
             </div>
@@ -15,16 +13,12 @@
             </a>
             <div class="flex-1"></div>
 
-            <!-- rem 크기를 쓰고 아이콘 글꼴 대신 인라인 svg로 그린다 — 로고 옆이라 늦게 뜨면 깨진 링크로 보인다. -->
-            <!-- Sized in rem and drawn inline instead of an icon font — next to the site mark, a late icon reads as broken. -->
             <a
               :href="`${root}/guide/getting-started`"
               class="hdr-btn gap-1.5 px-2 font-medium g-link-hover"
               :title="t('menu_docs')"
               :aria-label="t('menu_docs')"
             >
-              <!-- 펼친 책 모양 — 겉장과 등을 그어 "문서"로 읽히게, 둘레선만 써서 옆 아이콘들과 맞춘다. -->
-              <!-- An open book shape reads as "documents"; stroked outline only, to match the icons beside it. -->
               <svg
                 viewBox="0 0 16 16"
                 class="w-[1.05rem] h-[1.05rem]"
@@ -43,14 +37,10 @@
               <span class="@max-[32rem]:hidden!">{{ t('menu_docs') }}</span>
             </a>
 
-            <!-- 읽는 사람이 이미 들어와 있는 그 언어를 찾는다 — 색인은 이 언어의 것 하나다. -->
-            <!-- Searches the language the reader is already in — one index, this one. -->
             <div class="hdr-btn g-link-hover" :title="t('search')" @click="onSearch = true">
               <Icon name="search" :weight="1.6" class="text-[1.05rem]!" />
             </div>
 
-            <!-- GitHub 글리프가 없어 로고를 인라인으로 그리며, 크기는 rem — 줄이 좁아지면 이게 가장 먼저 빠진다. -->
-            <!-- No GitHub glyph in material-symbols, so the logo is inline and sized in rem; first to drop when the bar narrows. -->
             <a
               :href="REPO"
               target="_blank"
@@ -89,8 +79,6 @@
       </div>
     </template>
 
-    <!-- 언어 없이 들어온 루트 — 고르게 한다. 보내 주는 스크립트는 클라이언트에서만 돌기 때문이다. -->
-    <!-- Root with no language: offer a choice, since the redirect script only runs on the client. -->
     <div v-else class="g-frame pt-[9rem] pb-[10rem] text-center">
       <Mark size="3.5em" class="mx-auto text-[var(--g-accent)]" />
       <div class="mt-4 text-3xl">NABI NOTE</div>
@@ -131,18 +119,12 @@ useRouter().onBeforeRouteChange = () => {
   onSearch.value = false
 }
 
-// ⌘K·Ctrl+K로 연다(다른 문서 사이트처럼) — `/`는 안 쓴다, 첫 화면 진짜 편집기에 타이핑용으로 남겨둔다.
-// Opens on ⌘K/Ctrl+K like other docs sites; not `/`, since the front page hosts a real editor for typing.
 function onSearchKey(event: KeyboardEvent): void {
   if (event.key.toLowerCase() !== 'k' || !(event.metaKey || event.ctrlKey)) return
   event.preventDefault()
   onSearch.value = true
 }
 
-// 복사 버튼은 두 곳에서 생기고 페이지마다 새로 생겨, 버튼마다 안 달고 문서에 위임 리스너 하나만 건다.
-// Copy buttons come from two places and rebuild per page, so one delegated listener replaces one-per-button.
-// 칠하느라 심은 span은 글자를 안 바꾸므로 textContent가 곧 원본이다.
-// The spans added for painting don't change any characters, so textContent is the original source.
 function onCopyClick(event: MouseEvent): void {
   const target = event.target as HTMLElement | null
   const button = target?.closest?.('div[class*="language-"] > .copy')

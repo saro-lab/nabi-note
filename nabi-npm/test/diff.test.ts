@@ -1,5 +1,3 @@
-// diff 그물 — Myers 편집 열·HTML 글자 강조·블록 매칭·렌더 모델을 검사한다. diffDocs는 DOM 없이 HTML 글자열 위에서 돈다.
-// Diff test net for the Myers edit sequence, HTML text highlighting, block matching, and the render model — diffDocs works on assembled HTML strings, no DOM required.
 import { defaultWings, makeRegistry, renderStoredHtml } from '../src/ssr.js';
 import { diffDocs } from '../src/diff/index.js';
 import { diffSeq } from '../src/diff/myers.js';
@@ -7,8 +5,6 @@ import { changedRanges, htmlText, paintHtml } from '../src/diff/paint.js';
 import { done, eq, ok } from './net.js';
 
 const registry = makeRegistry(defaultWings);
-
-// --- Myers 편집 열 ------------------------------------------------------------------------------
 
 {
   const runs = diffSeq([...'abc'], [...'abc']);
@@ -37,8 +33,6 @@ const registry = makeRegistry(defaultWings);
   eq('둘 다 빈 열', diffSeq([], []), []);
 }
 {
-  // 편집 열의 불변식 — 어떤 입력이든 a 쪽 소비량과 b 쪽 소비량이 원본 길이와 같다.
-  // Edit-sequence invariant — for any input, the amount consumed from a and from b equals each source's length.
   const cases: [string, string][] = [
     ['kitten', 'sitting'],
     ['가나다라마', '가나마다라'],
@@ -63,7 +57,6 @@ const registry = makeRegistry(defaultWings);
   }
 }
 {
-  // 서로게이트 쌍 — 코드포인트 단위라 이모지 한가운데가 갈라지지 않는다.
   const runs = diffSeq([...'a😀b'], [...'a😺b']);
   eq('이모지 하나가 통째로 바뀐다', runs, [
     { op: 'eq', a: 0, b: 0, n: 1 },
@@ -73,14 +66,11 @@ const registry = makeRegistry(defaultWings);
   ]);
 }
 
-// --- HTML 글자 걷기·강조 ------------------------------------------------------------------------
-
 {
   const html = '<p>a<b>b&amp;c</b>d</p>';
   eq('htmlText 는 엔티티를 풀어 센다', htmlText(html), 'ab&cd');
 }
 {
-  // b&cd 구간(1~5)을 입힌다 — <b> 경계를 걸치므로 span 이 경계마다 끊긴다.
   const html = '<p>a<b>b&amp;c</b>d</p>';
   const painted = paintHtml(html, [{ start: 1, end: 5 }], 'x');
   eq(
@@ -105,8 +95,6 @@ const registry = makeRegistry(defaultWings);
   eq('한 글자 강조', paintHtml(html, del, 'nabi-diff-del'), '<p>가<span class="nabi-diff-del">나</span>다</p>');
 }
 
-// --- 블록 매칭 — 같음 ---------------------------------------------------------------------------
-
 const DOC = [
   { w: 'p', a: { h: 1 }, ch: ['제목'] },
   { w: 'p', ch: ['첫 문단이다.'] },
@@ -130,8 +118,6 @@ const DOC = [
     );
   }
 }
-
-// --- 블록 매칭 — 추가/삭제 ----------------------------------------------------------------------
 
 {
   const after = [...DOC.slice(0, 2), { w: 'p', ch: ['끼어든 새 문단.'] }, ...DOC.slice(2)];
@@ -158,11 +144,7 @@ const DOC = [
   }
 }
 
-// --- 블록 매칭 — 이동 ---------------------------------------------------------------------------
-
 {
-  // 1번 문단이 맨 끝으로 — 내용이 같으므로 removed+added 가 아니라 moved 하나로 접힌다.
-  // Paragraph 1 moves to the end — same content collapses into one "moved" instead of removed+added.
   const after = [DOC[0], DOC[2], DOC[3], DOC[1]];
   const result = diffDocs(DOC, after, registry);
   ok('문단 이동 — 결과가 있다', result !== null);
@@ -177,8 +159,6 @@ const DOC = [
     );
   }
 }
-
-// --- 블록 매칭 — 글자 변경 ----------------------------------------------------------------------
 
 {
   const after = [DOC[0], { w: 'p', ch: ['첫 문단이라네.'] }, DOC[2], DOC[3]];
@@ -205,7 +185,6 @@ const DOC = [
   }
 }
 {
-  // 마크 경계를 걸친 변경 — span 이 태그 짝을 깨지 않는다.
   const before = [{ w: 'p', ch: ['앞 ', { w: 'b', ch: ['굵은 글'] }, ' 뒤'] }];
   const after = [{ w: 'p', ch: ['앞 ', { w: 'b', ch: ['굵은 말'] }, ' 뒤에 더'] }];
   const result = diffDocs(before, after, registry);
@@ -219,7 +198,6 @@ const DOC = [
   }
 }
 {
-  // 글자가 같아도 인라인 서식이 달라졌다면 그 범위가 실제 변경 지점이다.
   const before = [{ w: 'p', ch: ['앞 굵게 뒤'] }];
   const after = [{ w: 'p', ch: ['앞 ', { w: 'b', ch: ['굵게'] }, ' 뒤'] }];
   const result = diffDocs(before, after, registry);
@@ -252,10 +230,6 @@ const DOC = [
   }
 }
 
-// --- 거절 ---------------------------------------------------------------------------------------
-
-// 짝짓기와 의미 단위 줄바꿈 회귀 시험.
-// Pairing and semantic line-break regressions.
 {
   const before = [
     { w: 'p', ch: ['dup'] },
@@ -320,8 +294,6 @@ const DOC = [
 
 {
   ok('나비트리가 아니면 null', diffDocs({ not: 'tree' }, DOC, registry) === null);
-  // HTML 글자열 갈래는 DOMParser 가 필요하다 — 없는 환경(Node)에서는 같은 답(null)으로 거절한다.
-  // The HTML-string branch needs a DOMParser — where none exists (Node), it rejects with the same answer (null).
   ok('DOM 없는 곳의 HTML 입력은 null', diffDocs('<p>hi</p>', DOC, registry) === null);
 }
 

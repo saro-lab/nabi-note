@@ -1,92 +1,39 @@
 # NABI NOTE
 
-> Zero-dependency, wing-based WYSIWYG editor for modern browsers. Package name: `nabi-note`.
+> Zero-dependency WYSIWYG editor with a wing-based document model. npm: `nabi-note`.
 
-Use this file as a router. Read only the document that owns your question.
+Read the guide for your task.
 
-## Start here
+| Guide | Topics |
+| --- | --- |
+| `llms/overview.md` | Entry points, architecture, and runtime boundaries |
+| `llms/quickstart-npm.md` | Browser setup, toolbar, locale switching, and lifecycle |
+| `llms/quickstart-cdn.md` | CDN bundle and browser examples |
+| `llms/api-reference.md` | Public exports, types, callbacks, and options |
+| `llms/document-model.md` | NABI TREE, positions, normalization, selection, divider insertion, block navigation and deletion |
+| `llms/io-security.md` | Paste, URL callbacks, clipboard ranges, files, uploads, Markdown, HTML trust boundary, and block dragging |
+| `llms/wings.md` | Built-in wings, formatting, footnotes, tables, floats, and property pickers |
+| `llms/custom-wing.md` | Custom wings, registry checks, and `joinOnDelete` |
+| `llms/ssr.md` | DOM-free rendering, toolbar pre-rendering, and hydration |
+| `llms/viewer-diff.md` | Published HTML, draggable heading outline, and two-way diff with optional apply |
+| `llms/merge.md` | Three-way merge, editable conflicts, and confirmation |
+| `llms/styling.md` | CSS, fonts, theme tokens, mobile layout, fullscreen, and drop caps |
+| `llms/icons.md` | SVG, WebP, and PNG themes and per-button visibility |
 
-- Package architecture, entry points, and hard boundaries: `llms/overview.md`
-- npm setup and complete browser assembly: `llms/quickstart-npm.md`
-- CDN setup with the browser bundle: `llms/quickstart-cdn.md`
-- Public export and type index: `llms/api-reference.md`
-- Footnote storage, editing, numbering, and published output: `llms/wings.md#footnotes`
-- Table cell formatting, crosshair cursor during cell-range dragging, multi-block table examples, and editable float examples for 1.6.0: `llms/wings.md`
+## Assembly and storage
 
-## Contracts by topic
-
-- NABI TREE, positions, normalization, loading, change events: `llms/document-model.md`
-- Standalone block objects in formatted HTML or JSON and divider insertion at the caret: `llms/document-model.md`
-- Up/Down navigation out of block objects, typing at either edge, and tapping below the last object on mobile: `llms/document-model.md#leaving-a-block-object`
-- Delete/Backspace at empty paragraphs, protected blocks, and text-container boundaries: `llms/document-model.md#deletion-at-block-boundaries`
-- Paste, files, Markdown, URLs, HTML trust boundary, uploads: `llms/io-security.md`
-- Whole-URL paste and synchronous/asynchronous link text callbacks: `llms/io-security.md#pasted-url-links`
-- Exact object copy/cut and empty-cell paste/move behavior: `llms/io-security.md`
-- Dragging floats, tables, details, code boxes, quotes, images, and YouTube videos with mouse or touch handles: `llms/io-security.md#media-dragging`
-- Built-in wing catalog and picker behavior: `llms/wings.md`
-- Custom wing contract and registry validation: `llms/custom-wing.md`
-- Custom container text joining on boundary deletion (`Wing.joinOnDelete`): `llms/custom-wing.md#structure-rules`
-- Server rendering, toolbar pre-rendering, hydration: `llms/ssr.md`
-- Heading-derived floating outline, availability callbacks (including no headings), published-page viewer and document diff: `llms/viewer-diff.md`
-- Three-way automatic merge, editable conflict resolution, and confirmation: `llms/merge.md`
-- CSS delivery, theme tokens, dark-mode cell tints, fullscreen paper backgrounds, mobile breakpoint, host markup, drop caps: `llms/styling.md`
-- SVG/WebP/PNG icon themes and individual preview/fullscreen visibility: `llms/icons.md`
-
-## Fast decisions
-
-- Container escape requires a second Enter within 180 ms by default. Esc and Shift double-tap defaults remain 350 ms. An explicit `doubleEnterMs` also overrides the Esc window.
-- Boundary Delete/Backspace first selects images, videos, rules, tables, code, details, floats, and other protected block objects. If the current text paragraph is empty, that same action removes only the paragraph and preserves the selected block. Another deletion removes the selected block. Text paragraphs, headings, lists, and quotes retain text joining; removing an empty paragraph before them preserves their formatting and structure. Cell isolation remains intact. See `llms/document-model.md#deletion-at-block-boundaries`.
-
-- Use `nabi-note` for editor assembly and browser UI.
-- Pasting a complete HTTP(S) URL inserts a link immediately. `mountSurface({ onPasteUrl(url, isSameOrigin, path) })` can return display text or a promise; while pending, the original URL remains visible. The path includes query and fragment. Empty, invalid, or failed results retain the URL. See `llms/io-security.md#pasted-url-links`.
-- Use `nabi-note/ssr` in a DOM-free server process.
-- Use `nabi-note/viewer` for optional behavior on published HTML.
-- Use `mountOutline()` from `nabi-note/viewer` on editable or published bodies for the draggable H1/H2 outline. Initial and last-heading-removal callbacks report empty items and `available: false`. H1 numbering is also supplied by the common heading CSS. Details reject H1-H6 at every depth. See `llms/viewer-diff.md#heading-outline`.
-- Headings reject alignment. Applying a heading clears paragraph alignment, and JSON/HTML normalization removes alignment from H1-H6. Mixed selections align only eligible non-heading targets. The main demo title is an ordinary paragraph with `fs: xl` and bold.
-- Open outlines keep the current heading visible as the body scrolls. Edge arrows move one heading from the current selection on press and repeat only while held; hovering does nothing. Keyboard arrows also move one heading from the current selection. The panel and all descendants suppress text selection, native dragging, and touch callouts so mobile touch dragging keeps navigating headings.
-- The `small` paragraph wing adds a Small paragraph toolbar toggle for compact text such as sources. Its default typeface uses the same sans-serif stack as tables. See `llms/wings.md#paragraph-attributes`.
-- The `fn` footnote wing stores one-line plain text in `a.t` as a one-unit inline terminal. Numbers are derived from document order, never stored. Published HTML has `[n]` markers plus a document-end list; the editor shows the list outside `contenteditable`, and clicking a number opens the edit prompt in the property row. Footnote text uses fixed sans formatting: lists at 0.875 of the body size and bubbles at 0.75 (the `fs` `xs` step). Valid explicit HTTP(S) URLs become links in lists and bubbles. Bubbles have equal padding on all sides and do not change document-end spacing. See `llms/wings.md`.
-- Footnote insert/edit prompts use a toolbar-width wrapping textarea below the toolbar, four visible lines on desktop and six on mobile, shrinking to fit the visible space above the keyboard. Actual line breaks become spaces. Clicking outside applies valid content without a confirmation button; Escape cancels. Editing and preview disable footnote navigation: editor list numbers do not select or scroll the body, and preview bubbles use plain number labels. Published viewer bubbles retain numbered buttons that scroll to the corresponding endnotes.
-- Use `nabi-note/diff` for comparing two stored documents. Standalone `mountDiff()` is read-only by default; optional `onMerge` exposes apply controls and the host accepts proposals with revision-checked `update()`. Editor `mountDiffWing()` enables apply controls by default; pass `merge: false` to disable them. See `llms/viewer-diff.md`.
-- Use `nabi-note/merge` for three-way merging. The left pane is the editing-start base, the middle is the editable local/merged result, and the right is the incoming version. Automatic merge runs first; per-line gutter arrows apply individual source changes, and confirmation requires zero unresolved conflicts. See `llms/merge.md`.
-- Diff opens in only-changes mode by default. The fold toggle shows a solid accent background and a bold white default icon while on. Gutter apply arrows have transparent backgrounds until hovered or keyboard-focused. With zero changes, it shows both complete documents and disables folding. See `llms/viewer-diff.md`.
-- Load `nabi-note/nabi.css` on editor and published pages unless all required sheets are injected.
-- UI labels, tooltips, and panel inputs use the sans stack independently of the body typeface. Tables also default to sans, while explicit typeface marks inside cells still apply. See `llms/styling.md#typeface-defaults`.
-- The editing surface shows a move handle above a float, table, details block, code box, or quote when the caret is inside it and above selected images and YouTube videos. Drag the handle with a mouse or touch to reposition the whole object, with a translucent copy following the pointer, an insertion line, and one-step undo. Handles and drag previews are editing UI and are not stored. See `llms/io-security.md#media-dragging`.
-- All move handles in that editor hide during a handle drag, including while scrolling. After dropping or canceling, eligible handles return at their updated positions. A short press without dragging keeps the handles visible.
-- The `float` wing adds editable left/right float regions with maximum widths 20, 30, 40, or 50 percent (default: right, 40). Pasted text, tables, images, and rich fragments stay inside the region. Upload progress and completed images share the starting float or nested table-cell scope for drops, pasted files, and the file picker. Editor-only dotted outlines disappear in stored HTML and preview; diff keeps placement but isolates each block. See `llms/wings.md` and `llms/io-security.md`.
-- Use `mountToolbar({ panels: { img: { mode: 'inline', render: renderImagePicker } } })` to replace the default image URL prompt with host UI. Choose `modal` for a window on a full-page translucent backdrop, or `inline` for an anchored desktop panel that fills the screen on mobile. Both start empty. The renderer receives a dedicated root, abort signal, cleanup registration, `close()`, `insertImage(src)`, and `run()` for one command at the opening selection; function-only renderers keep their previous placement; omitted slots keep their default behavior. See `llms/api-reference.md` and `llms/quickstart-npm.md`.
-- The default `layout: 'compact'` shows all main-toolbar commands on desktop, wrapping like fullscreen, and uses a compact single row on mobile. Available object properties appear automatically in a wrapping row below it; both rows take up space and move together. Fullscreen expands the complete main toolbar at every width. Exiting restores the viewport-appropriate layout. Use `layout: 'wrap'` for the explicit wrapping layout; see `llms/styling.md`.
-- The main toolbar and mobile Tools palette group commands in this default order: heading, font, emphasis, script, color, clear, align, list, link, media, structure, container, file. Decorative vertical lines separate visible groups, including property groups; the mobile quick row keeps its configured order without separators. Custom `groups` order and registration order within groups remain supported. With `mountHints()`, double-Shift opens keyboard navigation in the palette, or in the visible toolbar on desktop and in fullscreen: Tab changes groups and arrow keys move between icons; letter badges are no longer used.
-- Every compact toolbar and palette item, including color swatches, has a floating tooltip under `body` to avoid clipping. Tooltips show actual accelerators and double-key gestures; Tools shows Shift Shift. Selected toolbar and property controls use a subtle accent-tinted background without an underline or selection border. Swatches retain their actual color and do not enlarge on hover. See `llms/styling.md`.
-- Mobile quick actions and connected preview/fullscreen controls stay in the main toolbar while object properties are visible below. Desktop shows the complete main toolbar without a Tools entry button. There is no Object properties entry button or back-to-tools button; their `toolsContext` and `toolsBack` locale keys are removed.
-- The full palette contains registered wing buttons only, without duplicate view controls or added undo/redo controls. It has zero outer padding and no gaps inside groups, with separate spacing between groups; the property row has its own padding and group spacing. Toolbar buttons use 32px and icons use 14px on desktop and mobile at the default root font size. The mobile compact row is 36px high; property swatches, inputs, and range controls are 28px high. See `llms/styling.md`.
-- Narrow UI starts strictly below `36rem`; override `--nabi-mobile-breakpoint` in CSS. The default toolbar expands based on viewport width, so a narrow desktop editor still shows all tools. Toolbars stay sticky at the top within their own editor on desktop and mobile, and leave view when that editor scrolls past (see `llms/styling.md`).
-- Mobile Tools and selection/menu panels open immediately in the available space around the toolbar and its property row and move focus into the panel, without waiting for the keyboard to close. The property row itself stays in normal flow. `mountSticky()` keeps tracking viewport offsets during keyboard closure so the first tap also works after scrolling. See `llms/styling.md`.
-- The table size picker is a mobile exception: it closes the Tools palette and opens a centered layer over a translucent backdrop, following the visual viewport. Selecting a size inserts one table and closes the picker; outside interaction or Escape cancels it. Desktop keeps an anchored picker. See `llms/wings.md` and `llms/styling.md`.
-- Keyboard opening preserves an already visible caret below a pinned toolbar. Backspacing beside a line break keeps the visible editing line in place, including in long paragraphs. Viewport position changes alone do not restart correction after a user scroll. Focusing or navigating tool panels scrolls within the tool area without moving the outer page.
-- Updating an already focused property control preserves its focus after refresh instead of returning to the document, avoiding unwanted keyboard reopening and caret scrolling.
-- On iOS, icon buttons handle a completed short, single-touch tap directly and cancel its compatibility click. The touchend handler does not turn scrolling, multitouch, or long presses into command taps; native document selection menus remain available. See `llms/styling.md`.
-- Typing or composing outside a link at its end keeps that text outside the stored link, including after a display-name change and later boundary deletion. See `llms/wings.md`.
-- Code boxes use monospace at 0.75rem and show their selected language at the upper right without an extra header row. Pasting inside one code box always inserts plain text into that box, preserving line breaks and indentation without splitting it; clipboard plain text takes priority over internal or HTML fragments. Editor attachments and the published viewer replace that label with a copy button on hover or button keyboard focus; touch devices keep the button visible. Tables and details use sans by default and reduce body text by 0.25rem without repeated reduction in nested tables/details. Copy feedback also supports Punjabi (`pa`), Pashto (`ps`), and Yoruba (`yo`), including regional locale tags. These controls are not document content. See `llms/wings.md` and `llms/viewer-diff.md`.
-- Store `nabi.getJson()` or `nabi.getHtml()`. Never store `getEditorHtml()`. HTML output and clipboard fragments protect leading spaces, including partial selections; see `llms/document-model.md`.
-- Table cell-range copy/cut uses the highlighted rectangle, including its final cell, instead of the linear DOM range. Internal clipboard data and HTML retain empty cells, spans, and inline formatting; plain text contains only the selected cells, separated by tabs and newlines. Cut clears only those cells and is one undo step. See `llms/io-security.md`.
-- The table property row offers Full width (`toggleTableFullWidth`). It defaults to off; enabling stores `table.a.full: 1` and gives the table a 100% minimum width while retaining overflow scrolling. Alignment remains available. JSON, HTML, and Markdown HTML fallback preserve the setting. See `llms/wings.md#table-full-width`.
-- Table cells support multiple paragraphs and built-in blocks except nested tables/floats, which unwrap without discarding their contents. Cell backgrounds use pale theme colors through `setCellColor({ bg })`; `bg: ''` clears. Alignment inside cells targets inner paragraphs/images, with rectangular multi-cell application. A caret at either boundary of the table wrapper paragraph shows a dashed table outline without expanding the selection. The main toolbar can align the table itself at either wrapper boundary or after `selectTable()`. Copy/cut at either outlined boundary includes the table wrapper; cut removes the paragraph and table together after a successful clipboard write. Header cells remove heading formatting. See `llms/wings.md` and `llms/document-model.md`.
-- Treat HTML, JSON, paste data, command args, and custom filter output as untrusted input.
-- Use `NabiOptions.onError` for isolated command and callback failure reporting.
-- Default tool input prompts (image, YouTube, link, and object properties such as code language) use plain nonmodal panels, without a full-page scrim, blur, or inert background. Preview, lightbox, and full dialogs keep their separate modal layer.
-- Opening preview scrolls to the current selection focus and character offset, including nested table/list content and documents with footnotes. Closed details ancestors open only in preview as needed; the editor document and selection stay unchanged. See `llms/api-reference.md`.
-- Links in preview bodies, preview footnote bubbles, and history previews open in a new tab or window with `target="_blank"` and `rel="noopener noreferrer"`. Stored links remain unchanged.
-- Built-in notices and input prompts use polite localized wording; see `llms/quickstart-npm.md` for locale configuration.
-- For live language switching, share `createLocale()` across the editor and mounts, then call `locale.setLocale(code)`; see `llms/quickstart-npm.md`.
-- Configure bounded undo with `undoLimit`; set `typingMergeMs` to 0 to disable typing coalescing.
-- In a wing `attach()`, call `host.onDispose()` immediately after each direct side effect that must roll back if later setup throws.
+- Use the same wing list for editing, published rendering, SSR hydration, diff, and merge.
+- Use `nabi-note` for browser editing and `nabi-note/ssr` for DOM-free rendering. Add `nabi-note/viewer` for behavior on published HTML.
+- Load `nabi-note/nabi.css` on editor and published pages unless you inject all required styles.
+- Store `nabi.getJson()` or `nabi.getHtml()`. Keep `getEditorHtml()` for hydration.
+- Treat HTML, JSON, clipboard data, command args, and custom filter output as untrusted.
+- Use `NabiOptions.onError` to report isolated command or callback failures.
+- Set `undoLimit` to bound undo and `typingMergeMs: 0` to disable typing coalescing.
+- In wing `attach()`, register rollback with `host.onDispose()` immediately after each direct side effect.
 
 ## Package facts
 
-- Package contract documented here: 1.6.3 (2026-11-22). Package and CDN publication are separate from this contract version.
-- Runtime dependencies: zero.
-- Node.js for package tooling and SSR: 20 or newer.
-- Declared browser baseline: Chrome and Edge 120, Firefox 120, Safari 17.
+- Documented contract: 1.6.3 (2026-11-22). Package and CDN publication are separate.
+- Node.js 20 or newer for tooling and SSR.
+- Browser baseline: Chrome and Edge 120, Firefox 120, Safari 17.
 - Public subpaths: `.`, `./ssr`, `./viewer`, `./diff`, `./merge`, `./nabi.css`, `./icons/*`, `./package.json`.

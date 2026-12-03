@@ -5,7 +5,7 @@ description: 在浏览器中组装 NABI NOTE 编辑器，并保存、恢复文�
 
 # 基本用法
 
-本指南说明浏览器中的客户端渲染（CSR）编辑器：选择 wing，挂载编辑器和 UI，然后保存和恢复 NABI TREE JSON。
+选择 wing，在浏览器中挂载编辑器和界面 (CSR)，然后保存并重新加载 NABI TREE JSON。
 
 ## 安装并添加基本标记
 

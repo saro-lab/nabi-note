@@ -1,15 +1,3 @@
-/* 이 예문 **페이지**의 꾸밈이다 — 편집기 자신의 생김새는 `nabi.css` 가 말한다.
-   여기 있는 것은 전부 편집기 바깥이라, 지워도 편집기는 그대로 돈다.
-
-   **편집기의 토큰(`--nabi-*`)을 빌려 쓰지 않는다.** 그 토큰들은 `.nabi` 에 걸려 있어서 그 상자
-   밖에서는 없는 값이다 — `body` 에 `var(--nabi-bg)` 를 쓰면 조용히 투명이 된다. 그래서 페이지는
-   제 토큰 넷을 들고, 값만 편집기의 것과 맞춰 둔다.
-
-   테마는 **`.dark` 클래스 하나만** 본다 — 미디어 쿼리를 안 쓴다. 이 편집기를 싣는 페이지가
-   미디어 쿼리를 안 쓸 수도 있고, 그때 편집기와 페이지의 명암이 어긋나면 안 된다.
-
-   크기는 rem 이고, 넓다·좁다는 **컨테이너**로 가른다(화면 폭이 아니다) — 이 편집기는 남의
-   페이지 한 칸에 들어앉는 물건이라, 제가 받은 폭으로 판단하는 것이 맞다. */
 
 :root {
   --page-fg: #1b1b1f;
@@ -24,9 +12,6 @@
   --page-soft: rgb(255 255 255 / 7%);
 }
 
-/* 이 예문의 크기는 전부 `rem` 이라 뿌리 글자 크기가 곧 자다 — 여기서 못박는다. 16px 인 까닭은
-   iOS 사파리다: 사람이 적는 칸의 글자가 16px 아래면 겨눔이 들어갈 때 페이지가 통째로 확대되고
-   되돌아오지 않는다. 뿌리가 16px 이면 `rem` 로 적은 값이 그 아래로 안 내려간다. */
 html {
   font-size: 16px;
 }
@@ -45,7 +30,6 @@ main {
   margin-inline: auto;
   display: grid;
   gap: 1.5rem;
-  /* 아래 판 둘이 이 폭을 보고 갈린다 */
   container-type: inline-size;
 }
 
@@ -53,7 +37,6 @@ main {
 .page-head h1 a { color: inherit; text-decoration: none; }
 .lead { margin: 0 0 .75rem; opacity: .7; }
 
-/* 설치 두 줄 — 이 페이지에서 가장 중요한 글이라 상자에 넣어 눈에 걸리게 둔다. */
 .install {
   margin: 0 0 .75rem;
   padding: .75rem 1rem;
@@ -73,17 +56,12 @@ main {
 .note code { background: var(--page-soft); padding: .1em .4em; border-radius: .25rem; }
 .theme { display: inline-flex; gap: .4rem; align-items: center; cursor: pointer; user-select: none; }
 
-/* 편집기 — 테두리 하나만 준다. 속은 전부 `nabi.css` 의 것이다. */
 #app {
   border: 1px solid var(--page-line);
   border-radius: .75rem;
   overflow: hidden;
 }
-/* 편집 표면의 최소 높이는 **코어가 든다** (`.nabi-content.nabi-editing`, 기본 12.5rem).
-   여기 있던 사본은 걷었다 — 이 페이지는 "코어만으로 이만큼 된다"를 보이는 자리라 사본이
-   남으면 거짓말이 된다. 값을 바꾸고 싶으면 `--nabi-content-min-height` 를 적으면 된다. */
 
-/* 두 얼굴 — 좁으면 위아래로 선다. */
 .panes { display: grid; gap: 1rem; grid-template-columns: 1fr; }
 @container (min-width: 46rem) {
   .panes { grid-template-columns: 1fr 1fr; }

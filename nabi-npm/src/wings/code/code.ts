@@ -1,5 +1,3 @@
-// 코드 code — 평문 문단 하나 고정. 엔터는 분할이 아니라 라인이고, 마크 금지는 repair가 지킨다(글자만 남긴다).
-// The code box is one fixed plain-text paragraph; Enter adds a line, never a split, and repair strips any mark down to bare text.
 import { BR, P, isElement, isWrapper, type ElementNode, type NabiNode } from '../../schema/index.js';
 import { $markBuiltinAttrOwner } from '../../schema/env.js';
 import { DEFAULT_BUILDERS } from '../../html/index.js';
@@ -64,8 +62,6 @@ const LANGUAGE_CLEAR: LocaleText = {
 
 const CODE_ICON = 'code-code';
 
-// 상황 줄 단추로 서는 언어들 — 이름은 하이라이터에 넘어가는 값이라 번역하지 않는다.
-// Languages shown as context-toolbar buttons — the names are values passed to the highlighter, never translated.
 const COMMON_LANGUAGES: readonly string[] = [
   'javascript',
   'typescript',
@@ -98,14 +94,10 @@ const COMMON_LANGUAGES: readonly string[] = [
 ];
 
 const CODE_CSS = `
-/* 빈 상자도 한 줄 높이를 바닥으로 둔다 — 안 그러면 padding만 남아 납작해진다. */
-/* A freshly made empty box keeps a one-line floor height, or it flattens to just its padding. */
 .nabi-content pre {
   position: relative; background: var(--nabi-soft); border-radius: .5rem; padding: .9rem 1rem;
   overflow-x: auto; font-size:.75rem; font-family: var(--nabi-font-mono, var(--nabi-font-mono-fallback)); min-block-size: 1.6em; box-sizing: content-box;
 }
-/* 서체 wing의 '고정폭' 토큰을 그대로 쓴다 — 여기만 따로 적으면 호스트가 덮어도 둘이 갈라진다. */
-/* Reuses the typeface wing's monospace token, so a host override moves both together instead of splitting them. */
 .nabi-content pre > code { font-family: inherit; font-size: inherit; white-space: pre-wrap; }
 .nabi-content pre::before {
   content: attr(data-nabi-lang); position: absolute; top: .4rem; right: .7rem; z-index: 2;
@@ -147,15 +139,13 @@ const CODE_CSS = `
 .nabi-content [data-nabi-token="literal"] { color: #2f8f4e; }
 `;
 
-// 언어를 갈아 끼운다 — 빈 값이면 표식을 걷는다. 코드 상자 자체는 안 만들고 안 없앤다.
-// Swaps the language tag, or clears it on an empty value; never creates or removes the code box itself.
 const setCodeLanguage: Command = (doc, sel, args) => {
   const [start] = ordered(sel);
   const owner = blockOwnerAt(doc, start.path, 'code');
   const box = owner?.node;
   if (!owner || !box) return null;
   const lang = typeof args['lang'] === 'string' ? language(args['lang']) : undefined;
-  if ((box.a?.['lang'] ?? undefined) === lang) return null; // 같은 값 — 무변화 침묵
+  if ((box.a?.['lang'] ?? undefined) === lang) return null;
   const next: ElementNode = {
     w: 'code',
     ...(lang !== undefined ? { a: { lang } } : {}),
@@ -165,8 +155,6 @@ const setCodeLanguage: Command = (doc, sel, args) => {
   return { doc: replaceAt(doc, owner.path, [next]), selection: sel };
 };
 
-// 마크는 벗기고, 라인은 라인으로 남기고, 이웃한 글자는 이어 붙인다.
-// Strips every mark, keeps line breaks as line breaks, and merges adjacent text.
 function plainChildren(nodes: readonly NabiNode[]): NabiNode[] {
   const out: NabiNode[] = [];
   const push = (node: NabiNode): void => {
@@ -209,8 +197,6 @@ function repairCode(node: ElementNode): ElementNode {
   };
 }
 
-// 감싸기·풀기 — 감싸면 블록 하나가 줄 하나가 되고, 풀면 줄 하나가 문단 하나가 된다.
-// Wrap/unwrap — wrapping turns each block into one line; unwrapping turns each line back into a paragraph.
 const toggleCode: Command = (doc, sel, args, env) => {
   const [start, end] = ordered(sel);
   const a = (start.path[0] ?? 0) as number;
@@ -251,20 +237,11 @@ const toggleCode: Command = (doc, sel, args, env) => {
   const lang = typeof args['lang'] === 'string' ? language(args['lang']) : undefined;
   const box: ElementNode = { w: 'code', ...(lang !== undefined ? { a: { lang } } : {}), ch: lines };
   const next = [...doc.slice(0, a), { w: P, ch: [box] } as ElementNode, ...doc.slice(b + 1)];
-  // 코드 상자 자신이 캐럿의 홀더다 — 인라인 홀더, 속은 글과 라인뿐이다.
-  // The code box is its own caret holder — an inline holder containing only text and line breaks.
   return { doc: next, selection: caretAt({ path: [a, 0], offset: 0 }) };
 };
 
-// 코드 상자는 탭을 가져간다 — 코드에서 탭은 줄의 깊이를 바꾸는 키지, 글자 사이를 옮기는 키가 아니다.
-// The code box claims Tab — inside code it changes a line's indent depth, not caret position.
-//
-// 접힌 캐럿이면 그 자리에 스페이스 넷, 범위면 걸친 줄 전부의 앞에 넷을 붙인다. Shift+탭은 언제나 줄 단위다.
-// A collapsed caret inserts four spaces right there; a range indents every touched line; Shift+Tab always works line-wise.
 const INDENT = '    ';
 
-// 글자 하나·라인 하나가 칸 하나 — UTF-16 단위로 쪼갠다(코드 포인트로 쪼개면 셈이 어긋난다).
-// One cell per character or line break, split by UTF-16 unit — splitting by code point would misalign the count.
 function codeCells(node: ElementNode): string[] {
   const out: string[] = [];
   for (const child of node.ch) {
@@ -274,7 +251,6 @@ function codeCells(node: ElementNode): string[] {
   return out;
 }
 
-// 칸 배열을 도로 자식으로 — 개행은 라인 노드가 되고 나머지는 이어 붙는다.
 function codeChildren(cells: readonly string[]): NabiNode[] {
   const out: NabiNode[] = [];
   let buffer = '';
@@ -291,27 +267,21 @@ function codeChildren(cells: readonly string[]): NabiNode[] {
   return out;
 }
 
-// 각 줄이 시작하는 칸 — 0과 개행 바로 뒤.
-// The cell where each line starts — 0, and right after each line break.
 function lineStarts(cells: readonly string[]): number[] {
   const out = [0];
   for (let i = 0; i < cells.length; i += 1) if (cells[i] === '\n') out.push(i + 1);
   return out;
 }
 
-// `from`~`to`에 걸친 줄들의 시작 자리 — 접힌 캐럿이면 그 한 줄뿐이다.
-// The start of every line `from`-`to` touches; a collapsed caret touches just one.
 function touchedLines(cells: readonly string[], from: number, to: number): number[] {
   const starts = lineStarts(cells);
   return starts.filter((at, i) => {
     const next = starts[i + 1];
-    const end = next === undefined ? cells.length : next - 1; // 개행은 그 줄의 것이 아니다
+    const end = next === undefined ? cells.length : next - 1;
     return at <= to && end >= from;
   });
 }
 
-// 줄 앞의 공백을 넷까지 걷는다 — 넷보다 적으면 있는 만큼만.
-// Trims up to four leading spaces from a line; fewer than that, and it trims only what's there.
 function trimWidth(cells: readonly string[], at: number): number {
   let n = 0;
   while (n < INDENT.length && cells[at + n] === ' ') n += 1;
@@ -339,13 +309,9 @@ const onKey: OnKey = (intent, doc, sel, env, owner) => {
   const cells = codeCells(owner.node);
   const [start, end] = ordered(sel);
   const inBox = (pos: { readonly path: readonly number[] }): boolean => sameArray(pos.path, owner.path);
-  // 한쪽이라도 상자 밖이면 코어에 돌려준다.
-  // If either end of the selection sits outside the box, this key isn't code's to handle.
   if (!inBox(start) || !inBox(end)) return null;
   const collapsed = start.offset === end.offset;
 
-  // 접힌 캐럿의 탭은 그 자리에 넣는다 — 줄 앞으로 밀지 않고, 글자를 치는 것과 같다.
-  // A collapsed caret's Tab inserts right there, not at the line's start — like typing a character.
   if (intent.key === 'tab' && collapsed) {
     const next = [...cells.slice(0, start.offset), ...INDENT.split(''), ...cells.slice(start.offset)];
     const at = { path: owner.path, offset: start.offset + INDENT.length };
@@ -355,8 +321,6 @@ const onKey: OnKey = (intent, doc, sel, env, owner) => {
   const lines = touchedLines(cells, start.offset, end.offset);
   if (lines.length === 0) return null;
 
-  // 줄마다 넣고 뺄 폭을 먼저 센다 — 뒤에서부터 고쳐야 인덱스가 안 흔들린다.
-  // Counts each line's width delta up front — edits apply back-to-front so indices don't shift mid-way.
   const width = new Map<number, number>();
   for (const at of lines) width.set(at, intent.key === 'tab' ? INDENT.length : -trimWidth(cells, at));
   const moved = [...width.values()].some((n) => n !== 0);
@@ -369,15 +333,13 @@ const onKey: OnKey = (intent, doc, sel, env, owner) => {
     else if (n < 0) next.splice(at, -n);
   }
 
-  // 그 자리 앞에서 일어난 변화만큼 밀리되, 제 줄 시작 아래로는 안 내려간다.
-  // Shifts a position by whatever changed before it, but never below its own line's new start.
   const move = (offset: number): number => {
     let shift = 0;
     let own = 0;
     for (const at of lines) {
       const n = width.get(at) ?? 0;
       if (at < offset) shift += n;
-      if (at <= offset) own = at + Math.max(0, n); // 이 자리가 속한 줄의 새 시작
+      if (at <= offset) own = at + Math.max(0, n);
     }
     return Math.max(own, offset + shift);
   };
@@ -389,16 +351,12 @@ const onKey: OnKey = (intent, doc, sel, env, owner) => {
   };
 };
 
-// ```lang 뒤의 스페이스·엔터를 잡는다 — 언어는 그대로 `lang`이 된다.
-// Matches a space/Enter right after ```lang — the language becomes the box's `lang` attr.
 const FENCE = /^```([\w+#.-]{1,24})?$/;
 const fenceArgs = (m: RegExpMatchArray): { name: string; args?: Record<string, unknown> } => ({
   name: 'toggleCode',
   ...(m[1] ? { args: { lang: m[1] } } : {}),
 });
 
-// 속은 이스케이프하지 않는다(코드는 글자 그대로다) — 울타리는 속 최장 줄머리 백틱보다 하나 길게 잡는다.
-// Never escapes the body (code is verbatim) — the fence is one backtick longer than the longest run inside, so it can't close early.
 const codeMd: MdBuilder = (node) => {
   let body = '';
   for (const child of node.ch) body += typeof child === 'string' ? child : '\n';
@@ -412,8 +370,6 @@ export const codeWing: Wing = {
   place: 'container',
   basic: true,
   holds: 'inline',
-  // 코드 상자는 정렬을 안 받는다 — 제 폭이 곧 줄의 폭이라 옮길 자리가 없고, 정렬은 들여쓰기를 망가뜨린다.
-  // The code box rejects align — its width already fills the line, and align would break its meaningful indentation instead.
   noAlign: true,
   toHtml: DEFAULT_BUILDERS['code'],
   toMd: codeMd,
@@ -421,8 +377,6 @@ export const codeWing: Wing = {
   onKey,
   currentValue: (node) => language(node.a?.['lang']),
   commands: { toggleCode, setCodeLanguage },
-  // 언어를 정하는 유일한 문 — 직접 입력·지우기·흔한 언어 단추 셋으로 짜인다. 언어 이름은 번역하지 않는다.
-  // The only place to set the language — free-text entry, a clear button, and common-language buttons; names stay untranslated (they're highlighter values).
   context: {
     title: LANGUAGE_NAME,
     controls: [
@@ -440,8 +394,6 @@ export const codeWing: Wing = {
         command: 'setCodeLanguage',
         args: { lang: '' },
         label: LANGUAGE_CLEAR,
-        // 지울 언어가 있을 때만 선다.
-        // Shows only when there's an actual language to clear.
         visible: (node) => typeof node.a?.['lang'] === 'string' && node.a['lang'] !== '',
       },
       ...COMMON_LANGUAGES.map((lang) => ({
@@ -453,8 +405,6 @@ export const codeWing: Wing = {
       })),
     ],
   },
-  // 색칠은 표면 부속이다(11) — 토큰은 화면 span에만 살고 트리에는 안 남는다.
-  // Highlighting lives in the surface layer (11) — tokens exist only as screen spans, never in the tree.
   attach: codeAttach,
   inputRules: [
     { trigger: 'space', pattern: FENCE, run: fenceArgs },

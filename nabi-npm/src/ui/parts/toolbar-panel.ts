@@ -83,8 +83,6 @@ export function openToolbarPanel(options: OpenToolbarPanelOptions): void {
     };
     panel = options.mode ? openToolbarPanelFrame(owner, frame, options.mode) : openPanel(owner, frame);
     if (closed) return;
-    // 포커스가 떠날 때 IME 조합이 확정되므로 그 뒤의 문서와 선택을 보관한다.
-    // Leaving the surface commits IME composition, so capture the document and selection afterward.
     focusQuiet(panel.root);
     if (closed || !options.active()) {
       instance.close();
@@ -125,8 +123,6 @@ export function openToolbarPanel(options: OpenToolbarPanelOptions): void {
     const run = (command: string, args?: CommandArgs, by?: CommandHand): boolean => {
       if (closed || closing || !options.active()) return false;
       options.closeForRun(instance);
-      // 문서가 바뀌면 같은 경로도 다른 글을 가리킬 수 있어 예전 선택을 되살리지 않는다.
-      // After an edit, the same path can target different text, so an old selection must not be restored.
       const changedTarget = (): boolean => {
         if (!changed && hostOf(nabi).doc() === doc) return false;
         hostOf(nabi).toast('warn', translator.t('insert.changed'));

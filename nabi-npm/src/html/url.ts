@@ -7,14 +7,10 @@ export function videoId(raw: string | undefined): string | null {
   return VIDEO_ID.test(value) ? value : null;
 }
 
-// 쿠키를 안 남기는 임베드 도메인을 쓴다.
-// Uses the cookie-free embed domain.
 export function embedSrc(id: string): string {
   return `https://www.youtube-nocookie.com/embed/${id}`;
 }
 
-// 들여올 때 임베드 주소에서 영상 id를 되읽는다 — 우리 출력과 흔한 유튜브 주소 몇 모양을 받는다.
-// Reads a video id back out of an embed address on import, accepting our own output plus common YouTube URL shapes.
 const EMBED_PATH = /^\/(?:embed|v|shorts|live)\/([\w-]{11})$/;
 
 export function youtubeId(raw: string | undefined): string | null {

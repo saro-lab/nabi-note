@@ -55,8 +55,6 @@ export function cellCtxOf(doc: readonly ElementNode[], pos: Position): CellCtx |
   return null;
 }
 
-// 선택이 걸친 두 칸 — 같은 표 안일 때만.
-// The two cells a selection spans — only when both sit in the same table.
 function cellsOfSelection(
   doc: readonly ElementNode[],
   sel: Selection,
@@ -66,14 +64,10 @@ function cellsOfSelection(
   const b = cellCtxOf(doc, end);
   if (!a || !b) return null;
   if (a.tablePath.length !== b.tablePath.length || !a.tablePath.every((v, i) => v === b.tablePath[i])) return null;
-  // 격자는 호출마다 새로 지어지므로 칸 노드 참조로 같음을 판정한다.
-  // The grid is rebuilt on every call, so equality is checked by cell node reference, not grid identity.
   if (a.cell.cell === b.cell.cell) return null;
   return { ctx: a, other: b.cell };
 }
 
-// 병합 상자의 칸들 — 화면 칠(부속)과 병합 커맨드가 같은 판정을 쓴다.
-// The cells of a merge box — the on-screen paint (attach) and the merge command share this exact same test.
 export function selectionBox(
   doc: readonly ElementNode[],
   sel: Selection,

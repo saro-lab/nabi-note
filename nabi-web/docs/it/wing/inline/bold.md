@@ -9,7 +9,7 @@ import WingDemo from '../../../.vitepress/ui/WingDemo.vue'
 
 # Grassetto
 
-Rende in grassetto il testo selezionato. Applicarlo di nuovo allo stesso intervallo rimuove la formattazione. Il mark resta associato al testo nei documenti salvati.
+Mette in grassetto la selezione e conserva il formato al salvataggio. Riapplicalo allo stesso intervallo per rimuoverlo.
 
 <WingDemo path="/wing/inline/bold" />
 

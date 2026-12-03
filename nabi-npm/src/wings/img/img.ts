@@ -1,8 +1,3 @@
-// 이미지 img — 블록 단말 물건. 정렬은 래퍼문단의 `a`가 들고, 물건 자신의 것은 폭(`w`)뿐이다.
-// The image wing is a leaf block object; align lives on the wrapper paragraph, the object itself keeps only width (`w`).
-//
-// 목록 밖 폭·못 믿을 주소는 가장 가까운 값으로 스냅하지 않고 거절되어 없는 값이 된다.
-// An out-of-list width or untrusted URL is rejected outright, not snapped to the nearest valid value.
 import type { AttrValue } from '../../schema/index.js';
 import { $markBuiltinAttrOwner } from '../../schema/env.js';
 import { replaceAt } from '../../doc/index.js';
@@ -22,8 +17,6 @@ import type { MdBuilder } from '../../io/index.js';
 import type { LocaleText } from '../../locale/index.js';
 import { imageAttach } from './watch.js';
 
-// `![](주소)` — 폭은 md에 자리가 없어 잃는다. 주소가 없으면 그림이 아니라 빈 글자다.
-// Renders as `![](url)`, losing width (md has no slot for it); no URL means no image, so it's an empty string.
 const imageMd: MdBuilder = (node) => {
   const src = node.a?.['src'];
   if (typeof src !== 'string' || src === '') return '';
@@ -98,7 +91,6 @@ const ZOOM_ICON = 'img-zoom';
 
 const IMAGE_ICON = 'img-image';
 
-// 폭 표식 하나가 그림·유튜브의 생김새를 다 말한다 — 값은 퍼센트 문자열이다.
 const WIDTH_CSS = `
 .nabi-content img,.nabi-content iframe { max-inline-size: 100%; block-size: auto; }
 .nabi-content.nabi-editing img { cursor: grab; }
@@ -112,8 +104,6 @@ const WIDTH_CSS = `
 .nabi-content [data-nabi-width="90"] { inline-size: 90%; }
 .nabi-content [data-nabi-width="100"] { inline-size: 100%; }
 
-/* 깨진 그림(죽은/만료/사라진 주소)을 우리 그림으로 갈아 끼운다 — src는 안 건드리므로 되살아나면 load가 표식을 뗀다. */
-/* A broken image (dead/expired/gone URL) gets swapped for our own placeholder — src is never touched, so a revived URL clears it on load. */
 .nabi-content img[data-nabi-broken] {
   inline-size: min(100%, 16rem);
   aspect-ratio: 1;
@@ -122,23 +112,17 @@ const WIDTH_CSS = `
 }
 `;
 
-// 폭 칸의 이름은 값 그대로다 — `40%`는 그 자체가 이름이라 번역할 것이 없다.
 const widthChoices = (widths: readonly string[]): readonly WingChoice[] =>
   widths.map((value) => ({ value, label: { en: `${value}%` } }));
 
-// 30%부터 10 단위 — 그림을 글 옆에 작게 앉히고 싶을 때가 있어 바닥이 낮다.
 export const IMAGE_WIDTHS: readonly string[] = ['30', '40', '50', '60', '70', '80', '90', '100'];
 
-// 저장값은 문자열 퍼센트다 — 목록 밖 값은 거절이지 가장 가까운 단계로의 스냅이 아니다.
-// Stored as a percent string; an out-of-list value is rejected, never snapped to the nearest valid step.
 function widthAttr(value: AttrValue): AttrValue | null {
   const raw = typeof value === 'number' ? String(value) : typeof value === 'string' ? value.trim() : '';
   return IMAGE_WIDTHS.includes(raw) ? raw : null;
 }
 
 export interface ImageWingOptions {
-  // 업로드 미리보기용 로컬 주소(`blob:`·`data:image/…`) 허용 여부 — 문서에 박히면 안 되니 기본은 꺼짐.
-  // Whether to accept local URLs (`blob:`, `data:image/…`) for upload previews — off by default, since they die outside the page.
   readonly allowLocalUrls?: boolean;
 }
 
@@ -147,31 +131,25 @@ export function makeImageWing(options: ImageWingOptions = {}): Wing {
   const srcAttr = (value: AttrValue): AttrValue | null =>
     typeof value === 'string' ? safeUrl(value, allowLocal) : null;
 
-  // 이미지 하나를 캐럿 자리에 세운다 — 래퍼문단은 insertLump가 입힌다.
-  // Places one image at the caret — insertLump wraps it in its owning paragraph.
   const insertImage: Command = (doc, sel, args, env) => {
     const raw = args['src'];
     if (typeof raw !== 'string') return null;
     const src = safeUrl(raw, allowLocal);
-    if (src === null) return null; // 화이트리스트 밖 — 거절이지 다듬기가 아니다
+    if (src === null) return null;
     const a: Record<string, AttrValue> = { src };
     const w = args['w'];
     if (w !== undefined) {
       const width = widthAttr(w as AttrValue);
-      if (width === null) return null; // 목록 밖 폭을 든 삽입은 아예 안 돈다
+      if (width === null) return null;
       a['w'] = width;
     } else {
-      a['w'] = LUMP_DEFAULT_WIDTH; // 말 없이 넣은 그림의 폭 (old 와 같은 값)
+      a['w'] = LUMP_DEFAULT_WIDTH;
     }
     const [start] = ordered(sel);
-    // 래퍼문단은 가운데로 선다 — 이미 있던 빈 문단을 쓰는 길에서는 그 문단의 정렬이 이긴다.
-    // The wrapper defaults to center align, but reusing an existing empty paragraph keeps its own align instead.
     const r = insertLump(doc, start, { w: 'img', a, ch: [] }, env, { a: LUMP_DEFAULT_ALIGN });
     return { doc: r.doc, selection: caretAt(r.caret) };
   };
 
-  // 캐럿이 든 래퍼문단의 이미지를 대상으로 폭을 갈아 끼운다.
-  // Swaps the width on the image owned by the wrapper the caret sits in.
   const setImageWidth: Command = (doc, sel, args) => {
     const width = widthAttr((args['w'] ?? '') as AttrValue);
     if (width === null) return null;
@@ -179,7 +157,7 @@ export function makeImageWing(options: ImageWingOptions = {}): Wing {
     const owner = blockOwnerAt(doc, start.path, 'img');
     const lump = owner?.node;
     if (!owner || !lump) return null;
-    if (lump.a?.['w'] === width) return null; // 같은 값 — 무변화 침묵
+    if (lump.a?.['w'] === width) return null;
     const next = replaceAt(doc, owner.path, [
       {
         w: 'img',
@@ -194,11 +172,7 @@ export function makeImageWing(options: ImageWingOptions = {}): Wing {
   const wing: Wing = {
     ...boxObject({
       w: 'img',
-      // 이름이 곧 화이트리스트다 — 여기 없는 attr은 떨어진다.
-      // The declared keys are the whitelist itself — anything else gets dropped.
       attrs: { src: srcAttr, w: widthAttr },
-      // 주소 없는 그림은 그림이 아니다 — 걸러진 자리에 유령을 안 남긴다.
-      // No URL means no image — a rejected address leaves no ghost node behind.
       requires: ['src'],
       button: {
         group: 'media',
@@ -207,8 +181,6 @@ export function makeImageWing(options: ImageWingOptions = {}): Wing {
         action: {
           kind: 'prompt',
           command: 'insertImage',
-          // 주소 하나뿐이다 — 대체 글 칸은 없다. 깨진 그림 표식이 그 화면 몫을 이미 채운다.
-          // Just one field, the address — no alt-text slot, since the broken-image placeholder already covers that role.
           fields: [
             { name: 'src', kind: 'url', label: ADDRESS_NAME, validate: (value) => safeUrl(value, allowLocal) !== null },
           ],
@@ -218,14 +190,10 @@ export function makeImageWing(options: ImageWingOptions = {}): Wing {
     }),
     basic: true,
     toMd: imageMd,
-    // 상황 줄엔 폭과 크게 보기 둘뿐 — 정렬은 래퍼문단 몫이고, 대체 글은 넣을 때 한 번 묻는 값이라 여기 없다.
-    // Context toolbar has only width and view-large — align belongs to the wrapper, and alt text is asked once at insert time, not shown here.
     context: {
       title: IMAGE_NAME,
       controls: [
         {
-          // 폭은 순서를 갖는 값이라 칸 여덟 대신 슬라이더 하나 — 옆 글자가 지금 값을 말해 준다.
-          // Width is ordered, so one slider beats eight buttons — the adjacent readout shows the current percent.
           kind: 'range',
           name: 'width',
           command: 'setImageWidth',
@@ -235,20 +203,14 @@ export function makeImageWing(options: ImageWingOptions = {}): Wing {
           values: widthChoices(IMAGE_WIDTHS),
           readout: true,
         },
-        // 커맨드를 안 돌린다 — 보는 것으로는 문서가 안 바뀐다. 주소가 비면 안 선다.
-        // Runs no command — viewing never mutates the document; hidden when there's no address.
         { kind: 'lightbox', name: 'view', src: 'src', icon: ZOOM_ICON, label: VIEW_NAME },
       ],
     },
     commands: { insertImage, setImageWidth },
-    // 깨짐 감시·라이트박스 자리 — 선언만 하고 붙이는 것은 surface의 mount다.
-    // Just a declaration; surface's mount does the actual attaching for broken-image watching and the lightbox.
     attach: imageAttach,
   };
   $markBuiltinAttrOwner(wing, ['img']);
   return wing;
 }
 
-// 기본 인스턴스 — 로컬 주소는 꺼져 있다. 업로드 미리보기를 쓰는 호스트는 makeImageWing으로 연다.
-// The default instance keeps local URLs off; a host using upload previews opens them via makeImageWing.
 export const imageWing: Wing = makeImageWing();

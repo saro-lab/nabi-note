@@ -1,5 +1,3 @@
-// 각주 그물 — 인라인 단말 정규화, 저장·편집 HTML, 왕복, 커맨드, 캐럿 칸, md, diff, 편집 표면(번호·하단 목록·지우기)을 고정한다.
-// Footnote net: pins inline-terminal normalization, stored/editor HTML, round trips, commands, caret units, md, diff, and the editing surface (numbers, list, deletion).
 import { JSDOM } from 'jsdom';
 import { cocoon, lengthOf, type ElementNode, type NabiNode } from '../src/schema/index.js';
 import { deleteBackward, terminalOf, type Position } from '../src/doc/index.js';
@@ -28,8 +26,6 @@ const range = (a: Position, b: Position): Selection => ({ anchor: a, focus: b })
 const make = (doc: readonly unknown[]) => $createNabiWith(defaultWings, { doc, parseHtml: tinyHtml }).nabi;
 const strip = (value: unknown): unknown => JSON.parse(JSON.stringify(value));
 
-// --- 정규화 -----------------------------------------------------------------------------------
-
 {
   const doc = cocoon([p(['본문', fn('첫 각주'), '이어서'])], env);
   const middle = (doc[0] as ElementNode).ch[1] as ElementNode;
@@ -57,8 +53,6 @@ const strip = (value: unknown): unknown => JSON.parse(JSON.stringify(value));
   const coded = make([p([el('code', ['x', fn('코드 속')])])]).getJson() as { ch: { ch: unknown[] }[] }[];
   ok('정규화 — 코드 상자 속 각주는 걷힌다', !JSON.stringify(coded).includes('"fn"'), JSON.stringify(coded));
 }
-
-// --- HTML ---------------------------------------------------------------------------------------
 
 {
   const nabi = make([p(['가', fn('하나 <b>"&\''), '나']), p([el('b', ['굵게', fn('둘')])], { h: 2 })]);
@@ -97,8 +91,6 @@ const strip = (value: unknown): unknown => JSON.parse(JSON.stringify(value));
   const none = make([p(['각주 없음'])]).getHtml();
   ok('저장 HTML — 각주가 없으면 목록도 없다', !none.includes('data-nabi-footnotes'), none);
 }
-
-// --- 왕복 ---------------------------------------------------------------------------------------
 
 {
   const text =
@@ -171,8 +163,6 @@ const strip = (value: unknown): unknown => JSON.parse(JSON.stringify(value));
   ]);
 }
 
-// --- 커맨드 -------------------------------------------------------------------------------------
-
 {
   const nabi = make([p(['가나다'])]);
   nabi.select(range(at([0], 1), at([0], 1)));
@@ -228,8 +218,6 @@ const strip = (value: unknown): unknown => JSON.parse(JSON.stringify(value));
   eq('deleteBackward — 각주는 한 칸으로 지워진다', strip(back.doc[0]?.ch), ['ab']);
 }
 
-// --- Markdown -----------------------------------------------------------------------------------
-
 {
   const doc = cocoon([p(['가', fn('하나 [괄호] *별*'), '나']), p(['다', fn('둘')])], env);
   const md = renderMarkdown(doc, {
@@ -249,8 +237,6 @@ const strip = (value: unknown): unknown => JSON.parse(JSON.stringify(value));
   );
 }
 
-// --- diff ---------------------------------------------------------------------------------------
-
 {
   const before = [p(['둘째', fn('B')]), p(['셋째', fn('C')])];
   const shifted = [p(['첫째', fn('A')]), p(['둘째', fn('B')]), p(['셋째', fn('C')])];
@@ -264,8 +250,6 @@ const strip = (value: unknown): unknown => JSON.parse(JSON.stringify(value));
     ['changed', 'same'],
   );
 }
-
-// --- 편집 표면 ----------------------------------------------------------------------------------
 
 {
   const dom = new JSDOM('<!doctype html><html><body><div class="nabi"><div id="editor"></div></div></body></html>');
@@ -341,8 +325,6 @@ const strip = (value: unknown): unknown => JSON.parse(JSON.stringify(value));
   surface.unmount();
   dom.window.close();
 }
-
-// --- viewer -------------------------------------------------------------------------------------
 
 {
   const text = '출처 https://example.com/?a=1&b=2 및 https://example.org/x.';

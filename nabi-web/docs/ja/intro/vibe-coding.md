@@ -5,7 +5,7 @@ description: AI エージェントが現在の公開 API と文書の境界に�
 
 # AI バイブコーディング
 
-NABI NOTE は AI や自動化ツール向けに [`llms.txt`](/llms.txt) を提供しています。エージェントにライブラリー全体を推測させるのではなく、その索引から始め、作業に必要な文書だけを読ませます。
+AI や自動化ツールには、まず [`llms.txt`](/llms.txt)、次に作業に必要な文書だけを読ませます。
 
 ## 最初に使うプロンプト
 
@@ -27,8 +27,6 @@ After implementation, run type checking and a build, then report changed files a
 エージェントが URL を開けない場合は、`llms.txt` と、そこからリンクされている関連文書を会話に含めてください。
 
 ## 必要な文書だけを示す
-
-`llms.txt` は小さな索引です。すべての文書を一度に渡すより、関連ページだけを渡す方がたいてい役に立ちます。
 
 - npm での組み立て: [`quickstart-npm.md`](https://nabi.saro.me/llms/quickstart-npm.md)
 - CDN 設定: [`quickstart-cdn.md`](https://nabi.saro.me/llms/quickstart-cdn.md)

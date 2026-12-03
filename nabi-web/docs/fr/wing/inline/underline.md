@@ -9,7 +9,7 @@ import WingDemo from '../../../.vitepress/ui/WingDemo.vue'
 
 # Soulignement
 
-Souligne le texte sélectionné. Il peut ressembler à un lien, mais il s’agit uniquement d’un format de texte, sans adresse ni action de navigation.
+Souligne la sélection. Le soulignement peut évoquer un lien, mais sans adresse ni navigation.
 
 <WingDemo path="/wing/inline/underline" />
 

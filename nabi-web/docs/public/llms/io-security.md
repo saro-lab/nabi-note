@@ -2,7 +2,7 @@
 
 ## Trust model
 
-Data entering through JSON, HTML, paste, files, Markdown, upload responses, and command args is untrusted. NABI NOTE validates shape and routes HTML through registered builders and import claims. Custom wings, filters, stores, uploaders, and builders become trusted code inside that boundary.
+Treat JSON, HTML, paste, files, Markdown, upload responses, and command args as untrusted. NABI NOTE validates shape and routes HTML through registered builders and import claims. Custom wings, filters, stores, uploaders, and builders are trusted code.
 
 The canonical node vocabulary is closed to `p`, `br`, and node or part types in the active registry. Normalization unwraps an unregistered node into its children, discards all attributes on that wrapper, and removes an empty wrapper. Registered custom nodes and their declared attributes remain intact. This rule also applies to `.nabi` input and custom clipboard data.
 

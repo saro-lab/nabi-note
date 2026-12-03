@@ -9,7 +9,7 @@ import WingDemo from '../../../.vitepress/ui/WingDemo.vue'
 
 # 下線
 
-選択した文字に下線を引きます。リンクのように見えることがありますが、アドレスや移動の動作は追加されない単純な文字書式です。
+選択範囲に下線を引きます。リンクに見えることがありますが、アドレスや移動先はありません。
 
 <WingDemo path="/wing/inline/underline" />
 

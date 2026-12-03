@@ -62,8 +62,6 @@ export const dividerWing: Wing = {
     styles: DIVIDER_CSS,
   }),
   basic: true,
-  // 별·밑줄도 읽지만 쓰는 것은 하이픈 셋으로 굳힌다 — 파서의 `^-{3,}$`와 같은 하나다.
-  // Reads asterisks/underscores too, but always writes three hyphens — matches the parser's `^-{3,}$`.
   toMd: () => '---',
   commands: { insertDivider },
   inputRules: [{ trigger: 'enter', pattern: /^-{3,}$/, run: () => ({ name: 'insertDivider' }) }],

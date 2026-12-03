@@ -1,8 +1,3 @@
-// 서식 지우기 clearFormat — 마크 전부(b·i·u·s·sub·sup·hl·tc·fs·tf·a)와 문단 속성 전부(h·a·dc·small)를 한 번에 걷는다.
-// clearFormat wipes every mark (b/i/u/s/sub/sup/hl/tc/fs/tf/a) and every paragraph attr (h/a/dc/small) in one pass.
-//
-// 예외 둘 — 래퍼문단의 정렬은 물건이 서는 자리라 남기고, 첨부 링크(`a`+`file`)는 벗기면 되살릴 수 없어 남긴다.
-// Two exceptions: a wrapper paragraph's align describes placement (kept), and an attachment link (`a`+`file`) would go dead if stripped (kept).
 import { P, isWrapper, runsOf, type Attrs, type ElementNode, type NabiDoc, type Run } from '../../schema/index.js';
 import {
   comparePositions,
@@ -46,15 +41,11 @@ export const CLEARED_MARKS: readonly string[] = ['b', 'i', 'u', 's', 'sub', 'sup
 
 export const CLEARED_ATTRS: readonly string[] = ['h', 'a', 'dc', 'small'];
 
-// 벗길 수 있는 마크인가 — 첨부 링크만 불가침이다.
-// Whether a mark may be stripped — an attachment link is the one exception.
 function strippable(mark: ElementNode, env: EditEnv): boolean {
   if (!env.clearableMarks?.has(mark.w)) return false;
   return !(mark.w === 'a' && mark.a?.['file'] !== undefined);
 }
 
-// 래퍼문단은 정렬만 지키고 나머지 속성을 잃는다.
-// A wrapper paragraph keeps only its align attr, losing the rest.
 function withoutAttrs(node: ElementNode, wrapper: boolean, env: EditEnv): ElementNode {
   const a = node.a;
   if (!a) return node;
@@ -63,7 +54,7 @@ function withoutAttrs(node: ElementNode, wrapper: boolean, env: EditEnv): Elemen
     const drop = env.clearableAttrs?.has(key) === true && !(wrapper && key === 'a');
     if (!drop) kept[key] = value;
   }
-  if (Object.keys(kept).length === Object.keys(a).length) return node; // 걷을 것이 없었다
+  if (Object.keys(kept).length === Object.keys(a).length) return node;
   const next: Attrs | undefined = Object.keys(kept).length > 0 ? kept : undefined;
   return {
     w: node.w,
@@ -73,8 +64,6 @@ function withoutAttrs(node: ElementNode, wrapper: boolean, env: EditEnv): Elemen
   };
 }
 
-// [from, to) 구간의 마크만 벗긴다 — 글자는 그대로, 껍데기만 진다.
-// Strips marks over just [from, to) — the text survives, only the wrapping marks go.
 function strippedHolder(holder: ElementNode, from: number, to: number, env: EditEnv): ElementNode {
   const runs = runsOf(holder, terminalOf(env));
   const inside = sliceRuns(runs, from, to);
@@ -90,8 +79,6 @@ function strippedHolder(holder: ElementNode, from: number, to: number, env: Edit
   );
 }
 
-// 걸친 홀더마다 마크를 벗기고, 걸친 문단마다 속성을 걷는다 — 한 번에 전부다.
-// Strips marks on every holder the range touches, and attrs on every paragraph it touches, in one pass.
 function clearRange(doc: NabiDoc, start: Position, end: Position, env: EditEnv): NabiDoc {
   let next = doc;
   for (const { path } of holders(doc, env)) {
@@ -110,23 +97,17 @@ function clearRange(doc: NabiDoc, start: Position, end: Position, env: EditEnv):
       const to = samePathAs(end) ? end.offset : length;
       if (from < to) rebuilt = strippedHolder(rebuilt, from, to, env);
     }
-    // 속성은 문단의 것 — 인라인 홀더(접기 제목·코드)는 애초에 가진 적이 없다.
-    // Attrs belong to paragraphs only — an inline holder (details' title, code) never had any.
     if (rebuilt.w === P) rebuilt = withoutAttrs(rebuilt, wrapper, env);
     if (rebuilt !== node) next = replaceAt(next, path, [rebuilt]);
   }
   return next;
 }
 
-// 접힌 캐럿에서는 가장 안쪽 마크를 그 연속 구간 전체로 벗기고, 벗길 마크가 없을 때만 문단 속성이 떨어진다.
-// At a collapsed caret, the innermost mark is stripped over its whole run; paragraph attrs fall only once no mark remains.
 function clearAtCaret(doc: NabiDoc, caret: Position, env: EditEnv): NabiDoc {
   const holder = nodeAt(doc, caret.path);
   if (!holder) return doc;
   if (!isWrapper(holder, env)) {
     const runs = runsOf(holder, terminalOf(env));
-    // 경계에서는 앞쪽 런의 마크로 본다 — 막 친 글자가 그 마크 안에 든다.
-    // At a boundary, the run before it wins — a just-typed character sits inside that mark.
     let acc = 0;
     let at = -1;
     for (let i = 0; i < runs.length; i += 1) {
@@ -163,13 +144,9 @@ const clearFormat: Command = (doc, sel, _args, env) => {
   }
   const [start, end] = ordered(sel);
   const next = clearRange(doc, start, end, env);
-  // 글자 수가 안 바뀌는 연산이라 자리는 그대로 유효하다.
-  // Character counts never shift here, so the old selection stays valid.
   return next === doc ? null : { doc: next, selection: sel };
 };
 
-// Esc 두 번 = 이 단추와 같은 일 — 툴바 단추 말고는 담을 길이 없어 연타(doubleKeys)로 선언한다.
-// Double-Escape does exactly what this button does — no shortcut/mod-key could carry the gesture, so it's a doubleKeys entry.
 export const clearFormatWing: Wing = {
   w: 'clearFormat',
   place: 'tool',

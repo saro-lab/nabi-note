@@ -1,6 +1,3 @@
-// 만들어진 파일이다 — 손으로 고치지 않는다.
-// 원고는 `docs/.vitepress/locales/tr.ts` 의 `demo_html`·`demo_html_*` 이고,
-// `npm run build:trees` 가 이것을 낸다.
 import type { SampleTrees } from '../src/sample.ts'
 
 export const trees: SampleTrees = {

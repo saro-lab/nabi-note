@@ -1,5 +1,3 @@
-// html 위 editor 아래에 서는 층 — schema·html·locale의 값만 다루고 편집기·표면은 안 문다.
-// Sits between html and editor — deals only in schema/html/locale values, no editor or surface dependency.
 export type {
   ClipFile,
   DocSource,

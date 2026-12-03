@@ -9,7 +9,7 @@ import WingDemo from '../../../.vitepress/ui/WingDemo.vue'
 
 # 太字
 
-選択した文字を太字にします。同じ範囲にもう一度適用すると解除されます。保存した文書では、この mark が文字と一緒に残ります。
+選択した文字を太字にし、保存時も書式を保持します。同じ範囲に適用し直すと解除します。
 
 <WingDemo path="/wing/inline/bold" />
 

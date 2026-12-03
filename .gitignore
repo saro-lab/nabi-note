@@ -2,11 +2,10 @@ logs
 *.log
 npm-debug.log*
 
-# ai
 /.idea/
 /.claude/
-# 개발 이력 저장소로 가는 심볼릭 링크. 슬래시로 끝내면 디렉터리만 걸려
-# 링크는 빠져나간다 — 링크는 git 에게 디렉터리가 아니다.
+# 심볼릭 링크를 무시하려면 끝에 /를 붙이지 않는다.
+# Omit the trailing / to ignore symlinks.
 /ailog
 /AGENTS.md
 

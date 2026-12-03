@@ -1,5 +1,3 @@
-// 접기 details — 제목(고정 문단 하나) + 문단 배열, 펼침은 `o`(1/0). 제목은 늘 하나이고 맨 앞, 속은 안 빈다.
-// A details block: a fixed title paragraph plus body paragraphs, open state in `o` (1/0) — always one title up front, body never empty.
 import { P, isElement, isWrapper, type ElementNode, type NabiNode } from '../../schema/index.js';
 import { $markBuiltinAttrOwner } from '../../schema/env.js';
 import { DEFAULT_BUILDERS } from '../../html/index.js';
@@ -48,12 +46,12 @@ function repairDetails(node: ElementNode): ElementNode {
   for (const child of node.ch.map(withoutHeading)) {
     if (isElement(child) && child.w === SUMMARY) {
       if (head === null) head = child;
-      else body.push({ w: P, ch: child.ch }); // 제목이 둘이면 뒤엣것은 문단으로 내려온다
+      else body.push({ w: P, ch: child.ch });
       continue;
     }
     body.push(child);
   }
-  if (body.length === 0) body.push({ w: P, ch: [] }); // 캐럿의 집 하나는 늘 있어야 한다
+  if (body.length === 0) body.push({ w: P, ch: [] });
   const ch: NabiNode[] = [head ?? { w: SUMMARY, ch: [] }, ...body];
   const same = ch.length === node.ch.length && ch.every((child, i) => child === node.ch[i]);
   if (same) return node;
@@ -76,8 +74,6 @@ function withoutHeading(node: NabiNode): NabiNode {
   return { ...rest, ch, ...(Object.keys(a).length ? { a } : {}) };
 }
 
-// 감싸기·풀기 — 풀면 제목이 문단이 되어 앞에 선다(글이 사라지는 자리를 안 만든다).
-// Wrap/unwrap — unwrapping turns the title into a plain leading paragraph, so no text is ever lost.
 const toggleDetails: Command = (doc, sel, _args, env) => {
   const [start, end] = ordered(sel);
   const a = (start.path[0] ?? 0) as number;
@@ -107,16 +103,9 @@ const toggleDetails: Command = (doc, sel, _args, env) => {
 
   const box: ElementNode = { w: 'details', a: { o: 1 }, ch: [{ w: SUMMARY, ch: [] }, ...covered] };
   const next = [...doc.slice(0, a), { w: P, ch: [box] } as ElementNode, ...doc.slice(b + 1)];
-  // 캐럿은 제목으로 — 새 접기에서 제일 먼저 쓰는 것이 제목이다.
-  // The caret lands in the title — it's the first thing you'd write in a fresh details block.
   return { doc: next, selection: caretAt({ path: [a, 0, 0], offset: 0 }) };
 };
 
-// 저장될 때 펼쳐질지 접힐지를 정한다 — 편집 화면은 늘 펼쳐 두고, 이 값은 저장 HTML의 것이다.
-// Sets the open state the saved HTML will carry — the editor always shows it expanded regardless.
-//
-// 인자를 안 주면 토글, 주면 그 값으로 정한다 — 상황 줄의 단추 둘이 자기 상태를 각각 말하려면 필요하다.
-// No argument toggles; a given value sets it directly — needed so each context-toolbar button can state its own side.
 const setDetailsOpen: Command = (doc, sel, args) => {
   const [start] = ordered(sel);
   const owner = blockOwnerAt(doc, start.path, 'details');
@@ -125,7 +114,7 @@ const setDetailsOpen: Command = (doc, sel, args) => {
   const raw = args['open'];
   const now = box.a?.['o'] === 1;
   const want = raw === undefined ? !now : raw === 1 || raw === '1' || raw === true;
-  if (want === now) return null; // 같은 값 — 무변화 침묵
+  if (want === now) return null;
   const a = { ...(box.a ?? {}) };
   if (!want) delete a['o'];
   else a['o'] = 1;
@@ -162,8 +151,6 @@ export const detailsWing: Wing = {
   onKey,
   currentValue: (node) => (node.w === 'details' ? (node.a?.['o'] === 1 ? 'open' : 'shut') : undefined),
   commands: { toggleDetails, setDetailsOpen },
-  // 삼각형을 누른 것이 곧 저장될 모습 — 예전 상황 줄 단추 둘이 하던 일을 이것이 받는다(attach.ts).
-  // Clicking the triangle sets the saved state directly, replacing what two old context-toolbar buttons did (attach.ts).
   attach: attachDetailsOpen,
   button: {
     group: 'container',
@@ -172,8 +159,6 @@ export const detailsWing: Wing = {
     label: DETAILS_NAME,
     action: { kind: 'command', command: 'toggleDetails' },
   },
-  // 상황 줄이 없다 — 예전 단추 둘은 화면이 저장값을 안 그리던 시절의 대체 수단이었다. 이제 같은 말의 중복이다.
-  // No context toolbar — the old two buttons only existed because the screen didn't reflect the saved state; now it does.
   styles: DETAILS_CSS,
 };
 

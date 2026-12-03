@@ -39,8 +39,6 @@ export function normalizeMergeInput(input: unknown, registry: Registry, options?
   return $guarded('merge input', null, () => {
     if (typeof input === 'string') {
       if (typeof DOMParser === 'undefined') return null;
-      // 빠진 날개의 노드가 정규화에서 지워지기 전에 확인한다.
-      // Check missing-wing nodes before closed-schema normalization can erase them.
       const imported = $importDoc(parseNodes(input), {
         env: { ...registry.env },
         ...(options?.allowLocalUrls ? { allowLocalUrls: true } : {}),

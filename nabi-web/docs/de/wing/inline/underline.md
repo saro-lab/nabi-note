@@ -9,7 +9,7 @@ import WingDemo from '../../../.vitepress/ui/WingDemo.vue'
 
 # Unterstreichung
 
-Unterstreicht den ausgewählten Text. Das kann wie ein Link aussehen, ist aber reine Textformatierung und fügt weder eine Adresse noch eine Navigation hinzu.
+Unterstreicht die Auswahl. Die Unterstreichung kann wie ein Link aussehen, hat aber kein Ziel und löst keine Navigation aus.
 
 <WingDemo path="/wing/inline/underline" />
 

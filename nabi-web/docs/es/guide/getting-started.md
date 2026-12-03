@@ -5,7 +5,7 @@ description: Monta un editor NABI NOTE en el navegador y guarda y restaura sus d
 
 # Uso básico
 
-Esta guía describe un editor renderizado en el cliente (CSR) en el navegador: elegir wings, montar el editor y su interfaz, y guardar y restaurar JSON de NABI TREE.
+Elige las wings, monta el editor y su interfaz en el navegador (CSR), y guarda y vuelve a cargar el JSON de NABI TREE.
 
 ## Instalación y HTML base
 

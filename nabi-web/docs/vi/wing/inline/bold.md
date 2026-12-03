@@ -9,7 +9,7 @@ import WingDemo from '../../../.vitepress/ui/WingDemo.vue'
 
 # Đậm
 
-Hiển thị chữ đã chọn bằng chữ đậm. Áp dụng lại trên cùng phạm vi để bỏ chữ đậm. Định dạng đậm được giữ cùng chữ trong tài liệu đã lưu.
+In đậm phần đã chọn và giữ định dạng khi lưu. Áp dụng lại trên cùng phạm vi để bỏ in đậm.
 
 <WingDemo path="/wing/inline/bold" />
 

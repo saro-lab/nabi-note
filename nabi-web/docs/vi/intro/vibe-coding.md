@@ -5,7 +5,7 @@ description: Giúp các tác tử lập trình sử dụng NABI NOTE chính xác
 
 # Lập trình vibe với AI
 
-NABI NOTE cung cấp [`llms.txt`](/llms.txt) cho AI và công cụ tự động hóa. Thay vì yêu cầu tác tử đoán toàn bộ thư viện, hãy bắt đầu bằng chỉ mục này và cho nó chỉ đọc những tài liệu cần cho công việc.
+Với AI và công cụ tự động hóa, hãy bắt đầu từ [`llms.txt`](/llms.txt) rồi chỉ đọc tài liệu cần cho công việc.
 
 ## Prompt dùng ngay
 
@@ -27,8 +27,6 @@ Sau khi triển khai, hãy chạy kiểm tra kiểu và build, rồi cho biết 
 Nếu tác tử không thể mở URL, hãy đưa `llms.txt` và nội dung các tài liệu liên kết phù hợp vào cuộc trò chuyện.
 
 ## Chỉ định đúng tài liệu cần thiết
-
-`llms.txt` là một chỉ mục ngắn gọn. Thường sẽ hữu ích hơn nếu chỉ đưa tác tử các trang liên quan thay vì gửi toàn bộ tài liệu ngay từ đầu.
 
 - Khi lắp ráp trình soạn thảo bằng npm, hãy đọc [`quickstart-npm.md`](https://nabi.saro.me/llms/quickstart-npm.md).
 - Với ví dụ CDN, dùng [`quickstart-cdn.md`](https://nabi.saro.me/llms/quickstart-cdn.md).

@@ -9,7 +9,7 @@ import WingDemo from '../../../.vitepress/ui/WingDemo.vue'
 
 # Underline
 
-Underline selected text. It may look like a link, but it is only text formatting and adds neither an address nor navigation.
+Underline the selection. It can look like a link but has no address or navigation.
 
 <WingDemo path="/wing/inline/underline" />
 

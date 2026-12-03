@@ -1,5 +1,3 @@
-// 0.9 신뢰 경계 회귀망 - 입력 문 하나에서 시작한 예외나 활성 문맥이 밖으로 새지 않아야 한다.
-// 0.9 trust-boundary regression net — an exception or an active context starting at one input gate must never leak outside it.
 import { JSDOM } from 'jsdom';
 import { DEFAULT_BUILDERS, importDoc, parseNodes, safeUrl } from '../src/html/index.js';
 import { writeHtmlFile, writeNabiFile } from '../src/io/index.js';
@@ -786,14 +784,10 @@ const rawClosed = [
         const first = doc[0] as unknown as Record<string, unknown>;
         try {
           Object.defineProperty(first, 'w', { enumerable: true, get: () => 'img' });
-        } catch {
-          // frozen callback snapshot
-        }
+        } catch {}
         try {
           (first['ch'] as unknown[]).push(poisoned);
-        } catch {
-          // frozen callback snapshot
-        }
+        } catch {}
         return { doc, selection };
       },
     },
@@ -924,9 +918,7 @@ const rawClosed = [
       if (mode === 'same-mutate') {
         try {
           (node as unknown as { a: Record<string, string> }).a = { onerror: 'attack', style: 'attack' };
-        } catch {
-          // frozen callback snapshot
-        }
+        } catch {}
         return node;
       }
       if (mode === 'wrong-type') return { ...node, w: 'img' };

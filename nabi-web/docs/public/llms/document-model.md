@@ -2,7 +2,7 @@
 
 ## NABI TREE
 
-A document is an array of element nodes. There is no root object.
+A document is an array of element nodes without a root wrapper.
 
 ```ts
 type AttrValue = string | number;

@@ -1,5 +1,3 @@
-// 블록 매칭은 내용만 본다 — _id는 안 쓴다: 저장된 과거본엔 지금 트리로 이어지는 id 계보가 없을 수 있다(260825_001 4-1)
-// Block matching looks only at content, not `_id`: a saved past version may lack id lineage to the current tree (260825_001 4-1)
 import { diffSeq, type EditRun } from './myers.js';
 import { changedRanges, type CharRange } from './paint.js';
 
@@ -7,8 +5,6 @@ export type DiffKind = 'same' | 'changed' | 'removed' | 'added' | 'moved';
 
 export interface DiffEntry {
   readonly kind: DiffKind;
-  // removed는 after가, added는 before가 null이다
-  // removed has null `after`, added has null `before`
   readonly before: number | null;
   readonly after: number | null;
   readonly beforeRanges?: readonly CharRange[];
@@ -31,8 +27,6 @@ function similarity(a: string, b: string): number {
   return (2 * eq) / (ca.length + cb.length);
 }
 
-// 이 아래는 "고친 블록"이 아니라 지우고 새로 쓴 것으로 본다
-// Below this, treat it as delete+add rather than an edited block
 const PAIR_THRESHOLD = 0.4;
 
 function mergeRanges(first: readonly CharRange[], second: readonly CharRange[]): CharRange[] {
@@ -97,8 +91,6 @@ export function matchBlocks(before: readonly MatchBlock[], after: readonly Match
         const score = similarity(before[bi]!.text, after[ai]!.text);
         if (score >= PAIR_THRESHOLD) pairs.push({ bi, ai, score });
       }
-    // 점수 우선, 문서 순서로 동점 정리 — 순회·Map 순서에 안 흔들리게
-    // Score first, document order breaks ties — independent of traversal/Map order
     pairs.sort(
       (x, y) => y.score - x.score || Math.abs(x.bi - x.ai) - Math.abs(y.bi - y.ai) || x.bi - y.bi || x.ai - y.ai,
     );
@@ -138,8 +130,6 @@ export function matchBlocks(before: readonly MatchBlock[], after: readonly Match
   }
   flushGap([]);
 
-  // 열쇠가 같은 removed·added 쌍은 한 블록이 자리를 옮긴 것으로 접는다
-  // A removed/added pair sharing a key collapses into one moved block
   const removedByKey = new Map<string, number[]>();
   entries.forEach((entry, at) => {
     if (entry.kind !== 'removed') return;

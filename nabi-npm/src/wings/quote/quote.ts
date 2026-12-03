@@ -1,5 +1,3 @@
-// 인용 quote — 속은 문단 배열이다. 감싸기·풀기는 공용 부품 하나로 끝난다.
-// `allows` 를 안 건다: 인용 속은 최상위와 같은 규칙이라 표·이미지도 래퍼문단을 입고 설 수 있다.
 import { DEFAULT_BUILDERS } from '../../html/index.js';
 import { caretAt } from '../../caret/index.js';
 import { toggleWrap, type OnKey, type Wing } from '../../wing/index.js';
@@ -43,7 +41,6 @@ export const quoteWing: Wing = {
   joinOnDelete: true,
   onKey,
   toHtml: DEFAULT_BUILDERS['quote'],
-  // 속의 **모든 줄**에 `> ` 를 단다 — 빈 줄에는 `>` 하나가 붙는다(그것이 인용 속의 문단 경계다).
   toMd: (_node, ctx) => ctx.children('\n\n', '> '),
   commands: {
     toggleQuote: (doc, sel, _args, env) => {

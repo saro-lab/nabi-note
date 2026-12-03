@@ -1,5 +1,3 @@
-// 4종 팩토리 — "선언 → Wing" 순수 함수로 같은 갈래의 구조 복제를 막는다.
-// Four factories turn a declaration into a Wing so sibling wings don't duplicate structure.
 import { isElement, type AttrValue, type Attrs, type ElementNode } from '../schema/index.js';
 import { DEFAULT_BUILDERS, type HtmlBuilder } from '../html/index.js';
 import type { InputRule, OnKey, StructureDecl, Wing, WingButton } from './contract.js';
@@ -37,11 +35,7 @@ export function simpleMark(spec: SimpleMarkSpec): Wing {
 
 export interface ValueMarkSpec {
   readonly w: string;
-  // hl·tc 는 키 'c', fs·tf 는 키 'v'.
-  // hl/tc use key 'c'; fs/tf use key 'v'.
   readonly key: string;
-  // 목록 밖 값은 눌림 표시가 없다 — 값 거절의 마지막 선은 들여오기·ui 가 지킨다.
-  // A value outside this list just shows unpressed; import/UI enforce the real rejection.
   readonly values: readonly string[];
   readonly toHtml?: HtmlBuilder;
   readonly escapeKeys?: readonly string[];
@@ -64,8 +58,6 @@ export function valueMark(spec: ValueMarkSpec): Wing {
     ...(spec.clearable === true ? { clearable: true } : {}),
     escapeKeys: spec.escapeKeys ?? ['Escape'],
     currentValue: valueOf,
-    // 값이 없거나 목록 밖이면 마크가 아니다 — 껍데기를 벗기고 글자만 남긴다(HTML 입구와 같은 답).
-    // No value or an out-of-list value means it isn't a mark: strip the shell, keep the text.
     repair: (node) => {
       const value = valueOf(node);
       if (value === undefined) return null;
@@ -81,11 +73,7 @@ export function valueMark(spec: ValueMarkSpec): Wing {
 
 export interface BoxObjectSpec {
   readonly w: string;
-  // 이름이 곧 화이트리스트다 — null 을 답하면 그 attr 는 거절되어 떨어진다.
-  // The name list is the whitelist; returning null rejects and drops that attr.
   readonly attrs?: Readonly<Record<string, (value: AttrValue) => AttrValue | null>>;
-  // 하나라도 빠지면 노드째 거절된다 — 그림의 `src`처럼 껍데기도 안 남긴다.
-  // Missing any of these rejects the whole node (e.g. an image's `src`), no empty shell left.
   readonly requires?: readonly string[];
   readonly toHtml?: HtmlBuilder;
   readonly button?: WingButton;
@@ -152,8 +140,6 @@ export interface ListFamilySpec {
 }
 
 export function listFamily(spec: ListFamilySpec): Wing {
-  // 항목이 아닌 자식은 항목 하나로 감싼다 — 삭제가 아니라 글을 살리는 복구다.
-  // A non-item child gets wrapped in one item; this repairs the tree, it doesn't delete text.
   const repair = (node: ElementNode): ElementNode => {
     let changed = false;
     const ch = node.ch.map((child) => {

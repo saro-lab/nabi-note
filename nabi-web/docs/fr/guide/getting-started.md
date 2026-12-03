@@ -5,7 +5,7 @@ description: Créez un éditeur NABI NOTE basé sur le navigateur, puis sauvegar
 
 # Utilisation de base
 
-Ce guide couvre un éditeur rendu côté client (CSR) dans le navigateur : choisissez les wings, montez l'éditeur et son interface utilisateur, puis sauvegardez et restaurez le JSON NABI TREE.
+Choisissez les wings, montez l’éditeur et son interface dans le navigateur (CSR), puis enregistrez et rechargez le JSON NABI TREE.
 
 ## Installer et ajouter la structure de base
 

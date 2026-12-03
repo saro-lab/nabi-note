@@ -5,7 +5,7 @@ description: ব্রাউজার-ভিত্তিক NABI NOTE editor ত
 
 # প্রাথমিক ব্যবহার
 
-এই নির্দেশিকায় browser-এ client-side rendered (CSR) editor তৈরি করা, wing বাছা, editor ও UI mount করা এবং NABI TREE JSON সংরক্ষণ ও ফিরিয়ে আনা দেখানো হয়েছে।
+ব্রাউজারে (CSR) wing বেছে এডিটর ও UI যুক্ত করুন। তারপর NABI TREE JSON সেভ করুন ও ফের লোড করুন।
 
 ## Install ও base markup যোগ করুন
 

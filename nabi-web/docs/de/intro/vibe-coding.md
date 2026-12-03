@@ -5,7 +5,7 @@ description: Helfen Sie Coding-Agenten dabei, NABI NOTE präzise zu nutzen, inde
 
 # AI-Vibe-Coding
 
-NABI NOTE stellt [`llms.txt`](/llms.txt) für KI- und Automatisierungstools bereit. Statt einen Agenten die gesamte Bibliothek erraten zu lassen, beginnen Sie mit diesem Index und lassen Sie ihn nur die für die Aufgabe benötigten Dokumente lesen.
+Für KI- und Automatisierungstools beginnen Sie mit [`llms.txt`](/llms.txt) und lesen nur die für die Aufgabe nötigen Dokumente.
 
 ## Zu verwendender Prompt
 
@@ -27,8 +27,6 @@ After implementation, run type checking and a build, then report changed files a
 Wenn der Agent keine URLs öffnen kann, fügen Sie `llms.txt` und die relevanten verlinkten Dokumente in die Konversation ein.
 
 ## Lenken Sie es nur auf das, was es braucht
-
-`llms.txt` ist ein kompakter Index. Es ist in der Regel nützlicher, einem Agenten nur die relevanten Seiten zu geben, als alle Dokumente auf einmal zu senden.
 
 - npm-Assembly: [`quickstart-npm.md`](https://nabi.saro.me/llms/quickstart-npm.md)
 - CDN-Einrichtung: [`quickstart-cdn.md`](https://nabi.saro.me/llms/quickstart-cdn.md)

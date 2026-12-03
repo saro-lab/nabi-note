@@ -5,7 +5,7 @@ description: Ayuda a los agentes de código a usar NABI NOTE con precisión, apo
 
 # AI vibe coding
 
-NABI NOTE ofrece [`llms.txt`](/llms.txt) para herramientas de IA y automatización. En lugar de pedirle a un agente que adivine toda la biblioteca, empieza por ese índice y haz que lea solo los documentos necesarios para la tarea.
+Para herramientas de IA y automatización, empieza por [`llms.txt`](/llms.txt) y lee solo la documentación necesaria para la tarea.
 
 ## Prompt inicial
 
@@ -27,8 +27,6 @@ After implementation, run type checking and a build, then report changed files a
 Si el agente no puede abrir URL, incluye `llms.txt` y los documentos enlazados relevantes en la conversación.
 
 ## Apúntalo solo a lo que necesita
-
-`llms.txt` es un índice compacto. Normalmente es más útil darle al agente solo las páginas relevantes que enviarle toda la documentación de una vez.
 
 - Ensamblaje con npm: [`quickstart-npm.md`](https://nabi.saro.me/llms/quickstart-npm.md)
 - Configuración con CDN: [`quickstart-cdn.md`](https://nabi.saro.me/llms/quickstart-cdn.md)

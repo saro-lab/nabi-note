@@ -5,7 +5,7 @@ description: browser में NABI NOTE editor बनाएँ, फिर उ�
 
 # मूल उपयोग
 
-यह guide browser के client-side rendered (CSR) editor को समझाती है: wings चुनें, editor और UI mount करें, फिर NABI TREE JSON save और restore करें।
+wing चुनें, ब्राउज़र में एडिटर और UI माउंट करें (CSR), फिर NABI TREE JSON सहेजें और दोबारा लोड करें।
 
 ## install और base markup
 

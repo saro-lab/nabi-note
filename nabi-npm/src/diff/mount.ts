@@ -1,7 +1,6 @@
 import { attachHeadingNumbers } from '../style/headings.js';
 import type { LocaleInput } from '../locale/index.js';
 import { iconHtml } from '../style/icon.js';
-// --- 화면 --------------------------------------------------------------------------------------
 import { diffDocs, type DocDiff } from './model.js';
 import type { DiffPaneBlock } from './model.js';
 import type { DiffEntry } from './match.js';
@@ -35,12 +34,8 @@ export interface DiffMount {
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
-// 접기 모드에서 바뀐 덩어리 앞뒤로 남기는 맥락 블록 수.
-// The number of context blocks kept before/after a changed chunk in fold mode.
 const FOLD_CONTEXT = 1;
 
-// 아이콘 단추 하나 — 판(mountDiff)과 전체화면(mountDiffWing)이 같은 모양을 나눠 쓴다.
-// One icon button shape shared by the pane (mountDiff) and the fullscreen view (mountDiffWing).
 export function diffButton(doc: Document, title: string, icon: string): HTMLButtonElement {
   const button = doc.createElement('button');
   button.type = 'button';
@@ -89,11 +84,7 @@ export function mountDiff(options: DiffMountOptions): DiffMount {
     const nextButton = iconButton(t('diff.next'), 'diff-next');
     const count = el('nabi-diff-count', 'span');
     const spacer = el('nabi-diff-spacer', 'span');
-    // "바뀐 부분만" 은 글자가 아니라 서로를 향해 접히는 상하 세모 화살표다. 말은 title/aria 로 남는다.
-    // "Only changes" is a pair of triangles folding toward each other, not text; the label lives in title/aria instead.
     const toggleButton = iconButton(t('diff.onlyChanges'), 'diff-fold');
-    // 숫자와 접기는 왼쪽 무리다 — 오른쪽 끝은 전체화면(mountDiffWing)이 얹는 닫기(X) 하나만의 자리다.
-    // The count and fold toggle group on the left; the far right is reserved solely for the close (X) that mountDiffWing adds.
     bar.append(prevButton, nextButton, count, toggleButton, spacer);
 
     const body = el('nabi-diff-body');
@@ -128,7 +119,6 @@ export function mountDiff(options: DiffMountOptions): DiffMount {
     let folded = true;
     let unmounted = false;
     lifecycle.add(() => pendingMerge?.abort());
-    // 매칭 블록 쌍 기준 세로 앵커 — [i] 끼리 같은 자리다. 양 끝(0·문서 끝)이 늘 들어 있다.
     let anchorsB: number[] = [];
     let anchorsA: number[] = [];
 
@@ -140,7 +130,6 @@ export function mountDiff(options: DiffMountOptions): DiffMount {
         )
         .join('');
 
-    // --- 접기 — 안 바뀐 구간을 감추고 앞뒤 맥락만 남긴다 ---------------------------------------
     const applyFold = (): void => {
       const hasChanges = (model?.changes.length ?? 0) > 0;
       const onlyChanges = folded && hasChanges;
@@ -167,7 +156,6 @@ export function mountDiff(options: DiffMountOptions): DiffMount {
       mark(afterEls);
     };
 
-    // --- 세로 앵커 — 접힌 블록은 앵커에서 빠진다 ----------------------------------------------
     const visible = (blockEl: HTMLElement | undefined): blockEl is HTMLElement =>
       blockEl !== undefined && blockEl.offsetParent !== null;
 
@@ -176,7 +164,6 @@ export function mountDiff(options: DiffMountOptions): DiffMount {
       anchorsA = [0];
       if (model) {
         for (const entry of model.entries) {
-          // moved 는 양쪽 순서가 어긋나므로 앵커로 못 쓴다 — 단조 증가가 깨진다.
           if (entry.kind !== 'same' && entry.kind !== 'changed') continue;
           const b = beforeEls[entry.before as number];
           const a = afterEls[entry.after as number];
@@ -205,7 +192,6 @@ export function mountDiff(options: DiffMountOptions): DiffMount {
       return t0 + ratio * (t1 - t0);
     };
 
-    // --- 커넥터 선 — 거터의 SVG 에, 스크롤·리사이즈마다 다시 긋는다 -----------------------------
     const spanOf = (
       els: readonly HTMLElement[],
       index: number | null,
@@ -223,7 +209,6 @@ export function mountDiff(options: DiffMountOptions): DiffMount {
       return { top: y, bottom: y };
     };
 
-    // 반대쪽에 블록이 없는 짝(removed·added)이 그쪽에서 "있었을 자리" — 다음 짝의 블록 윗변.
     const collapsedY = (at: number, side: 'before' | 'after'): number => {
       if (!model) return 0;
       const els = side === 'before' ? beforeEls : afterEls;
@@ -234,8 +219,6 @@ export function mountDiff(options: DiffMountOptions): DiffMount {
         const blockEl = index === null ? undefined : els[index];
         if (visible(blockEl)) return blockEl.offsetTop;
       }
-      // 다음 블록이 없으면 문서 끝에 붙은 짝이다 — "있었을 자리"는 마지막 블록의 아랫변이지 패인 바닥(scrollHeight)이 아니다.
-      // With no next block, this pair sits at the doc's end — its spot is the last block's bottom edge, not the pane's scrollHeight.
       for (let k = els.length - 1; k >= 0; k -= 1) {
         const blockEl = els[k];
         if (visible(blockEl)) return blockEl.offsetTop + blockEl.offsetHeight;
@@ -243,10 +226,6 @@ export function mountDiff(options: DiffMountOptions): DiffMount {
       return 0;
     };
 
-    // changed 짝의 선은 왼쪽 빨강에서 오른쪽 초록으로 흐르는 그라디언트다. userSpaceOnUse라 겹친 changed 선끼리도 같은 x에서 같은 색을 낸다.
-    // Changed pairs get a gradient from red (left) to green (right); userSpaceOnUse keeps overlapping changed lines the same color at the same x.
-    // id는 마운트마다 새로 짓는다 — 한 페이지에 diff가 둘이면 defs의 id가 부딪힌다.
-    // A fresh id per mount; two diffs on one page would otherwise collide on the same defs id.
     const gradId = `nabi-diff-grad-${Math.random().toString(36).slice(2, 8)}`;
     const gradientDefs = (w: number): SVGElement => {
       const defs = doc.createElementNS(SVG_NS, 'defs');
@@ -270,10 +249,6 @@ export function mountDiff(options: DiffMountOptions): DiffMount {
       return defs;
     };
 
-    // 반대쪽 패인의 "있었을 자리" 한 줄 — 추가는 왼쪽(before)에 초록, 지움은 오른쪽(after)에 빨강, 거터 이음선과 같은 색으로 이어진다.
-    // The "would-have-been" line on the opposite pane: green on the before side for additions, red on the after side for removals, colored to match the gutter connector.
-    // 패인 안에 살아서 스크롤과 함께 구른다 — 레이아웃이 바뀔 때만 다시 놓는다.
-    // It lives inside the pane and scrolls with it, so it's only repositioned when layout changes.
     let marks: HTMLElement[] = [];
     const placeMarks = (): void => {
       for (const mark of marks) mark.remove();
@@ -314,7 +289,6 @@ export function mountDiff(options: DiffMountOptions): DiffMount {
           `M 0 ${b.top} C ${c1} ${b.top} ${c2} ${a.top} ${w} ${a.top} L ${w} ${a.bottom} C ${c2} ${a.bottom} ${c1} ${b.bottom} 0 ${b.bottom} Z`,
         );
         path.setAttribute('class', `nabi-diff-line nabi-diff-line-${entry.kind}`);
-        // 마운트별 id 를 무는 칠이라 시트에 못 적는다 — 인라인이 시트를 이기는 성질도 여기서는 뜻이다.
         if (entry.kind === 'changed') path.style.fill = `url(#${gradId})`;
         svg.appendChild(path);
       }
@@ -452,8 +426,6 @@ export function mountDiff(options: DiffMountOptions): DiffMount {
         }) ?? 0;
     };
 
-    // --- 스크롤 동기화 — 세로는 앵커 짝 기준, 가로는 비율 ---------------------------------------
-    // 프로그램이 옮긴 스크롤이 낳는 메아리 이벤트를 한 번 삼킨다.
     let syncing: HTMLElement | 'all' | null = null;
     const releaseSync = (): void => {
       const view = root.ownerDocument.defaultView;
@@ -486,7 +458,6 @@ export function mountDiff(options: DiffMountOptions): DiffMount {
       afterPane.removeEventListener('scroll', onAfterScroll);
     });
 
-    // --- 이전/다음 점프 -------------------------------------------------------------------------
     const setCount = (): void => {
       const total = model?.changes.length ?? 0;
       count.textContent = `${cursor < 0 ? 0 : cursor + 1} / ${total}`;
@@ -603,7 +574,6 @@ export function mountDiff(options: DiffMountOptions): DiffMount {
       }
     };
 
-    // 그림·글꼴이 늦게 얹혀 높이가 바뀌면 앵커·선이 함께 낡는다 — 재서 다시 긋는다.
     const resizeObserver =
       typeof ResizeObserver === 'undefined'
         ? null

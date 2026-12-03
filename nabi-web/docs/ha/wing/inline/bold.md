@@ -9,7 +9,7 @@ import WingDemo from '../../../.vitepress/ui/WingDemo.vue'
 
 # Rubutu mai kauri
 
-Yana nuna rubutun da aka zaɓa da kauri. Idan ka sake amfani da shi a wannan yanki, zai cire kaurin. Tsarin kaurin yana nan tare da rubutun a takardar da aka adana.
+Yana kaurara zaɓaɓɓen rubutu, kuma kaurin yana nan bayan an adana. Sake amfani da shi a wurin don cire kaurin.
 
 <WingDemo path="/wing/inline/bold" />
 

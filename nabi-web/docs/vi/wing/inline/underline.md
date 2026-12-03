@@ -9,7 +9,7 @@ import WingDemo from '../../../.vitepress/ui/WingDemo.vue'
 
 # Gạch chân
 
-Gạch dưới chữ được chọn. Dù có thể trông giống liên kết, đây chỉ là định dạng chữ, không thêm địa chỉ hay thao tác điều hướng.
+Gạch dưới phần đã chọn. Có thể trông như liên kết nhưng không có địa chỉ hay thao tác điều hướng.
 
 <WingDemo path="/wing/inline/underline" />
 

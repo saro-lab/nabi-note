@@ -1,7 +1,3 @@
-// 게시 화면의 각주 — 번호에 마우스를 올리거나 누르거나 탭하면 내용 말풍선이 뜨고, 하단 번호를 누르면 본문의 그 번호로 간다. 닫기 단추는 없다.
-// Footnotes on a published page: hovering, clicking, or tapping a number shows its content in a bubble, and a number in the list jumps to its marker in the body. There is no close button.
-// 저장 HTML만으로도 번호와 하단 목록은 읽힌다 — 여기는 그 위에 얹는 읽기 편의일 뿐이고, 내용은 언제나 textContent로만 넣는다.
-// Stored HTML alone already shows numbers and the list; this only adds reading conveniences on top, and content is always inserted via textContent.
 import { textLinkParts } from '../url.js';
 
 export const FOOTNOTE_ATTR = 'data-nabi-fn';
@@ -127,8 +123,6 @@ export function attachFootnotes(root: HTMLElement): () => void {
       return link;
     });
     tip.replaceChildren(number, ...content);
-    // 본문 root 안에 붙여 글꼴 크기·색 토큰을 물려받는다.
-    // Place it inside the content root to inherit font-size and color tokens.
     const host = marker.closest<HTMLElement>('.nabi-content') ?? root;
     if (tip.parentElement !== host) host.append(tip);
     current = marker;
@@ -166,8 +160,6 @@ export function attachFootnotes(root: HTMLElement): () => void {
     if (markerOf(event.target)) onLeave(event);
   };
 
-  // 같은 번호를 다시 누르면 닫고, 아니면 고정해서 연다 — 접기 제목 속 번호라도 접기가 같이 열리고 닫히지 않게 기본 동작을 막는다.
-  // Pressing the same number again closes it, otherwise it opens pinned; the default action is blocked so a number inside a details summary doesn't toggle it.
   const onClick = (event: MouseEvent): void => {
     const marker = markerOf(event.target);
     if (marker) {
@@ -220,8 +212,6 @@ export function attachFootnotes(root: HTMLElement): () => void {
     if (markerOf(event.target) || tip?.contains(event.target as Node)) close();
   };
 
-  // 바깥을 누르거나 Esc면 닫는다 — 말풍선 안의 글을 고르는 동안은 안 닫힌다.
-  // An outside press or Escape closes it; selecting text inside the bubble doesn't.
   const onOutside = (event: PointerEvent): void => {
     if (!current) return;
     const target = event.target as Node | null;

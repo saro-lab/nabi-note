@@ -9,7 +9,7 @@ import WingDemo from '../../../.vitepress/ui/WingDemo.vue'
 
 # Bold
 
-Makes selected text bold. Applying it again to the same range removes the formatting. The mark stays with the text in saved documents.
+Bold the selection. Apply again to the same range to remove it. Saved text retains the bold mark.
 
 <WingDemo path="/wing/inline/bold" />
 

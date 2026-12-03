@@ -5,7 +5,7 @@ description: Taimaka wa coding agents su karanta public API na yanzu da iyakokin
 
 # Vibe coding na AI
 
-NABI NOTE tana da [`llms.txt`](/llms.txt) don AI da kayan aikin automation. Maimakon barin agent ya yi hasashen dukan library, ka sa ya fara da wannan index kuma ya bi takardun batun da yake bukata kawai; hakan zai sa amsa da aiwatarwa su fi daidai.
+Ga AI da kayan aikin sarrafa kansa, ka fara da [`llms.txt`](/llms.txt), sannan ka karanta takardun da aikin yake bukata kawai.
 
 ## Prompt da za a yi amfani da shi kai tsaye
 
@@ -27,8 +27,6 @@ Bayan aiwatarwa, gudanar da type checking da build, sannan ka bayyana fayilolin 
 Idan agent ba zai iya karanta URL ba, saka abun cikin `llms.txt` da subdocuments masu dacewa da wannan aiki a cikin tattaunawar.
 
 ## Sa ya zaɓi takardun da yake bukata kawai
-
-`llms.txt` gajeren index ne na jagora. Maimakon saka dukan takardu tun farko, ya fi kyau a ƙayyade waɗanda suka dace da aikin.
 
 - Lokacin haɗa edita da npm, a sa ya karanta [`quickstart-npm.md`](https://nabi.saro.me/llms/quickstart-npm.md).
 - Don misalan CDN, a yi amfani da [`quickstart-cdn.md`](https://nabi.saro.me/llms/quickstart-cdn.md).

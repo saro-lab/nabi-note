@@ -5,7 +5,7 @@ description: Erstellen Sie einen browserbasierten NABI NOTE-Editor, und speicher
 
 # Grundlegende Verwendung
 
-Dieser Leitfaden behandelt einen clientseitig gerenderten (CSR) Editor im Browser: Wählen Sie wings, binden Sie den Editor und seine Benutzeroberfläche ein, und speichern Sie bzw. stellen Sie NABI TREE JSON wieder her.
+Wählen Sie Wings, binden Sie Editor und Oberfläche im Browser ein (CSR) und speichern oder laden Sie NABI TREE als JSON.
 
 ## Installieren und das Basis-Markup hinzufügen
 

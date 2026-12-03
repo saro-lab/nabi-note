@@ -1,5 +1,3 @@
-// wing 그물 — registry의 fail-fast 전체 케이스, 환경/조립/repair/claim 접힘, onKey의 pass 의미, 키 소유 판정, 팩토리 산출물, 공용 부품을 검사한다. 계약은 기계가 지킨다는 것을 여기서 증명한다.
-// Wing test net for every registry fail-fast case, env/builder/repair/claim folding, onKey's pass semantics, key-ownership resolution, factory output, and shared parts — proving the contract is machine-enforced.
 import { cocoon, isElement, type ElementNode, type NabiDoc, type NabiNode } from '../src/schema/index.js';
 import { $markBuiltinAttrOwner } from '../src/schema/env.js';
 import { positionExists, type Position } from '../src/doc/index.js';
@@ -40,8 +38,6 @@ function throws(name: string, fn: () => void, wants?: string): void {
   }
 }
 
-// --- 본보기 wing 들 --------------------------------------------------------------------------
-
 const bold = simpleMark({ w: 'b', clearable: true });
 const italic = simpleMark({ w: 'i', clearable: true });
 const highlight = valueMark({ w: 'hl', key: 'c', values: ['yellow', 'green'], clearable: true });
@@ -74,8 +70,6 @@ const quote: Wing = {
   toHtml: DEFAULT_BUILDERS['quote'] as NonNullable<Wing['toHtml']>,
 };
 
-// 표 더미 — onKey 로 tab 만 받는다(그 밖은 null = pass).
-// Table double — onKey accepts only tab (everything else is null = pass).
 const table: Wing = {
   w: 'table',
   place: 'container',
@@ -106,8 +100,6 @@ $markBuiltinAttrOwner(quote, ['quote']);
 $markBuiltinAttrOwner(table, ['table', 'tr', 'td']);
 
 const WINGS: readonly Wing[] = [bold, italic, highlight, img, bullet, task, quote, table];
-
-// --- registry fail-fast ----------------------------------------------------------------------
 
 throws('예약어 p 는 wing 이 못 쓴다', () => makeRegistry([simpleMark({ w: 'p' })]), '예약어');
 throws('예약어 br 도 못 쓴다', () => makeRegistry([simpleMark({ w: 'br' })]), '예약어');
@@ -401,7 +393,6 @@ throws(
   '없는 커맨드',
 );
 
-// --- 연타 선언 — 표로 접히고, 이름표에도 실린다 ------------------------------------------------
 {
   const stamp = {
     ...bold,
@@ -413,13 +404,9 @@ throws(
   eq('연타 선언이 표로 접힌다', registry.doubles.get('Escape'), 'doStamp');
   ok('선언 안 한 키는 표에 없다', registry.doubles.get('Enter') === undefined);
   ok('연타를 안 선언하면 표가 빈다', makeRegistry([italic]).doubles.size === 0);
-  // 툴팁에도 연타가 실린다 — 힌트의 `⇧⇧` 무늬처럼 "Esc 두 번"으로 표시된다.
-  // The tooltip shows the double-key too, formatted like the `Shift Shift` hint pattern.
   const slot = toolbarSlots(registry, makeTranslator('ko'))[0];
   eq('이름표가 Esc 두 번을 말한다', slot?.tip, '찍기 (Esc Esc)');
 }
-
-// --- 접힘 — env·builders·escapes ------------------------------------------------------------
 
 const registry = makeRegistry(WINGS);
 
@@ -448,11 +435,7 @@ eq('escapes 접힘 — Escape 를 마크들이 선언', registry.escapes.get('Es
 ok('ownerOf — 부품도 소유 wing 을 찾는다', registry.ownerOf('td') === table && registry.ownerOf('li') === bullet);
 ok('ownerOf — 모르는 타입은 null', registry.ownerOf('ghost') === null);
 
-// --- repair 접힘 — cocoon 을 지나며 wing 의 복구가 실제로 돈다 -------------------------------
-
 {
-  // img 의 정렬(a) attr 는 폐지돼 계약 밖이라 떨어진다.
-  // img's alignment attr was deprecated, so it falls outside the contract and gets dropped.
   const doc = cocoon([el('img', [], { src: '/x.png', w: '40', a: 'c' })], registry.env);
   const lump = (doc[0] as ElementNode).ch[0] as ElementNode;
   eq('img repair — 아는 값은 남는다', lump.a?.['src'], '/x.png');
@@ -483,8 +466,6 @@ ok('ownerOf — 모르는 타입은 null', registry.ownerOf('ghost') === null);
   ok('allows — 글은 남는다', JSON.stringify(lump.ch).includes('칸 글'));
 }
 
-// --- 조립 접힘 — registry.builders 로 그린 HTML ---------------------------------------------
-
 {
   const stamp: Wing = {
     ...bold,
@@ -496,8 +477,6 @@ ok('ownerOf — 모르는 타입은 null', registry.ownerOf('ghost') === null);
   ok('wing 의 toHtml 이 기본 조립을 이긴다', html.includes('<strong data-stamp="1">굵게</strong>'), html);
 }
 
-// --- claim 접힘 — 첫 답이 이기고, 아무도 안 잡으면 null -------------------------------------
-
 {
   const silent: Wing = { ...bold, claim: () => null };
   const grabby: Wing = { ...italic, claim: (elx) => (elx.tag === 'em' ? [el('i', ['잡음'])] : null) };
@@ -508,15 +487,11 @@ ok('ownerOf — 모르는 타입은 null', registry.ownerOf('ghost') === null);
   eq('claim — 아무도 안 잡으면 null(기본 대응 몫)', passed, null);
 }
 
-// --- 키 소유 판정과 라우팅 -------------------------------------------------------------------
-
 {
   const doc = cocoon(
     [p(['맨글']), el('table', [el('tr', [el('td', [p(['칸 글'])])])]), el('ul', [el('li', [p(['항목'])])])],
     registry.env,
   );
-  // doc 경로: [0]=글 문단, [1]=래퍼(표), [2]=래퍼(리스트)
-  // doc paths: [0]=text paragraph, [1]=wrapper(table), [2]=wrapper(list)
   const inCell = caretAt(at([1, 0, 0, 0, 0], 1));
   const owner = keyOwnerAt(doc, inCell, registry);
   ok('칸 속 캐럿의 소유자는 표 wing', owner?.wing === table);
@@ -536,8 +511,6 @@ ok('ownerOf — 모르는 타입은 null', registry.ownerOf('ghost') === null);
   ok('routeKey — 소유자 없으면 곧장 pass', core === null);
 }
 
-// --- 팩토리 산출물 ---------------------------------------------------------------------------
-
 eq('simpleMark — 갈래는 mark', bold.place, 'mark');
 eq('simpleMark — escapeKeys 기본은 Escape', bold.escapeKeys, ['Escape']);
 {
@@ -553,8 +526,6 @@ eq(
 eq('valueMark — 목록 밖 값은 undefined', highlight.currentValue?.(el('hl', [], { c: 'pink' })), undefined);
 eq('listFamily — 부품 선언(항목 = 문단 배열 컨테이너)', task.parts?.['tli']?.holds, 'blocks');
 eq('listFamily — 체크는 override 훅(boolAttrs)', task.parts?.['tli']?.boolAttrs, ['ck']);
-
-// --- 공용 부품 -------------------------------------------------------------------------------
 
 {
   const doc = cocoon([p([], { a: 'c' })], registry.env);
@@ -603,8 +574,6 @@ eq('listFamily — 체크는 override 훅(boolAttrs)', task.parts?.['tli']?.bool
   eq('toggleWrap — 푼 문단이 제자리', (back.doc[0] as ElementNode).ch[0], '하나');
   ok('toggleWrap — 푼 뒤 캐럿 실재', positionExists(cocoon(back.doc, registry.env), back.caret, registry.env));
 }
-
-// --- createNabiWith — registry 산출물이 editor 에 그대로 꽂힌다 ------------------------------
 
 {
   const stamp: Wing = {

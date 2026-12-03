@@ -5,7 +5,7 @@ description: کوڈنگ ایجنٹس کو NABI NOTE کے موجودہ عوامی
 
 # AI وائب کوڈنگ
 
-NABI NOTE، AI اور خودکار سازی کے ٹولز کے لیے [`llms.txt`](/llms.txt) فراہم کرتا ہے۔ ایجنٹ سے پوری لائبریری کا اندازہ لگانے کو کہنے کے بجائے، اس اشاریے سے آغاز کریں اور اسے صرف کام کے لیے درکار دستاویزات پڑھنے دیں۔
+AI اور خودکار سازی کے لیے [`llms.txt`](/llms.txt) سے آغاز کریں اور صرف کام کے لیے درکار دستاویزات پڑھیں۔
 
 ## آغاز کے لیے پرامپٹ
 
@@ -27,8 +27,6 @@ After implementation, run type checking and a build, then report changed files a
 اگر ایجنٹ URLs نہیں کھول سکتا تو گفتگو میں `llms.txt` اور متعلقہ منسلک دستاویزات شامل کریں۔
 
 ## اسے صرف مطلوبہ مواد کی طرف رہنمائی دیں
-
-`llms.txt` ایک مختصر اشاریہ ہے۔ ایجنٹ کو صرف متعلقہ صفحات دینا عموماً تمام دستاویزات ایک ساتھ بھیجنے سے زیادہ مفید ہے۔
 
 - npm اسمبلی: [`quickstart-npm.md`](https://nabi.saro.me/llms/quickstart-npm.md)
 - CDN سیٹ اپ: [`quickstart-cdn.md`](https://nabi.saro.me/llms/quickstart-cdn.md)

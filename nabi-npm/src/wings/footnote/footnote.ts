@@ -1,5 +1,3 @@
-// 각주 fn — 글자 사이에 서는 인라인 단말이다. 내용(t)은 한 줄 텍스트이고 번호는 저장하지 않고 문서 순서로 매긴다.
-// A footnote is an inline terminal standing between characters; its content (t) is one line of text and its number is never stored, only derived from document order.
 import { $markBuiltinAttrOwner } from '../../schema/env.js';
 import { deleteRange, insertTerminal, nodeAt, replaceAt } from '../../doc/index.js';
 import { caretAt, ordered } from '../../caret/index.js';
@@ -126,8 +124,6 @@ const REMOVE_NAME: LocaleText = {
   it: 'Elimina nota',
 };
 
-// 번호와 목록의 서식은 고정이다 — 본문 서체·제목·글자 크기·굵게가 안 미치고, 목록은 본문 기본보다 한 단계 작은(0.875) 산세리프다.
-// Number and list formatting is fixed: body typeface, headings, font size, and bold never reach them, and the list is sans-serif one step below the body size (0.875).
 const FOOTNOTE_CSS = `
 .nabi-content [data-nabi-fn] {
   font-family: var(--nabi-font, var(--nabi-font-fallback)); font-weight: 400; font-style: normal;
@@ -170,8 +166,6 @@ const FOOTNOTE_CSS = `
 
 const valid = (value: string): boolean => footnoteText(value) !== null;
 
-// 캐럿(또는 선택 끝)에 각주 하나를 세운다 — 고른 글자는 그대로 둔다. 링크 글자 안이면 링크 바깥 끝으로 옮긴다(게시 화면에서 번호 누르기와 링크 이동이 겹치지 않게).
-// Plants one footnote at the caret (or the selection's end), leaving selected text alone; inside link text it moves past the link so a number tap never doubles as navigation.
 const insertFootnote: Command = (doc, sel, args, env) => {
   const t = footnoteText(args['t']);
   if (t === null) return null;
@@ -185,8 +179,6 @@ const insertFootnote: Command = (doc, sel, args, env) => {
   return { doc: put.doc, selection: caretAt(put.caret) };
 };
 
-// 꼭 맞게 고른 각주 하나의 내용만 바꾼다 — 같은 값이면 빈 되돌리기 지점을 안 남긴다.
-// Changes only the content of the one footnote exactly selected; the same value leaves no empty undo step.
 const setFootnote: Command = (doc, sel, args, env) => {
   const t = footnoteText(args['t']);
   if (t === null) return null;
@@ -196,8 +188,6 @@ const setFootnote: Command = (doc, sel, args, env) => {
   return { doc: replaceAt(doc, hit.path, [withNode(hit.holder, hit.node, next)]), selection: sel };
 };
 
-// 꼭 맞게 고른 각주 하나를 지운다 — 모바일에는 Delete 키가 없어 상황 줄 단추가 이 일을 한다.
-// Deletes the one footnote exactly selected; mobile has no Delete key, so the context-row button does this.
 const removeFootnote: Command = (doc, sel, _args, env) => {
   const hit = footnoteAt(doc, sel, env);
   if (!hit) return null;
@@ -215,17 +205,11 @@ export const footnoteWing: Wing = {
   basic: true,
   toHtml: (node, _children, ctx) => {
     const t = textOf(node);
-    // 편집 화면의 번호는 attach가 매긴다 — 문단 단위로 다시 그리므로 여기서 굳히면 다른 문단의 번호가 낡는다.
-    // The editor's number comes from attach; redraws are per paragraph, so baking it here would leave other paragraphs' numbers stale.
     if (ctx.keys) return ctx.element('span', '', { 'data-nabi-fn': t });
-    // 문서 전체가 아닌 조각(diff·병합 줄)에는 번호가 없다 — 번호가 밀린 것만으로 바뀐 블록이 되지 않게 같은 표식을 쓴다.
-    // A fragment that isn't the whole document (diff/merge rows) has no number; a fixed mark keeps a shifted number from making a block look changed.
     const label = ctx.ordinal === undefined ? '[*]' : `[${ctx.ordinal}]`;
     return ctx.element('sup', ctx.escape(label), { 'data-nabi-fn': t });
   },
   toMd: (_node, ctx) => (ctx.ordinal === undefined ? ctx.html() : `[^${ctx.ordinal}]`),
-  // 내용은 속성 값만 읽는다 — 표식 속 글자(번호)는 파생값이고, 생성된 목록은 원본이 아니라 버린다.
-  // Content comes only from the attribute value; the number inside the marker is derived, and the generated list isn't a source, so it's dropped.
   claim: (el) => {
     if (el.tag === 'section' && el.attrs['data-nabi-footnotes'] !== undefined) return [];
     if (el.tag !== 'sup' && el.tag !== 'span') return null;

@@ -1,5 +1,3 @@
-// 마크는 기본이 "바로 앞 글자의 마크"고, 예약 상태(04)가 있으면 호출 쪽이 marks로 넘겨 이긴다.
-// A mark defaults to whatever precedes the caret; a pending state (04) overrides it via the `marks` param.
 import { BR, P, isWrapper, marksBefore, type ElementNode, type NabiDoc, type Run } from '../schema/index.js';
 import { canonicalTextLength, canonicalTextLines } from '../schema/text.js';
 import { nodeAt, replaceAt, terminalOf, type EditEnv, type EditResult, type Position } from './position.js';
@@ -16,8 +14,6 @@ function spliceRuns(doc: NabiDoc, pos: Position, holder: ElementNode, inserted: 
   return replaceAt(doc, pos.path, [withChildren(holder, fromRuns(next))]);
 }
 
-// 래퍼문단 곁에 새 글 문단을 세운다 — offset 0은 위, 1은 아래.
-// Plants a fresh text paragraph beside a wrapper paragraph — offset 0 goes above, 1 below.
 function besideWrapper(
   doc: NabiDoc,
   pos: Position,
@@ -66,8 +62,6 @@ export function insertText(
   };
 }
 
-// br은 마크 안에서 마크를 잇는다(<b>45<br/>6</b>) — 래퍼문단에서는 엔터와 같은 길로 빈 문단을 세운다(br이 설 글이 없다).
-// A br continues the surrounding mark (<b>45<br/>6</b>); on a wrapper paragraph it degrades to an empty paragraph like Enter, since there's no text for a br to sit in.
 export function insertLine(doc: NabiDoc, pos: Position, env: EditEnv, marks?: readonly ElementNode[]): EditResult {
   const holder = nodeAt(doc, pos.path);
   if (!holder) return { doc, caret: pos };
@@ -84,8 +78,6 @@ export function insertLine(doc: NabiDoc, pos: Position, env: EditEnv, marks?: re
   };
 }
 
-// 인라인 단말(각주 표식)을 캐럿 자리에 세운다 — 마크 밖에 서서 앞뒤 글자의 서식을 입지 않는다. 래퍼문단에는 설 글이 없어 그대로 둔다.
-// Plants an inline terminal (a footnote marker) at the caret, outside any mark so it never takes on neighboring formatting; a wrapper paragraph has no text for it, so it's left unchanged.
 export function insertTerminal(doc: NabiDoc, pos: Position, node: ElementNode, env: EditEnv): EditResult {
   const holder = nodeAt(doc, pos.path);
   if (!holder || isWrapper(holder, env)) return { doc, caret: pos };

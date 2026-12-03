@@ -9,7 +9,7 @@ import WingDemo from '../../../.vitepress/ui/WingDemo.vue'
 
 # Negrita
 
-Pone en negrita el texto seleccionado. Aplicarlo otra vez sobre el mismo rango quita el formato. La marca se conserva con el texto en los documentos guardados.
+Resalta en negrita la selección y conserva el formato al guardar. Repite en el mismo rango para quitarlo.
 
 <WingDemo path="/wing/inline/bold" />
 

@@ -1,13 +1,9 @@
 @import 'tailwindcss';
 
-/* Colors are only ever used through variables, and dark mode is nothing but a variable redefinition */
-/* 색은 전부 변수로만 쓰고, 다크는 변수 재정의로만 만든다 */
 @theme {
   --font-sans: 'Noto Sans', system-ui, sans-serif;
 }
 
-/* 에디터는 글꼴 이름을 모른다 — 갈래만 고르고 실제 글꼴은 여기서 얹으며, 글자마다 이 목록을 훑어 처음 있는 글꼴로 그린다. 무거운 실제 파일은 src/fonts.ts가 데모에서만 불러온다. */
-/* The editor only names a family kind; the real fonts stack here, and the browser walks the list per character, picking the first that has the glyph. The heavy files load lazily via src/fonts.ts, demo-only. */
 :root {
   --nabi-font:
     'Noto Sans', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans Arabic', 'Noto Sans Hebrew',
@@ -17,34 +13,24 @@
     'Noto Serif', 'Noto Serif KR', 'Noto Serif JP', 'Noto Serif SC', 'Noto Naskh Arabic', 'Noto Serif Hebrew',
     'Noto Serif Devanagari', 'Noto Serif Bengali', 'Noto Serif Telugu', 'Noto Serif Tamil', 'Noto Serif Thai',
     Georgia, serif;
-  /* 고정폭은 라틴에만 있는 개념이라 뒤는 고정폭이 아니다 — 글자가 빠지는 것보다는 낫다 */
-  /* Monospacing is a Latin notion; the tail is not monospaced, but a missing glyph is worse */
   --nabi-font-mono:
     'Noto Sans Mono', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans Arabic',
     'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Telugu', 'Noto Sans Tamil', 'Noto Sans Thai',
     ui-monospace, SFMono-Regular, Consolas, monospace;
-  /* 펜글씨는 로케일과 상관없이 같은 묶음을 쓴다. 전용 시트는 데모가 뜰 때 한 번만 늦게 받는다(src/fonts.ts). */
-  /* Handwriting uses one locale-independent stack; its dedicated sheet loads once when a demo mounts (src/fonts.ts). */
   --nabi-font-cursive:
     'Caveat', 'Gaegu', 'Hachi Maru Pop', 'Zhi Mang Xing', 'Noto Nastaliq Urdu', 'Kalam', 'Atma', 'Gurajada',
     'Kavivanar', 'Mali', 'Segoe Script', 'Snell Roundhand', cursive;
 }
 
-/* 편집기 안은 이 사이트가 입히지 않는다 — 크롬도 본문도 코어 시트가 그린다 */
-/* Nothing inside the editor is painted here — the core sheet does it all */
 
 :root {
   --g-bg: #ffffff;
   --g-fg: #16181d;
   --g-muted: #6b7280;
   --g-border: #e5e7eb;
-  /* Desaturated a step — the hero title and chips cover enough area that a pure blue glares */
-  /* 파랑은 한 톤 내린다 — 넓은 면적을 차지해서 원색에 가까우면 화면이 쨍하다 */
   --g-accent: #4a63b8;
   --g-panel: rgb(255 255 255 / 72%);
   --g-shadow: 0 8px 24px rgb(16 24 40 / 8%);
-  /* Only the XSS guide uses these two — a diagram there has to say "this one runs" against "this one is stopped" */
-  /* XSS 가이드만 쓰는 둘 — 그 그림은 "도는 것" 과 "막힌 것" 을 색으로 갈라야 한다 */
   --g-danger: #c0392f;
   --g-safe: #1f7a4d;
   color-scheme: light;
@@ -55,8 +41,6 @@
   --g-fg: #e6e8ec;
   --g-muted: #9aa1ac;
   --g-border: #333945;
-  /* A bright blue jumps harder on a dark ground, so lightness comes down too */
-  /* 다크에서는 밝은 파랑이 더 튄다 — 명도까지 낮춘다 */
   --g-accent: #7e93c8;
   --g-panel: rgb(28 31 38 / 72%);
   --g-shadow: 0 8px 24px rgb(0 0 0 / 40%);
@@ -65,8 +49,6 @@
   color-scheme: dark;
 }
 
-/* 이 사이트는 크기를 전부 rem으로 쓰므로 뿌리 글자 크기를 16px로 고정한다(주인 지시 2026-08-23) — iOS 사파리가 16px 미만 입력칸에 겨눔이 들면 페이지를 확대한 채 안 돌아오기 때문이다. */
-/* Every size here is in rem, so the root font size is pinned to 16px (2026-08-23) — iOS Safari zooms the whole page and never zooms back when focus lands in a field under 16px. */
 html {
   font-size: 16px;
 }
@@ -80,8 +62,6 @@ body {
   line-height: 1.7;
 }
 
-/* 손가락 기기의 입력칸 글자는 16px 아래로 안 내린다(주인 신고 2026-08-23) — user-scalable=no 대신 max()로 바닥만 올리고, !important는 Vue scoped·Tailwind보다 특이도를 이기기 위해서다. 편집기 안(.nabi-input)은 코어가 --nabi-touch-font-size로 이미 처리해서 뺐다. */
-/* Touch-device input fields never drop below 16px (2026-08-23) — max() only raises the floor instead of user-scalable=no, and !important outranks scoped Vue styles and Tailwind. The editor's own fields (.nabi-input) are excluded since the core already handles this via --nabi-touch-font-size. */
 @media (pointer: coarse) {
   input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file'], .nabi-input),
   textarea,
@@ -103,10 +83,6 @@ body {
   max-width: 64rem;
 }
 
-/* No border — the shadow says it floats. Width is 0 but color and style stay, so a one-sided `border-b` still gets the right color */
-/* 테두리를 두르지 않는다 — 굵기만 0 이고 색·모양은 남겨서 한 변만 선이 필요한 곳이 제 색으로 그린다 */
-/* 이 사이트의 반투명한 자리는 전부 이 클래스다 — webkit- 접두사가 필요한 건 WebKit이 아직 그것만 읽어서, 없으면 사파리·iOS에서 블러 없이 투명하기만 한 채로 보이기 때문이다. */
-/* Every translucent surface on the site uses this class — the -webkit- prefix is needed because WebKit still only reads that one, so without it Safari/iOS show plain transparency with no blur. */
 .g-glass {
   background: var(--g-panel);
   -webkit-backdrop-filter: blur(12px) saturate(140%);
@@ -119,8 +95,6 @@ body {
   box-shadow: none;
 }
 
-/* 블러 층은 backdrop root가 되어 안의 것들이 뒤를 못 비춘다 — 머리줄이 유리고 언어 목록이 그 안에 살아 목록의 블러가 무효했던 것을, 머리줄의 유리를 가짜 층(::before)으로 옮겨 해결한다. */
-/* A blurred layer becomes a backdrop root, so anything inside it can't sample behind it — the header's glass broke the language list's own blur this way, fixed by moving the header's glass onto a childless pseudo-layer. */
 header.g-glass {
   background: transparent;
   -webkit-backdrop-filter: none;
@@ -131,8 +105,6 @@ header.g-glass::before {
   content: '';
   position: absolute;
   inset: 0;
-  /* 머리줄 제 내용보다 뒤 — 머리줄은 이미 제 쌓임 맥락(z-50)이라 이 값이 밖으로 새지 않는다. */
-  /* Behind the header's own content — the header already has its own stacking context (z-50), so this doesn't leak out. */
   z-index: -1;
   background: var(--g-panel);
   -webkit-backdrop-filter: blur(12px) saturate(140%);
@@ -152,8 +124,6 @@ header.g-glass::before {
   text-decoration: underline;
 }
 
-/* 짚는 자리는 글자색만 바뀐다(주인 지시 2026-08-21) — 바탕을 칠하면 크기만큼 네모가 떴다 사라져 목록이 시끄러워진다. */
-/* Hover only recolors the text (2026-08-21) — a painted background would flash a box the size of each row, making the list noisy. */
 .g-link-hover {
   cursor: pointer;
   transition: color 0.2s;
@@ -173,8 +143,6 @@ header.g-glass::before {
   color: inherit;
 }
 
-/* 손가락은 커서가 아니다 — 2rem은 마우스엔 넉넉하고 손엔 빠듯해, 거친 포인터에서만 키워 데스크톱 머리줄의 촘촘함을 지킨다. */
-/* A finger is not a cursor — 2rem suits a mouse but is tight for a tap, so it only grows for coarse pointers, keeping the desktop header compact. */
 @media (pointer: coarse) {
   .hdr-btn {
     min-width: 2.75rem;
@@ -201,8 +169,6 @@ header.g-glass::before {
   font-weight: 700;
   margin: 2rem 0 0.75rem;
   padding-top: 0.75rem;
-  /* Thin because it repeats at every section — the same hairline as the editor toolbar */
-  /* 절마다 서는 선이라 얇게 — 에디터 툴바의 그 한 올과 같은 굵기다 */
   border-top: 1px solid color-mix(in srgb, var(--g-border) 55%, transparent);
 }
 
@@ -263,8 +229,6 @@ header.g-glass::before {
   overflow-x: auto;
 }
 
-/* Table rules stay — a line dividing cells carries meaning, it isn't decoration */
-/* 표의 선은 남긴다 — 칸을 가르는 선은 장식이 아니라 뜻이다 */
 .md :where(th, td):not(:where(.not-md *)) {
   padding: 0.5rem 0.75rem;
   border: 1px solid color-mix(in srgb, var(--g-border) 75%, transparent);
@@ -278,8 +242,6 @@ header.g-glass::before {
   color: var(--g-muted);
 }
 
-/* Shallow at the bottom because the demo picks up right below */
-/* 아래는 데모가 바로 이어받으므로 얕게 둔다 */
 .hero {
   padding: 3.5rem 1.5rem 2rem;
   text-align: center;
@@ -295,13 +257,7 @@ header.g-glass::before {
   color: var(--g-muted);
 }
 
-/* 편집기 안 색은 이 사이트가 안 건드린다 — nabi-note가 다크·라이트 CSS를 다 갖고 있어 빠뜨린 게 있으면 여기서 드러난다. 강조색 덮어쓰기 등 예전 규칙은 코어로 옮기고 걷어냈다. */
-/* This site never tints the editor's colors — the core ships both themes, so anything it forgot shows up here instead of being papered over; old overrides (accent tint, dark flip) were moved into the core and removed. */
 
-/* Hand-written fences and runtime-built code share one wrapper (`div.language-*`), so one sheet covers both */
-/* 손으로 적은 펜스와 화면에서 만들어진 코드가 같은 껍데기를 써서 시트 한 벌로 둘 다 입는다 */
-/* Colors come from the two variables Shiki plants per token, so switching theme is CSS only, no repaint */
-/* 색은 Shiki 가 심어 둔 두 변수에서 온다 — 테마를 바꿀 때 다시 칠하지 않고 CSS 만으로 넘어간다 */
 div[class*='language-'] {
   position: relative;
   margin: 1rem 0;
@@ -332,8 +288,6 @@ html.dark div[class*='language-'] span {
   color: var(--shiki-dark);
 }
 
-/* The language sits faint until hover, then yields its spot to the copy button */
-/* 언어 이름은 평소에 옅게 떠 있다가, 손이 올라오면 복사 버튼에 자리를 내준다 */
 div[class*='language-'] > .lang {
   position: absolute;
   top: 0.4rem;
@@ -366,8 +320,6 @@ div[class*='language-'] > .copy {
     background-color 120ms ease;
 }
 
-/* Laid on as a mask so the icon follows `currentColor` and stays legible in dark mode */
-/* 아이콘은 마스크로 얹는다 — 색이 `currentColor` 를 따라가 다크에서도 그대로 읽힌다 */
 div[class*='language-'] > .copy::before {
   content: '';
   display: block;
@@ -396,8 +348,6 @@ div[class*='language-'] > .copy:focus-visible {
   outline-offset: 1px;
 }
 
-/* Answers on the button itself, so no toast is needed */
-/* 누른 자리에서 답하므로 알림 상자가 필요 없다 */
 div[class*='language-'] > .copy.copied {
   opacity: 1;
   color: var(--g-accent);
@@ -407,10 +357,6 @@ div[class*='language-'] > .copy.copied::before {
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
 }
 
-/* Three paddings stack on a doc page and eat 3.5rem on a phone, so all three shrink together */
-/* 여백이 세 겹으로 쌓여 좁은 화면에서 3.5rem 을 먹으므로 셋을 함께 줄인다 */
-/* This block must stay last in the file — media queries add no specificity, so later rules would win */
-/* 이 블록은 파일 맨 끝에 있어야 한다 — 미디어 쿼리는 특이도를 더하지 않아 뒤 규칙에 덮인다 */
 @media (max-width: 46rem) {
   .g-frame {
     padding-inline: 0.5rem;
@@ -424,15 +370,11 @@ div[class*='language-'] > .copy.copied::before {
     padding: 2.5rem 0.75rem 1.5rem;
   }
 
-  /* The demo's panels shrink too — chip and output boxes each add another 0.75rem */
-  /* 데모의 판들도 함께 좁힌다 — 칩 상자·출력 상자가 저마다 0.75rem 을 더 먹는다 */
   .demo-pad {
     padding: 0.5rem !important;
   }
 }
 
-/* 폰 폭에서 좌우 여백을 한 번 더 줄인다 — 46rem 단계는 태블릿까지 포괄해 폰만 보면 아직 여유가 있다. 이 블록도 파일 맨 끝에 있어야 한다(미디어 쿼리는 특이도를 안 더해서). */
-/* One more step down at phone widths — the 46rem breakpoint above still covers tablets, leaving room to trim further for phones alone. This block must also stay last (media queries add no specificity). */
 @media (max-width: 26rem) {
   .g-frame {
     padding-inline: 0.25rem;

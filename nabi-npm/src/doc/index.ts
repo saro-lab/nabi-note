@@ -1,5 +1,3 @@
-// 문단 배열 위의 순수 편집 연산 전부가 여기서 나간다.
-// Every pure edit operation over the paragraph array is exported from here.
 export {
   comparePositions,
   holderLength,

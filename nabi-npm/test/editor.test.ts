@@ -1,5 +1,3 @@
-// editor 그물 — 커맨드 문(매 커맨드 cocoon)·undo 표·변경 신호·예약 상태 배선·isChanged를 검사한다.
-// Editor test net covering the per-command cocoon gate, the undo table, change signals, armed-mark wiring, and isChanged.
 import { makeEnv, runsOf, type ElementNode, type NabiDoc, type NabiNode } from '../src/schema/index.js';
 import { insertText as docInsertText, type EditEnv, type Position } from '../src/doc/index.js';
 import { caretAt, type Selection } from '../src/caret/index.js';
@@ -25,14 +23,12 @@ const b = (ch: readonly NabiNode[]): ElementNode => ({ w: 'b', ch });
 const at = (path: readonly number[], offset: number): Position => ({ path, offset });
 const sel = (a: Position, f: Position): Selection => ({ anchor: a, focus: f });
 
-// 신호를 받아 적는 도우미 — 그물마다 새로 단다.
 function watch(nabi: Nabi): NabiChange[] {
   const seen: NabiChange[] = [];
   nabi.onChange((c) => seen.push(c));
   return seen;
 }
 
-// --- 생성·기본 --------------------------------------------------------------------------------
 {
   const nabi = createNabi({ env: ENV });
   eq('빈 문서 — 빈 문단 하나', nabi.getJson(), [{ w: 'p', ch: [] }]);
@@ -84,7 +80,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
   eq(`${command} — 여러 문단에 걸친 선택은 교체`, nabi.getJson(), expected);
 }
 
-// --- insertText 와 신호 -----------------------------------------------------------------------
 {
   const nabi = createNabi({ env: ENV });
   const seen = watch(nabi);
@@ -103,7 +98,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
 }
 
 {
-  // 범위 선택 위의 타이핑 = 교체.
   const nabi = createNabi({ env: ENV, doc: [p(['abcd'])] });
   nabi.select(sel(at([0], 1), at([0], 3)));
   nabi.applyCommand('insertText', { text: 'X' });
@@ -111,7 +105,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
   eq('범위 교체 — 캐럿', nabi.getSelection(), caretAt(at([0], 2)));
 }
 
-// -- 침묵 — 트리가 안 바뀐 커맨드는 흔적이 없다 -------------------------------------------
 {
   const nabi = createNabi({ env: ENV });
   const seen = watch(nabi);
@@ -120,23 +113,19 @@ for (const command of ['splitParagraph', 'insertLine']) {
   ok('무변화 — undo 지점 없음', !nabi.undo());
 }
 
-// --- 마크 경계 정규화의 배선 ------------------------------------------------------------------
 {
-  // 마크 끝 경계의 타이핑은 마크 안 (끝점 내부 유지).
   const nabi = createNabi({ env: ENV, doc: [p(['a', b(['cd'])])] });
   nabi.select(caretAt(at([0], 3)));
   nabi.applyCommand('insertText', { text: 'X' });
   eq('경계 — 마크 끝은 안', nabi.getJson(), [{ w: 'p', ch: ['a', { w: 'b', ch: ['cdX'] }] }]);
 }
 {
-  // 문단 처음의 타이핑은 무마크 (시작점 외부 배치).
   const nabi = createNabi({ env: ENV, doc: [p([b(['cd'])])] });
   nabi.select(caretAt(at([0], 0)));
   nabi.applyCommand('insertText', { text: 'X' });
   eq('경계 — 문단 처음은 밖', nabi.getJson(), [{ w: 'p', ch: ['X', { w: 'b', ch: ['cd'] }] }]);
 }
 
-// --- 예약 상태 --------------------------------------------------------------------
 {
   const nabi = createNabi({ env: ENV, doc: [p(['ab'])] });
   nabi.select(caretAt(at([0], 2)));
@@ -155,7 +144,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
   eq('예약 소비 — 신호 두 번뿐', seen.length, 2);
 }
 {
-  // 같은 마크 재예약 = 해제. 몸짓(select)도 해제.
   const nabi = createNabi({ env: ENV, doc: [p(['ab'])] });
   nabi.select(caretAt(at([0], 1)));
   nabi.applyCommand('toggleMark', { mark: { w: 'b', ch: [] } });
@@ -166,8 +154,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
   ok('몸짓 — 예약 해제', hostOf(nabi).armed.isEmpty());
 }
 {
-  // 음수 예약(escape) — 마크 끝에서 다음 글자가 마크 밖에 선다.
-  // A negative reservation (escape) — at a mark's end, the next typed character lands outside the mark.
   const nabi = createNabi({ env: ENV, doc: [p([b(['ab'])])] });
   nabi.select(caretAt(at([0], 2)));
   nabi.applyCommand('setMark', { w: 'b', a: null });
@@ -175,8 +161,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
   eq('escape — 마크 밖', nabi.getJson(), [{ w: 'p', ch: [{ w: 'b', ch: ['ab'] }, 'X'] }]);
 }
 {
-  // 예약은 키보드의 것이다 — 어느 손(by)이 불렀는지 세 갈래를 여기서 못박는다.
-  // Reservation belongs to the keyboard — this pins down the three calling-hand (by) cases at the gate.
   const said: string[] = [];
   const nabi = createNabi({
     env: ENV,
@@ -187,14 +171,10 @@ for (const command of ['splitParagraph', 'insertLine']) {
   nabi.select(caretAt(at([0], 2)));
   const seen = watch(nabi);
 
-  // ① 키보드 · 접힘 = 지금 그대로 예약이다 (`by` 를 안 밝히면 키보드다 — 위 그물들이 그 증거다).
-  // 1. Keyboard + collapsed = reserved as before (omitting `by` defaults to keyboard, per the tests above).
   ok('키보드 접힘 toggleMark — 예약', nabi.applyCommand('toggleMark', { mark: { w: 'b', ch: [] } }, 'keyboard'));
   ok('키보드 접힘 — 예약이 섰다', hostOf(nabi).armed.isArmed('b'));
-  nabi.applyCommand('toggleMark', { mark: { w: 'b', ch: [] } }); // 재예약 토글로 걷는다
+  nabi.applyCommand('toggleMark', { mark: { w: 'b', ch: [] } });
 
-  // ② 포인터 · 접힘 = 예약 없음 · 아무 효과 없음 · toast 로 "적용할 대상이 없다".
-  // 2. Pointer + collapsed = no reservation, no effect, toast says "nothing to apply to".
   const before = seen.length;
   ok(
     '포인터 접힘 toggleMark — 거절',
@@ -204,8 +184,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
   eq('포인터 접힘 — 신호도 없다', seen.length, before);
   eq('포인터 접힘 — toast 가 로케일로 말한다', said, [`info:${translate('noTarget', 'ko')}`]);
 
-  // 화면이 로케일을 걸면 코어가 그 말로 말한다 — 건 값이 옵션을 이기고, 떼면 옵션으로 돌아온다.
-  // The UI can bind a locale onto the core, which then speaks in it — a bound value overrides the option and reverts when unbound. (Once broke: mount got a locale but the core didn't, so the UI showed Korean while toasts stayed English.)
   {
     const plain = createNabi({ env: ENV, doc: [p(['글'])] });
     eq('로케일: 아무도 안 걸면 en', hostOf(plain).locale(), 'en');
@@ -224,8 +202,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
   ok('포인터 접힘 setMark — 예약 없음', hostOf(nabi).armed.isEmpty());
   eq('포인터 접힘 setMark — toast 한 번 더', said.length, 2);
 
-  // ③ 포인터 · 범위 = 키보드 범위와 동일 동작 — 손은 예약 갈래에서만 갈린다.
-  // 3. Pointer + range = same behavior as keyboard range — the calling hand only matters for the reservation branch.
   nabi.select(sel(at([0], 0), at([0], 2)));
   ok(
     '포인터 범위 toggleMark — 문서에 닿는다',
@@ -235,7 +211,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
   eq('범위 몸짓 — toast 없음', said.length, 2);
 }
 {
-  // 값 마크 예약 + 기본 마크 합류.
   const nabi = createNabi({ env: ENV, doc: [p([b(['ab'])])] });
   nabi.select(caretAt(at([0], 2)));
   nabi.applyCommand('setMark', { w: 'hl', a: { c: 'yellow' } });
@@ -254,9 +229,7 @@ for (const command of ['splitParagraph', 'insertLine']) {
   );
 }
 
-// --- undo 표 ----------------------------------------------------------------------------------
 {
-  // 이어 친 글자는 한 걸음.
   const nabi = createNabi({ env: ENV });
   nabi.applyCommand('insertText', { text: 'a' });
   nabi.applyCommand('insertText', { text: 'b' });
@@ -269,7 +242,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
   eq('뭉침 — redo 복귀', nabi.getJson(), [{ w: 'p', ch: ['abc'] }]);
 }
 {
-  // 캐럿을 옮기면 뭉침이 갈라진다.
   const nabi = createNabi({ env: ENV, doc: [p(['ab'])] });
   nabi.select(caretAt(at([0], 2)));
   nabi.applyCommand('insertText', { text: 'c' });
@@ -283,8 +255,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
   eq('갈림 — 두 걸음째', nabi.getJson(), [{ w: 'p', ch: ['ab'] }]);
 }
 {
-  // group — 여러 커맨드가 undo 한 걸음, 캐럿은 묶음 시작 자리.
-  // group — several commands collapse into one undo step, with the caret restored to where the group started.
   const nabi = createNabi({ env: ENV, doc: [p(['ab'])] });
   const start = caretAt(at([0], 2));
   nabi.select(start);
@@ -302,7 +272,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
   ok('group — 더 없음', !nabi.undo());
 }
 {
-  // 중첩 group 도 한 걸음.
   const nabi = createNabi({ env: ENV, doc: [p(['ab'])] });
   nabi.select(caretAt(at([0], 2)));
   nabi.group(() => {
@@ -313,7 +282,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
   eq('중첩 group — undo 한 걸음', nabi.getJson(), [{ w: 'p', ch: ['ab'] }]);
 }
 {
-  // 캐럿 이동은 redo 를 안 지운다.
   const nabi = createNabi({ env: ENV, doc: [p(['ab'])] });
   nabi.select(caretAt(at([0], 2)));
   nabi.applyCommand('insertText', { text: 'X' });
@@ -323,7 +291,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
   eq('redo 보존 — 문서', nabi.getJson(), [{ w: 'p', ch: ['abX'] }]);
 }
 {
-  // undo 뒤의 새 입력은 redo 를 지운다.
   const nabi = createNabi({ env: ENV });
   nabi.applyCommand('insertText', { text: 'a' });
   nabi.undo();
@@ -332,10 +299,7 @@ for (const command of ['splitParagraph', 'insertLine']) {
   eq('redo 소멸 — 문서', nabi.getJson(), [{ w: 'p', ch: ['b'] }]);
 }
 
-// --- 매 커맨드 cocoon ----------------------------------------------------------------
 {
-  // 맨몸 물건을 남긴 커맨드 — 문이 cocoon 으로 래퍼문단을 입힌다.
-  // A command that leaves a bare object — the gate wraps it in a paragraph via cocoon.
   const nabi = createNabi({ env: ENV, doc: [p(['ab'])] });
   ok(
     '$applyRaw — true',
@@ -350,8 +314,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
   ]);
 }
 {
-  // 결과 문서에 안 서는 캐럿은 결과 전체를 거절한다.
-  // A resulting caret that doesn't exist in the resulting document rejects the whole result.
   const errors: unknown[] = [];
   const nabi = createNabi({ env: ENV, doc: [p(['ab'])], onError: (error) => errors.push(error) });
   ok(
@@ -372,8 +334,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
   eq('$applyRaw 무변화 — 신호 없음', seen.length, 0);
 }
 {
-  // $registerCommand — 등록한 커맨드가 같은 문을 탄다.
-  // $registerCommand — a registered command goes through the same gate as built-ins.
   const nabi = createNabi({ env: ENV });
   hostOf(nabi).registerCommand('shout', (doc, s, _args, env) => {
     const r = docInsertText(doc, s.focus, '!', env);
@@ -384,7 +344,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
   ok('등록 커맨드 — undo 도 같은 문', nabi.undo());
 }
 
-// --- setJson· setHtml· isChanged ------------------------------------------------------------
 {
   const nabi = createNabi({ env: ENV, doc: [p(['ab'])] });
   ok('setJson — true', nabi.setJson([{ w: 'p', ch: ['새 문서'] }]));
@@ -398,8 +357,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
   eq('setJson 무효 — 문서 그대로', nabi.getJson(), [{ w: 'p', ch: ['ab'] }]);
 }
 {
-  // 빈 값은 형식 오류가 아니라 빈 문서다 — 비우려는 손은 늘 성공한다.
-  // An empty value isn't a format error, it's an empty document — an intentional clear always succeeds.
   const empty = [{ w: 'p', ch: [] }];
   for (const value of [null, undefined, '', '   ', []]) {
     const nabi = createNabi({ env: ENV, doc: [p(['ab'])] });
@@ -410,16 +367,12 @@ for (const command of ['splitParagraph', 'insertLine']) {
     ok('되돌리면 쓰던 글이 돌아온다', nabi.undo());
     eq('undo — 쓰던 글', nabi.getJson(), [{ w: 'p', ch: ['ab'] }]);
   }
-  // 빈 것과 틀린 것은 다르다 — 모양이 틀린 값은 여전히 거절이다.
-  // Empty and malformed are different — a wrong-shaped value is still rejected.
   const strict = createNabi({ env: ENV, doc: [p(['ab'])] });
   ok('setJson {} — 여전히 false', !strict.setJson({}));
   ok('setJson 0 — 여전히 false', !strict.setJson(0));
   eq('거절은 문서를 안 건드린다', strict.getJson(), [{ w: 'p', ch: ['ab'] }]);
 }
 {
-  // raw tree accessor는 읽지 않고 거절한다. host parser가 던진 예외만 guard가 보고한다.
-  // A throwing raw-tree accessor is rejected without being read; only an exception thrown by the host parser gets reported by the guard.
   const caught: unknown[] = [];
   let getterCalls = 0;
   const real = console.error;
@@ -449,8 +402,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
     ok('던지는 파서 — setHtml 은 false', !thrower.setHtml('<p>x</p>'));
     ok('그 에디터도 계속 산다', thrower.setJson([p(['살았다'])]));
 
-    // doc 옵션이 던지면 인스턴스가 못 서는 것이 최악이다 — 빈 문서로 선다.
-    // The worst outcome for a throwing doc option is an instance that fails to start — it starts empty instead.
     const seeded = createNabi({ env: ENV, doc: poison });
     eq('doc 옵션 accessor도 거절해 빈 문서로 선다', seeded.getJson(), [{ w: 'p', ch: [] }]);
 
@@ -470,7 +421,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
   ok('undo 로 기준선 복귀 — 안 바뀜(참조 동일)', !nabi.isChanged());
 }
 {
-  // setHtml — 주입한 파서(그물용 토크나이저)로.
   const nabi = createNabi({ env: ENV, parseHtml: tinyHtml });
   ok('setHtml — true', nabi.setHtml('<p>hi</p><img src="/x.png">'));
   const doc = hostOf(nabi).doc();
@@ -484,15 +434,11 @@ for (const command of ['splitParagraph', 'insertLine']) {
 
   const bare = createNabi({ env: ENV });
   ok('setHtml — 파서 없으면 false', !bare.setHtml('<p>hi</p>'));
-  // 빈 값에는 읽을 것이 없다 — 파서를 안 꽂은 호스트도 비우기는 된다.
-  // An empty value has nothing to parse — even a host with no parser wired up can still clear the document.
   ok('setHtml 빈 값 — 파서 없이도 true', bare.setHtml(''));
   eq('setHtml 빈 값 — 빈 문서', bare.getJson(), [{ w: 'p', ch: [] }]);
 }
 
-// --- 신호 정밀 --------------------------------------------------------------------------------
 {
-  // 두 문단 중 하나만 바뀌면 그 문단만 목록에 선다.
   const nabi = createNabi({ env: ENV, doc: [p(['ab']), p(['cd'])] });
   const ids = hostOf(nabi)
     .doc()
@@ -504,7 +450,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
   eq('신호 — removed 없음', (seen[0] as NabiChange).removed, []);
 }
 {
-  // 분할 — 바뀐 문단(머리)과 새 문단(꼬리) 둘.
   const nabi = createNabi({ env: ENV, doc: [p(['ab'])] });
   nabi.select(caretAt(at([0], 1)));
   const seen = watch(nabi);
@@ -520,7 +465,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
   );
 }
 {
-  // 병합 — 사라진 문단이 removed 에 선다.
   const nabi = createNabi({ env: ENV, doc: [p(['ab']), p(['cd'])] });
   const ids = hostOf(nabi)
     .doc()
@@ -534,7 +478,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
   eq('병합 신호 — removed', change.removed, [ids[1]]);
 }
 {
-  // 선택만 바뀌면 doc:false, 목록 비움.
   const nabi = createNabi({ env: ENV, doc: [p(['ab'])] });
   const seen = watch(nabi);
   nabi.select(caretAt(at([0], 1)));
@@ -543,7 +486,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
   eq('선택 신호 — 문단 목록 비움', change.paragraphs, []);
 }
 
-// --- select 검증 ------------------------------------------------------------------------------
 {
   const nabi = createNabi({ env: ENV, doc: [p(['ab'])] });
   ok('없는 자리 select — false', !nabi.select(caretAt(at([9], 0))));
@@ -551,7 +493,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
   ok('있는 자리 select — true', nabi.select(caretAt(at([0], 1))));
 }
 
-// --- 범위 삭제·마크·문단 속성 배선 ------------------------------------------------------------
 {
   const nabi = createNabi({ env: ENV, doc: [p(['abcd'])] });
   nabi.select(sel(at([0], 1), at([0], 3)));
@@ -571,7 +512,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
   ok('문단 속성 무효 값 — false', !nabi.applyCommand('setParagraphAttr', { key: 'a', value: 'x' }));
 }
 
-// --- getHtml 계열 -----------------------------------------------------------------------------
 {
   const nabi = createNabi({ env: ENV, doc: [p(['안녕'])] });
   ok('getHtml — 문단', nabi.getHtml().includes('<p'));
@@ -579,8 +519,6 @@ for (const command of ['splitParagraph', 'insertLine']) {
   ok('getHtml — data-key 없음', !nabi.getHtml().includes('data-key'));
 }
 
-// --- loaded 깃발 — 문서 교체(setJson·setHtml)의 신호에만 실린다 ------
-// The loaded flag rides only on document-replacement signals (setJson/setHtml), never on typing or undo.
 {
   const nabi = createNabi({ env: ENV, parseHtml: tinyHtml, doc: [p(['처음'])] });
   const seen = watch(nabi);

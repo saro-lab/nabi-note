@@ -2,7 +2,7 @@
 
 ## CSS file URLs
 
-Load `nabi-note/nabi.css`, then set `--nabi-icon-<key>: url("...")` on a page theme root, one `.nabi`, or a published `.nabi-content`. SVG, WebP, and PNG use the same API. No JavaScript icon map is required. Images retain their colors, alpha, and aspect ratio; they are not monochrome masks. The fixed icon box uses `contain` sizing.
+Load `nabi-note/nabi.css`, then set `--nabi-icon-<key>: url("...")` on a page theme root, one `.nabi`, or a published `.nabi-content`. SVG, WebP, and PNG share this CSS API. Icons keep their colors, alpha, and aspect ratio with `contain` sizing.
 
 ```css
 .paper-note {

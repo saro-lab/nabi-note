@@ -5,7 +5,7 @@ description: coding agents ना NABI NOTE चे सध्याचे public 
 
 # AI vibe coding
 
-NABI NOTE AI आणि automation tools साठी [`llms.txt`](/llms.txt) देते. agent ला पूर्ण library अंदाजाने वापरायला न सांगता, त्या index ने सुरुवात करा आणि कामासाठी आवश्यक दस्तऐवजच वाचायला सांगा.
+AI आणि ऑटोमेशन साधनांसाठी [`llms.txt`](/llms.txt) पासून सुरुवात करा आणि कामासाठी आवश्यक तेवढेच दस्तऐवज वाचा.
 
 ## सुरुवातीचा prompt
 
@@ -27,8 +27,6 @@ After implementation, run type checking and a build, then report changed files a
 agent URLs उघडू शकत नसेल, तर conversation मध्ये `llms.txt` आणि संबंधित linked documents समाविष्ट करा.
 
 ## त्याला आवश्यक तेवढ्याकडेच वळवा
-
-`llms.txt` हा संक्षिप्त index आहे. प्रत्येक document एकाच वेळी पाठवण्यापेक्षा agent ला फक्त संबंधित पाने देणे सहसा अधिक उपयुक्त ठरते.
 
 - npm assembly: [`quickstart-npm.md`](https://nabi.saro.me/llms/quickstart-npm.md)
 - CDN setup: [`quickstart-cdn.md`](https://nabi.saro.me/llms/quickstart-cdn.md)

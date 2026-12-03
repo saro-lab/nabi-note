@@ -1,7 +1,3 @@
-// 첨부 링크는 글이 아니라 한 덩어리로 다룬다 — 이름표 글자를 못 고치게 닿으면 통째로 고르고, 고치는 자리는 상황 줄뿐이다. 스키마는 안 바꾼다(발행 페이지에서는 그냥 링크다)
-// Attachment links are treated as one object, not editable text — touching one selects it whole; the schema stays a plain link, this behavior lives only in the editor surface
-// onKey가 아니라 attach인 까닭: 마크는 경로가 없어 keyOwnerAt이 이 wing까지 안 올라온다 — 표면에 직접 손대는 wing은 attach로 선언한다
-// This uses `attach`, not `onKey`, because a mark has no path — `keyOwnerAt` never reaches this wing, so surface-level wings declare listeners here instead
 import { runsOf } from '../../schema/index.js';
 import { nodeAt, terminalOf, type EditEnv } from '../../doc/index.js';
 import { ordered, type Selection } from '../../caret/index.js';
@@ -9,8 +5,6 @@ import type { NabiDoc } from '../../schema/index.js';
 import type { Attach } from '../../wing/index.js';
 import { $bindDeleteSelection } from '../../wing/delete-selection.js';
 
-// ui/picked와 같은 이름이지만 층이 위라 값만 그대로 적는다
-// Same name ui/picked uses, but that layer sits above this one, so the value is just repeated here
 const PICKED_ATTR = 'data-nabi-picked';
 
 interface Span {
@@ -20,8 +14,6 @@ interface Span {
   readonly file: unknown;
 }
 
-// 이웃한 같은 첨부는 한 자리로 합친다 — 이름표 가운데 굵게가 끼면 마크가 런으로 갈리기 때문이다
-// Adjacent spans of the same attachment merge into one — bold in the middle of a name splits the mark into separate runs
 function fileSpans(doc: NabiDoc, path: readonly number[], env: EditEnv): Span[] {
   const holder = nodeAt(doc, path);
   if (!holder) return [];
@@ -42,8 +34,6 @@ function fileSpans(doc: NabiDoc, path: readonly number[], env: EditEnv): Span[] 
   return out;
 }
 
-// 닿으면 첨부까지 넓힌 선택, 아니면 null — 접힌 캐럿은 경계(from/to 그 자리)는 안 닿은 것으로 봐야 앞뒤에 캐럿을 세울 수 있다
-// Returns a selection widened to cover the attachment, or null — a collapsed caret exactly at a boundary doesn't count, so the caret can still land beside it
 function widen(doc: NabiDoc, sel: Selection, env: EditEnv): Selection | null {
   const [start, end] = ordered(sel);
   if (start.path.length !== end.path.length || start.path.some((v, i) => v !== end.path[i])) return null;
@@ -65,8 +55,6 @@ function widen(doc: NabiDoc, sel: Selection, env: EditEnv): Selection | null {
   return { anchor: { path: start.path, offset: from }, focus: { path: start.path, offset: to } };
 }
 
-// fileSpans와 같은 이유로 이웃한 a를 한 무리로 합친다 — 화면 물건 수가 자리 목록과 어긋나면 안 된다
-// Merges adjacent anchors into one group for the same reason `fileSpans` does, so on-screen object counts match the span list
 function fileAnchorGroups(holderEl: Element): Element[][] {
   const groups: Element[][] = [];
   let prev: Element | null = null;
@@ -85,13 +73,9 @@ function fileAnchorGroups(holderEl: Element): Element[][] {
   return groups;
 }
 
-// 속성 선택자용 — _id 는 안전 문자만 갖지만(schema), surface/map과 같은 방어를 한다.
-// For attribute selectors; `_id` is already restricted to safe characters (schema), but this mirrors surface/map's defense anyway.
 const escapeId = (id: string): string => id.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
 
 export const attachFileLink: Attach = ({ root, nabi, doc, env, pathOfKey }) => {
-  // 우리가 세운 선택이 다시 우리를 부르는 재귀를 막는다
-  // Guards against our own selection change re-triggering this handler
   let fixing = false;
   let picked: Element[] = [];
 
@@ -100,10 +84,8 @@ export const attachFileLink: Attach = ({ root, nabi, doc, env, pathOfKey }) => {
     picked = [];
   };
 
-  // 선택이 첨부 하나를 꼭 맞게 덮을 때만 표식을 얹는다 — 재그리기가 지우므로 바뀔 때마다 다시 얹는다
-  // Marks the anchor only when the selection covers exactly one attachment; a redraw clears it, so this reapplies on every change
   const refreshPicked = (): void => {
-    if (typeof root.querySelector !== 'function') return; // 그물의 껍데기 root — 표시는 화면의 것이다
+    if (typeof root.querySelector !== 'function') return;
     const sel = nabi.getSelection();
     const [start, end] = ordered(sel);
     const current = doc();
@@ -142,8 +124,6 @@ export const attachFileLink: Attach = ({ root, nabi, doc, env, pathOfKey }) => {
     refreshPicked();
   };
 
-  // mousedown이 첨부 전체를 즉시 고른다 — 그림·영상과 같은 통째 고르기 규칙
-  // A mousedown selects the whole attachment at once, matching how images/videos get picked
   let took = false;
 
   const onMouseDown = (event: MouseEvent): void => {
@@ -166,8 +146,6 @@ export const attachFileLink: Attach = ({ root, nabi, doc, env, pathOfKey }) => {
     nabi.select({ anchor: { path, offset: span.from }, focus: { path, offset: span.to } });
   };
 
-  // mouseup·click도 삼킨다 — 하나만 삼키면 남은 걸음에서 브라우저가 캐럿을 도로 놓는다
-  // These are swallowed too, or the browser would replant the caret on whichever step we missed
   const onSwallow = (event: MouseEvent): void => {
     if (!took) return;
     if (event.type === 'click') took = false;

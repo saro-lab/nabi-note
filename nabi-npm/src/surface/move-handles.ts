@@ -218,10 +218,7 @@ export function mountMoveHandles(options: {
     };
     try {
       handle.button.setPointerCapture(event.pointerId);
-    } catch {
-      // 합성 이벤트에는 캡처할 활성 포인터가 없다.
-      // Synthetic events have no active pointer to capture.
-    }
+    } catch {}
   }
   const onMove = (event: PointerEvent): void => {
     const current = gesture;

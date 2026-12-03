@@ -1,12 +1,9 @@
-// md 그물 — 부분집합 파서·조립기·스니핑을 검사한다. 등록된 wing만 서는 규칙과 파서·조립의 왕복 닫힘을 증명한다. DOM·편집기 없이, 순수 함수만으로.
-// Markdown test net for the subset parser, renderer, and sniffing — proves that only registered wings fire and that parse/render form a closed roundtrip, using pure functions only (no DOM, no editor).
 import { parseMarkdown, renderMarkdown, smellsMarkdown, type MdEnv, type MdOptions } from '../src/io/index.js';
 import { cocoon, type ElementNode, type NabiDoc } from '../src/schema/index.js';
 import { makeRegistry } from '../src/wing/index.js';
 import { defaultWings } from '../src/wings/index.js';
 import { done, eq, ok } from './net.js';
 
-// 어휘 전부가 등록된 환경 — 문법마다 세우는 모양을 잴 때 쓴다.
 const all: MdEnv = { has: () => true };
 const only = (...ws: readonly string[]): MdEnv => ({ has: (w) => ws.includes(w) });
 const none: MdEnv = { has: () => false };
@@ -15,7 +12,6 @@ const md = (text: string, env: MdEnv = all): readonly ElementNode[] => parseMark
 const p = (ch: readonly unknown[]): unknown => ({ w: 'p', ch });
 const br = { w: 'br', ch: [] };
 
-// --- 블록 ------------------------------------------------------------------------------------
 {
   eq('제목은 문단의 h 속성이다', md('### 셋'), [{ w: 'p', a: { h: 3 }, ch: ['셋'] }]);
   eq('닫는 # 은 표식이지 글이 아니다', md('## 둘 ##'), [{ w: 'p', a: { h: 2 }, ch: ['둘'] }]);
@@ -40,7 +36,6 @@ const br = { w: 'br', ch: [] };
   eq('언어 없는 울타리는 lang 이 없다', md('```\na\n```'), [{ w: 'code', ch: ['a'] }]);
 }
 
-// --- 목록 ------------------------------------------------------------------------------------
 {
   eq('글머리 목록은 ul > li > p 다', md('- 하나\n- 둘'), [
     {
@@ -84,7 +79,6 @@ const br = { w: 'br', ch: [] };
   ]);
 }
 
-// --- 표 --------------------------------------------------------------------------------------
 {
   eq('표의 머리 줄은 td 의 th 속성이다', md('| a | b |\n|---|---|\n| 1 | 2 |'), [
     {
@@ -140,7 +134,6 @@ const br = { w: 'br', ch: [] };
   eq('구분선이 안 따라오면 표가 아니다', md('| a | b |'), [p(['| a | b |'])]);
 }
 
-// --- 인라인 ----------------------------------------------------------------------------------
 {
   eq('굵게·기울임·취소선', md('**굵** *기* ~~취~~'), [
     p([{ w: 'b', ch: ['굵'] }, ' ', { w: 'i', ch: ['기'] }, ' ', { w: 's', ch: ['취'] }]),
@@ -170,7 +163,6 @@ const br = { w: 'br', ch: [] };
   eq('짝이 없는 표식도 글자다', md('별 하나 * 만 있다'), [p(['별 하나 * 만 있다'])]);
 }
 
-// --- 레지스트리 문 ----------------------------------------------------------------------------
 {
   eq('받아 줄 wing 이 하나도 없으면 아무 문법도 안 선다', md('# 제목\n- 하나\n> 인용\n---', none), [
     p(['# 제목 - 하나 > 인용 ---']),
@@ -183,9 +175,6 @@ const br = { w: 'br', ch: [] };
   eq('a 가 없으면 링크는 글자다', md('[t](https://nabi.example/)', none), [p(['[t](https://nabi.example/)'])]);
 }
 
-// --- cocoon 과 맞물린다 -------------------------------------------------------------------------
-// 파서는 래퍼문단을 안 씌운다 — 물건을 감싸고 쪼개는 마지막 한 걸음은 cocoon 의 몫이다.
-// The parser doesn't wrap bare objects in paragraphs — that final wrapping/splitting step belongs to cocoon.
 {
   const env = makeRegistry(defaultWings).env;
   const doc = cocoon([...md('- 하나\n\n---')], env);
@@ -199,7 +188,6 @@ const br = { w: 'br', ch: [] };
   );
 }
 
-// --- 조립 (실제 어휘로 — 진짜 wing 들이 든 toMd 를 잰다) ------------------------------------------
 const registry = makeRegistry(defaultWings);
 
 const mdOptions: MdOptions = {
@@ -208,8 +196,6 @@ const mdOptions: MdOptions = {
   html: { env: registry.env, builders: registry.builders },
 };
 
-// 등록된 어휘를 그대로 본 파서 환경 — 붙여넣기 판이 실제로 쓰는 판정이다. 값 마크는 wing의 currentValue에게 직접 물어본다.
-// A parser environment mirroring what's actually registered — the same check the paste picker uses. Value marks are checked against the wing's own currentValue.
 const wingEnv: MdEnv = {
   has: (w) => registry.wingOf(w) !== null || registry.ownerOf(w) !== null,
   hasValue: (w, value) => registry.wingOf(w)?.currentValue?.({ w, a: { v: value }, ch: [] }) === value,
@@ -348,7 +334,6 @@ const reread = (text: string): NabiDoc => cocoon([...parseMarkdown(text, wingEnv
   );
 }
 
-// --- 이스케이프 — 파서의 `\` 와 짝이다 -----------------------------------------------------------
 {
   eq(
     '평문 속 표식 글자는 막는다',
@@ -363,7 +348,6 @@ const reread = (text: string): NabiDoc => cocoon([...parseMarkdown(text, wingEnv
   ]);
 }
 
-// --- html 폴백 — md 에 자리가 없는 것은 그 노드만 html 로 떨어진다 --------------------------------
 {
   eq(
     'toMd 없는 마크는 html 이다 (밑줄)',
@@ -460,7 +444,6 @@ const reread = (text: string): NabiDoc => cocoon([...parseMarkdown(text, wingEnv
   );
 }
 
-// --- 왕복 — md 로 표현되는 문서는 조립하고 되읽어도 같은 문서다 ------------------------------------
 {
   const source: readonly ElementNode[] = [
     { w: 'p', a: { h: 1 }, ch: ['나비 문서'] },
@@ -548,7 +531,6 @@ const reread = (text: string): NabiDoc => cocoon([...parseMarkdown(text, wingEnv
   eq('md 로 표현되는 문서는 왕복이 닫힌다', reread(render(source)), cocoon([...source], registry.env));
 }
 
-// --- 스니핑 ------------------------------------------------------------------------------------
 {
   ok('평범한 산문은 마크다운이 아니다', !smellsMarkdown('평범한 산문이다. 표식이 하나도 없다.'));
   ok('여러 줄 산문도 마크다운이 아니다', !smellsMarkdown('첫째 줄이다.\n둘째 줄이다.\n셋째 줄이다.'));

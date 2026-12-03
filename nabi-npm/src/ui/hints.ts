@@ -14,8 +14,6 @@ import type { Toolbar } from './toolbar.js';
 export interface HintOptions {
   readonly toolbar: Toolbar;
   readonly context?: ContextToolbar;
-  // 키보드 접근 영역 — 툴바와 상황 줄을 함께 품은 크롬이 알맞다.
-  // Keyboard access region, normally the chrome containing both toolbar rows.
   readonly root: HTMLElement;
   readonly surface?: HTMLElement;
   readonly tapMs?: number;

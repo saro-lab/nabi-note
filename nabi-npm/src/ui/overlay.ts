@@ -15,12 +15,8 @@ import type { NabiHost } from '../editor/index.js';
 
 export const FULLSCREEN_CLASS = 'is-fullscreen';
 
-// 아이콘 셋과 뷰 도구의 글자는 wing/toolbar-html.ts가 든다 — 서버도 같은 줄을 그려야 하고, ssr 엔트리는 ui를 안 딛기 때문이다. 부르던 자리를 위해 다시 내보낸다.
-// The icon set and view-tool copy live in wing/toolbar-html.ts — the server must render the same row, and the ssr entry never imports ui. Re-exported here for existing callers.
 export { FULLSCREEN_ENTER_ICON, FULLSCREEN_EXIT_ICON, PREVIEW_ICON } from '../wing/toolbar-html.js';
 
-// 조상의 transform·contain이 fixed 기준을 바꾸므로 전체화면 동안 body 아래로 옮긴다.
-// Move fullscreen below body because ancestor transform and containment change the fixed containing block.
 const fullscreenHosts = new WeakMap<HTMLElement, () => void>();
 
 function moveFullscreenRoot(root: HTMLElement, move: () => void): void {
@@ -152,17 +148,11 @@ export function setFullscreen(root: HTMLElement, on: boolean): void {
   syncFullscreenHost(root);
 }
 
-// --- 미리보기 ---------------------------------------------------------------------------------
-
 export interface PreviewOptions {
   readonly nabi: Nabi;
-  // 폭을 재는 자리 — 미리보기가 편집기와 같은 너비로 서야 줄바꿈이 같다.
-  // Where the width is measured — the preview must match the editor's width for line wrapping to agree.
   readonly surface: HTMLElement;
   readonly locale?: LocaleInput;
   readonly translator?: Translator;
-  // 코어가 직접 걸 수 없다 — viewer는 ui보다 위층이라 여기서 부르면 층이 뒤집힌다. 이 훅으로 층은 그대로 두고 문만 연다(표 정렬 등 보는 쪽 런타임이 이걸로 걸린다).
-  // The core can't wire this directly — viewer sits above ui, and calling it here would invert the layers. This hook opens a door without breaking that order (e.g. table sorting hooks in through it).
   readonly onBody?: (body: HTMLElement) => (() => void) | void;
 }
 
@@ -194,8 +184,6 @@ export function openPreview(options: PreviewOptions): Overlay {
   close.innerHTML = iconHtml('panel-preview-close', 'close');
 
   const body = make(owner, 'div', 'nabi-content nabi-preview-body');
-  // 위치 표식만 잠시 붙이고, 편집 전용 부속 없이 발행 HTML을 그린다.
-  // Temporarily retain position markers in published HTML without editor-only elements.
   body.innerHTML = host.previewHtml();
   const resolveCaret = previewCaretResolver(body, host, focus);
   for (const link of body.querySelectorAll<HTMLAnchorElement>('a[href]')) {
@@ -207,8 +195,6 @@ export function openPreview(options: PreviewOptions): Overlay {
 
   let inner: Overlay | null = null;
 
-  // 호스트가 보는 쪽 런타임을 걸 자리 — 카드가 아직 문서 밖이지만 트리는 다 서 있어서 질의도 리스너도 그대로 걸린다(붙은 뒤에 부르면 화면이 한 번 깜빡인다).
-  // Where the host wires its view runtime — the card isn't in the document yet, but the tree is fully built, so queries and listeners attach fine (waiting until after it's attached would flash once).
   const detachBody = options.onBody?.(body);
 
   let scrim: Scrim;
@@ -237,8 +223,6 @@ export function openPreview(options: PreviewOptions): Overlay {
       card,
       restore: options.surface,
       onClose: () => {
-        // 덮개가 걷히면 건 것도 놓는다 — 카드는 버려지지만 리스너는 호스트가 단 것이라 되돌려 준다.
-        // Whatever was wired gets unwired when the scrim closes — the card is discarded, but host-attached listeners are handed back.
         disposed = true;
         copy.dispose();
         close.removeEventListener('click', onCloseButton);
@@ -266,15 +250,11 @@ export function openPreview(options: PreviewOptions): Overlay {
   }
 
   try {
-    // 카드가 문서에 붙은 뒤에 부른다 — 붙기 전에는 offset도 높이도 0이라 잴 것이 없다.
-    // Called only after the card is attached — before that, offsets and height are all 0, so there's nothing to measure.
     const { target, point } = resolveCaret();
     if (target) revealPreviewCaret(card, body, target, point);
 
     close.addEventListener('click', onCloseButton);
 
-    // 미리보기에는 상황 줄이 없다 — 그림을 크게 보는 유일한 몸짓이 클릭이다.
-    // The preview has no context toolbar — clicking is the only way to enlarge an image.
     body.addEventListener('click', onBodyClick);
 
     return { card, close: () => scrim.close() };
@@ -351,10 +331,6 @@ function revealPreviewCaret(
   scroller.scrollTop += top - scroller.getBoundingClientRect().top - scroller.clientHeight / 3;
 }
 
-// --- 라이트박스 -------------------------------------------------------------------------------
-// 판도 막대도 닫기 단추도 없다 — 덮개 클릭과 Escape가 나가는 길이다. 주소는 노드에서 온 값이라 요소로 짓고 src를 얹는다(HTML 문자열로 만들지 않는다).
-// No panel, no bar, no close button — a scrim click or Escape is the only way out. Since the src comes from a node's value, the element is built directly and `src` assigned, never composed as an HTML string.
-
 export interface LightboxOptions {
   readonly surface: HTMLElement;
   readonly src: string;
@@ -390,11 +366,7 @@ export function openLightbox(options: LightboxOptions): Overlay {
   }
 }
 
-// --- 도구 단추 둘 (미리보기·전체화면) ----------------------------------------------------------
-
 export interface ViewToolsOptions extends PreviewOptions, ViewToolsVisibility {
-  // 전체화면이 걸리는 자리 — 크롬과 편집기를 함께 품은 `.nabi` 뿌리다.
-  // Where fullscreen is toggled — the `.nabi` root holding both the chrome and the editor.
   readonly root: HTMLElement;
   readonly container: HTMLElement;
 }
@@ -518,8 +490,6 @@ export function mountViewTools(options: ViewToolsOptions): ViewTools {
     t = translator ?? makeTranslator(locale);
     copy = new Translations(t);
 
-    // 받은 그릇을 nabi-tools로 만들지 않고 제 상자를 새로 세운다 — 툴바 자체를 넘겨받으면 float 배치가 툴바 전체를 흐트러뜨린다. 이미 선 줄(SSR)은 이름표가 맞으면 그대로 쓰고, 안 맞으면 다시 그린다.
-    // Builds its own box instead of turning the given container into .nabi-tools — floating the toolbar itself would scramble its layout. An existing (SSR-rendered) row is reused if its labels match, otherwise redrawn.
     const want = [
       ...(showPreview ? [{ name: 'preview', label: t.t('preview'), icon: 'view-preview' }] : []),
       ...(showFullscreen ? [{ name: 'fullscreen', label: t.t('fullscreenEnter'), icon: 'view-fullscreen-enter' }] : []),

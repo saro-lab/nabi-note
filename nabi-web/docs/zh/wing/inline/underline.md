@@ -9,7 +9,7 @@ import WingDemo from '../../../.vitepress/ui/WingDemo.vue'
 
 # 下划线
 
-为选中的文字添加下划线。虽然看起来可能像链接，但这只是文字格式，不会添加地址或跳转行为。
+为选中文字加下划线。它可能像链接，但没有地址或跳转功能。
 
 <WingDemo path="/wing/inline/underline" />
 

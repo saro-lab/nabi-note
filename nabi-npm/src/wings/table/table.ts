@@ -101,10 +101,7 @@ function clampSpans(table: ElementNode): ElementNode {
   return changed ? rebuilt(table, ch) : table;
 }
 
-// 행 아닌 자식 감싸기, span 조임, 직사각형화 — 이 순서로 도는 표 repair.
-// Table repair, in order: wrap non-row children, clamp spans, then pad to a rectangle.
 export function repairTable(table: ElementNode): ElementNode {
-  // 1) 행 아닌 블록 자식은 행 하나(칸 하나)로 감싼다 — 글은 남는다.
   let wrappedAny = false;
   const rowsOnly = table.ch.map((child) => {
     if (isElement(child) && child.w === 'tr') return child;
@@ -118,11 +115,9 @@ export function repairTable(table: ElementNode): ElementNode {
       )
     : table;
 
-  // 2) 행이 하나도 없으면 1×1로 세운다 — 캐럿의 집.
   const hasRow = base.ch.some((child) => isElement(child) && child.w === 'tr');
   const seeded = hasRow ? base : rebuilt(base, [{ w: 'tr', ch: [emptyCell()] }]);
 
-  // 3, 4) span 조임과 직사각형화 — 행마다 모자란 만큼 빈 칸을 꼬리에 채운다.
   const clamped = clampSpans(seeded);
   const grid = cellGrid(clamped);
   const columns = Math.max(1, grid.columns);
@@ -142,8 +137,6 @@ export function repairTable(table: ElementNode): ElementNode {
   return padded ? rebuilt(clamped, ch) : clamped;
 }
 
-// 격자 행 번호 → table.ch의 tr 인덱스.
-// Maps a grid row number to its tr index in table.ch.
 function trIndexOfRow(table: ElementNode, row: number): number | null {
   let r = -1;
   for (let i = 0; i < table.ch.length; i += 1) {
@@ -156,16 +149,11 @@ function trIndexOfRow(table: ElementNode, row: number): number | null {
   return null;
 }
 
-// 격자 행 `line` 자리에 새 행을 넣는다(line === rows면 꼬리).
-// Inserts a new row at grid position `line` (line === rows means the tail).
 function insertRowAt(table: ElementNode, line: number): ElementNode {
   const grid = cellGrid(table);
   const columns = Math.max(1, grid.columns);
 
-  // 줄을 가로지르는 병합 칸은 한 칸 더 자란다 — 그 열들에는 새 칸이 안 선다.
-  // A merged cell straddling this line grows by one — no new cell lands in its columns.
   const spanning = grid.cells.filter((item) => item.row < line && item.row + item.rowSpan - 1 >= line);
-  // mapCells는 격자를 새로 짓기 때문에 GridCell이 아니라 칸 노드 참조로 맞춘다.
   const spanningCells = new Set(spanning.map((item) => item.cell));
   const widened =
     spanning.length === 0
@@ -192,8 +180,6 @@ function insertRowAt(table: ElementNode, line: number): ElementNode {
   return rebuilt(widened, [...widened.ch.slice(0, at), row, ...widened.ch.slice(at)]);
 }
 
-// 격자 열 `line` 자리에 새 열을 넣는다(line === columns면 오른끝).
-// Inserts a new column at grid position `line` (line === columns means the right edge).
 function insertColumnAt(table: ElementNode, line: number): ElementNode {
   const grid = cellGrid(table);
   const spanning = grid.cells.filter((item) => item.column < line && item.column + item.colSpan - 1 >= line);
@@ -216,25 +202,18 @@ function insertColumnAt(table: ElementNode, line: number): ElementNode {
     if (range && range.start <= r && r < range.end) continue;
     const trIndex = trIndexOfRow(next, r);
     if (trIndex === null) continue;
-    // 통째로 제목인 줄에는 제목 칸이 따라 선다 — 안 그러면 열을 더할 때마다 제목 줄에 구멍이 뚫린다.
-    // A row that's entirely header gets a header cell too — otherwise adding a column punches a hole in the header line.
-    //
-    // 행 추가 쪽엔 같은 규칙을 안 건다 — 제목 행 하나뿐인 표는 모든 열이 "통째로 제목"이라, 그 아래 새 행까지 제목이 되어 버린다.
-    // Row insertion skips this rule — in a table with only a header row, every column reads as "entirely header," so a new row below it would wrongly inherit header status too.
     next = insertCellInRow(next, trIndex, line, headerLine(grid, 'row', r) ? headerCell() : emptyCell());
   }
   return next;
 }
 
-// 격자 행 `line`을 지운다 — 위에서 내려온 병합 칸은 한 칸 줄고, 행이 하나뿐이면 null(표 전체 삭제는 부르는 쪽 몫).
-// Deletes grid row `line` — a merged cell spanning down from above shrinks by one; returns null if it's the only row (whole-table deletion is the caller's job).
 function deleteRowAt(table: ElementNode, line: number): ElementNode | null {
   const grid = cellGrid(table);
   if (grid.rows <= 1) return null;
 
   const movers = grid.cells.filter((item) => item.row === line && item.rowSpan > 1).sort((a, b) => a.column - b.column);
   const t1 = mapCells(table, (item) => {
-    if (item.row === line) return null; // 지워지는 줄에서 시작 — movers는 아래서 되심는다
+    if (item.row === line) return null;
     if (item.row < line && item.row + item.rowSpan - 1 >= line) {
       return withSpans(item.cell, item.colSpan, item.rowSpan - 1);
     }
@@ -253,8 +232,6 @@ function deleteRowAt(table: ElementNode, line: number): ElementNode | null {
   return t2;
 }
 
-// 격자 열 `line`을 지운다 — 걸친 병합 칸은 한 칸 줄고, 열이 하나뿐이면 null.
-// Deletes grid column `line` — a straddling merged cell shrinks by one; null if it's the only column.
 function deleteColumnAt(table: ElementNode, line: number): ElementNode | null {
   const grid = cellGrid(table);
   if (grid.columns <= 1) return null;
@@ -279,8 +256,6 @@ function mergeBox(table: ElementNode, grid: TableGrid, box: GridBox): ElementNod
   });
 }
 
-// 병합 칸 하나를 도로 편다 — 자기 자리는 1×1이 되고, 먹혔던 자리마다 빈 칸이 선다.
-// Unmerges one merged cell — it shrinks to 1×1, and an empty cell fills each spot it used to cover.
 function splitCell(table: ElementNode, target: GridCell): ElementNode {
   let next = mapCells(table, (item) => (item.cell === target.cell ? withSpans(item.cell, 1, 1) : item.cell));
   for (let r = target.row; r < target.row + target.rowSpan; r += 1) {
@@ -294,8 +269,6 @@ function splitCell(table: ElementNode, target: GridCell): ElementNode {
   return next;
 }
 
-// 표를 바꾼 뒤의 답 — 캐럿은 (row, column)에서 가장 가까운 실재 칸의 문단 첫 자리다.
-// The outcome after changing a table — the caret lands at the paragraph start of whatever real cell is nearest (row, column).
 function settle(
   doc: readonly ElementNode[],
   tablePath: readonly number[],
@@ -315,8 +288,6 @@ function settle(
   return { doc: next, selection: caretAt(cellBoundary(tablePath, cell, env)) };
 }
 
-// 래퍼문단(표)을 통째로 걷은 뒤의 답 — 마지막 행·열 삭제가 표 자체 삭제로 이어진다.
-// The outcome after removing the whole wrapper (table) — deleting the last row or column cascades into deleting the table itself.
 function removeWholeTable(
   doc: readonly ElementNode[],
   tablePath: readonly number[],
@@ -381,8 +352,6 @@ const commands: Readonly<Record<string, Command>> = {
     const path = focus.tablePath.slice(0, -1);
     return { doc, selection: { anchor: { path, offset: 0 }, focus: { path, offset: 1 } } };
   },
-  // 표 하나를 캐럿 자리에 세운다(빈 문단이면 교체) — 새 표의 첫 행은 예외 없이 제목 행이다(생성 길에만 선다, 들여오기는 아니다).
-  // Stands up a table at the caret (replacing an empty paragraph) — the first row is always a header row, but only on creation, never on import.
   insertTable(doc, sel, args, env) {
     if (cellCtxOf(doc, sel.anchor) || cellCtxOf(doc, sel.focus)) return null;
     const rows = clampDim(args['rows'], 3);
@@ -435,8 +404,6 @@ const commands: Readonly<Record<string, Command>> = {
     return settle(doc, ctx.tablePath, next, ctx.cell.row, ctx.cell.column, env);
   }),
 
-  // 병합 토글 하나 — 방향은 안 묻는다(사각형을 잡은 것으로 이미 다 말했다). 병합 칸에 서면 눌린 채로 보이고, 다시 누르면 풀린다.
-  // One merge toggle, no direction asked (the dragged rectangle already says everything) — showing pressed on a merged cell, pressing again splits it.
   mergeCells(doc, sel, _args, env) {
     const boxed = selectionBox(doc, sel);
     if (boxed) {
@@ -450,12 +417,9 @@ const commands: Readonly<Record<string, Command>> = {
     return settle(doc, ctx.tablePath, splitCell(ctx.table, ctx.cell), ctx.cell.row, ctx.cell.column, env);
   },
 
-  // 제목 행·열 토글 — 줄의 칸 전부가 제목이면 벗고, 아니면 입힌다.
   toggleHeaderRow: withCtx((ctx, doc, sel) => toggleHeader(ctx, doc, sel, 'row')),
   toggleHeaderColumn: withCtx((ctx, doc, sel) => toggleHeader(ctx, doc, sel, 'column')),
 
-  // 정렬 켜기/끄기 — 보는 쪽에서 제목 칸을 눌러 열을 정렬할 수 있게 하는 표식 하나. 없으면 attachTableSort가 안 붙는다.
-  // Toggles the flag that lets the viewer sort by clicking a header cell — without it, attachTableSort never attaches.
   toggleSortable(doc, sel) {
     const ctx = cellCtxOf(doc, ordered(sel)[0]);
     const end = cellCtxOf(doc, ordered(sel)[1]);
@@ -473,8 +437,6 @@ const commands: Readonly<Record<string, Command>> = {
     return { doc: replaceAt(doc, ctx.tablePath, [next]), selection: sel };
   },
 
-  // 표 삭제 — 래퍼문단째 걷고 그 자리에 빈 문단을 세운다.
-  // Deletes the table — removes it wrapper and all, seating an empty paragraph in its place.
   deleteTable(doc, sel) {
     const [start] = ordered(sel);
     const ctx = cellCtxOf(doc, start);
@@ -513,8 +475,6 @@ function toggleHeader(
   return { doc: out, selection: sel };
 }
 
-// 그 줄이 통째로 제목인가 — 눌림 표시·토글·열 추가가 이 한 판정을 나눠 쓴다.
-// Whether a whole line is header — the shared test behind the pressed indicator, the toggle, and column insertion.
 function headerLine(grid: TableGrid, axis: 'row' | 'column', line: number): boolean {
   const cells = grid.cells.filter((item) =>
     axis === 'row'
@@ -592,8 +552,6 @@ const tableHtml: HtmlBuilder = (node, children, ctx) =>
 
 const trHtml: HtmlBuilder = (_node, children, ctx) => ctx.element('tr', children());
 
-// 제목 칸은 th로 나간다 — 표식(attr)이 곧 태그다.
-// A header cell renders as `th` — the attr flag becomes the tag itself.
 const tdHtml: HtmlBuilder = (node, children, ctx) =>
   ctx.element(node.a?.[TH] === 1 ? 'th' : 'td', ctx.filled(children()), {
     colspan: spanAttr(node.a?.[SPAN_COL]),
@@ -601,8 +559,6 @@ const tdHtml: HtmlBuilder = (node, children, ctx) =>
     'data-nabi-cell-color': cellColor(node.a?.['bg']),
   });
 
-// 파이프 표는 md에서 격자 하나뿐이다 — 머리가 통째로 첫 줄, 병합 없음, 줄마다 칸 수 동일. 하나라도 어긋나면 html로 낸다.
-// A pipe table in md handles exactly one shape — first row all-header, no merges, equal cell counts per row; any mismatch falls back to html entirely.
 function pipeable(node: ElementNode): boolean {
   if (node.a?.[FULL_WIDTH] === 1) return false;
   let cols = -1;
@@ -631,19 +587,13 @@ const tableMd: MdBuilder = (node, ctx) => {
   if (!pipeable(node)) return ctx.html();
   const rows = ctx.children('\n').split('\n');
   const cols = (node.ch[0] as ElementNode).ch.length;
-  // 구분 줄 — 머리와 몸을 가르는 이 한 줄이 없으면 파이프 줄은 그냥 글이다.
-  // The separator line — without it, pipe-delimited lines are read back as plain text, not a table.
   return [rows[0], `|${' --- |'.repeat(cols)}`, ...rows.slice(1)].join('\n');
 };
 
 const trMd: MdBuilder = (_node, ctx) => `| ${ctx.children(' | ')} |`;
 
-// 칸 하나는 한 줄에 들어야 한다 — 줄바꿈은 칸이 아니라 표를 깬다.
-// A cell must fit on one line — a line break wouldn't just break the cell, it'd break the whole table.
 const tdMd: MdBuilder = (_node, ctx) => ctx.children(' ').replace(/\s+/g, ' ').trim();
 
-// 들여오기 — 기본 대응은 th를 td로만 누이므로, 제목 표식은 여기서 주장한다.
-// Import claim — the default mapping just flattens th to td, so the header flag must be asserted here instead.
 function claim(el: ParseElement, inner: (block: boolean) => NabiNode[]): NabiNode[] | null {
   if (el.tag === 'table') {
     const a: Record<string, AttrValue> = {};
@@ -663,8 +613,6 @@ function claim(el: ParseElement, inner: (block: boolean) => NabiNode[]): NabiNod
   return [{ w: 'td', a, ch: inner(true) }];
 }
 
-// 눌림은 currentValue가 답하는 상태 토큰('merged'·'th')으로 읽는다.
-// A pressed state is read from the token currentValue returns ('merged', 'th').
 const TABLE_ICONS = {
   sortable: 'table-sortable',
   grid: 'table-grid',
@@ -859,8 +807,6 @@ const TABLE_TEXT: Readonly<Record<string, LocaleText>> = {
 };
 
 const TABLE_CSS = `
-/* 표는 자리를 꽉 채우지 않는다 — 폭을 안 적어야 속 글에 맞춰 자동 배치가 줄어들고, 안 그러면 칸 둘짜리 표가 빈 칸만 늘어난다. */
-/* A table never fills its space by default — leaving width unset lets it shrink to content; setting it explicitly would stretch a two-column table into empty space. */
 .nabi-content table {
   border-collapse: collapse; font-size: calc(1em - .25rem);
   font-family: var(--nabi-font, var(--nabi-font-fallback));
@@ -868,8 +814,6 @@ const TABLE_CSS = `
 .nabi-content :is(table, details) table { font-size: inherit; }
 .nabi-content .nabi-scroll:has(> table[data-nabi-table-full]),
 .nabi-content table[data-nabi-table-full] { min-inline-size: 100%; }
-/* 칸의 최소 폭 — 없으면 갓 만든 표가 폭 0으로 접혀 캐럿이 설 자리가 없어진다("셀을 클릭해도 커서가 안 생김"). */
-/* A cell's minimum width — without it, a freshly created table collapses to zero width, leaving no room for a caret to land. */
 .nabi-content th,.nabi-content td {
   border: 1px solid var(--nabi-line); padding:.35em.6em; vertical-align: top; text-align: start;
   min-inline-size: 4rem;
@@ -877,24 +821,15 @@ const TABLE_CSS = `
 .nabi-content th { background: var(--nabi-soft); font-weight: 650; }
 ${CELL_COLORS.map((color) => `.nabi-content :is(td, th)[data-nabi-cell-color="${color}"] { background: var(--nabi-cell-${color}); }`).join('\n')}
 
-/* 드래그로 세운 칸 상자는 화면 전용 표식이다(트리·저장 HTML엔 안 실린다) — 이 규칙 없이는 표식만 붙고 안 그려진다. */
-/* The drag-selected cell box is a screen-only flag (never in the tree or saved HTML) — without this rule the flag attaches but nothing renders. */
 .nabi-content :is(td, th)[data-nabi-cell-selected] {
   outline: 2px solid var(--nabi-accent); outline-offset: -2px;
 }
 .nabi-content.nabi-cell-dragging,
 .nabi-content.nabi-cell-dragging * { cursor: crosshair !important; }
-/* 상자가 선 표에서는 브라우저의 글 선택을 지운다 — 두 겹으로 칠해지면 어디까지가 상자인지
-   안 읽힌다. 상자는 칸 단위이고 글 선택은 글자 단위라, 경계가 서로 어긋나 보인다.
-   **칸이 아니라 표에 건다**: 선택은 첫 칸에서 끝 칸까지 문서 순서로 이어져 있어서, 상자 밖인데
-   그 사이에 낀 칸에도 파란 칠이 남는다. */
 .nabi-content table[data-nabi-cell-boxed] ::selection,
 .nabi-content table[data-nabi-cell-boxed]::selection { background: transparent; }
 .nabi-content td > p,.nabi-content th > p { margin: 0; }
 
-/* 정렬 단추 — 그리는 쪽은 보는 런타임(nabi-note/viewer)이지만 생김새는 표의 것이라 여기 산다.
-   칸의 오른쪽 **가운데**에 선다: 위에 띄우면 제목이 두 줄인 열과 한 줄인 열의 높이가 달라 보인다.
-   흐름에서 빼내(absolute) 제목의 줄바꿈에 안 끼어들고, 그만큼 칸의 끝 여백을 넓힌다. */
 .nabi-content table :is(th, td):has(>.nabi-sort) { position: relative; padding-inline-end: 1.75em; }
 .nabi-content table .nabi-sort {
   position: absolute; inset-inline-end:.25em; inset-block-start: 50%; transform: translateY(-50%);
@@ -906,10 +841,6 @@ ${CELL_COLORS.map((color) => `.nabi-content :is(td, th)[data-nabi-cell-color="${
 .nabi-content table .nabi-sort:hover { background: var(--nabi-soft); }
 .nabi-content table .nabi-sort[data-nabi-sort-active] { background: var(--nabi-soft); outline: 1px solid var(--nabi-accent); }
 
-/* 편집 화면의 정렬 표식 — 정렬 동작 자체는 보는 쪽 런타임의 것이라 편집기에는 표식만 선다(행이 저 혼자 움직이면 캐럿을 잃는다). */
-/* The editor shows only a sort indicator, never actual sorting — real sorting belongs to the viewer runtime, since a row moving on its own would lose the caret. */
-/* 첫 행에만, 병합 없는 표에만 선다 — attachTableSort가 붙는 자리와 정확히 같아야 화면이 거짓말을 안 한다. */
-/* Shown only on the first row of a merge-free table — must match exactly where attachTableSort attaches, or the screen would lie. */
 .nabi-content.nabi-editing table[data-nabi-sortable]:not(:has([colspan], [rowspan])) tr:first-child > :is(th, td) {
   position: relative; padding-inline-end: 1.75em;
 }
@@ -920,15 +851,11 @@ ${CELL_COLORS.map((color) => `.nabi-content :is(td, th)[data-nabi-cell-color="${
   background: var(--nabi-icon-viewer-sort-original, var(--nabi-default-icon-sort-original)) center / contain no-repeat;
 }
 
-/* 표 만들기 격자는 작은 화면에서 5×5로 줄고 칸은 손가락 크기로 커진다 — 몇 칸이 서는지는 button.action의 max가 정한다. */
-/* The table-creation grid shrinks to 5x5 on small screens with finger-sized cells — the cell count comes from button.action's max. */
 .nabi-narrow .nabi-grid {
   --nabi-grid-cell: var(--nabi-touch-control-size, 2.75rem);
   gap: .25rem;
   grid-template-columns: repeat(5, var(--nabi-grid-cell)) !important;
 }
-/* 여섯째 열·줄부터 걷는다 — 여기 적힌 8은 button.action의 max와 함께 움직인다. */
-/* Hides everything from the 6th column/row on — the 8 here must move in lockstep with button.action's max. */
 .nabi-narrow .nabi-grid > .nabi-cell:nth-child(8n + 6),
 .nabi-narrow .nabi-grid > .nabi-cell:nth-child(8n + 7),
 .nabi-narrow .nabi-grid > .nabi-cell:nth-child(8n + 8),
@@ -971,8 +898,6 @@ export const tableWing: Wing = {
   partRepair: { td: repairCell },
   onKey,
   commands,
-  // 이 wing은 여러 급(표·행·칸)을 소유하고 상태도 급마다 나뉜다(칸: merged/th, 표: sort) — 상황 줄이 조상 줄기 전부의 토큰을 합쳐 읽어 칸 안 단추가 표의 상태를 보여줄 수 있다.
-  // This wing owns several levels (table/row/cell), each with its own state (cell: merged/th, table: sort) — the context bar reads tokens up the whole ancestor chain, so a button inside a cell can still reflect the table's own state.
   currentValue: (node) => {
     if (node.w === 'table') {
       const tokens = [SORTABLE, FULL_WIDTH].filter((key) => node.a?.[key] === 1);
@@ -989,12 +914,8 @@ export const tableWing: Wing = {
     shortcut: 'T',
     icon: TABLE_ICONS.grid,
     label: TABLE_NAME,
-    // 격자 하나로 행·열을 함께 고른다 — 8은 데스크톱 수, 시트의 nth-child(8n+…)와 한 몸이라 같이 고쳐야 한다.
-    // One grid picks rows and columns together; 8 is the desktop count, tied to the stylesheet's nth-child(8n+...) rule — change one, change both.
     action: { kind: 'grid', command: 'insertTable', rowsKey: 'rows', colsKey: 'cols', max: 8 },
   },
-  // 상황 줄 — 칸 하나에 걸린 손잡이 전부. 병합·제목은 상태 토큰으로 눌림을 읽는다.
-  // Context bar — every handle attached to one cell; merge/header read their pressed state from a state token.
   context: {
     title: TABLE_NAME,
     controls: [
@@ -1138,8 +1059,6 @@ export const tableWing: Wing = {
         icon: TABLE_ICONS.headerColumn,
         label: TABLE_TEXT.headerColumn,
       },
-      // 정렬도 토글이다 — 이 토큰('sort')은 칸이 아니라 표가 답하고, 상황 줄이 조상 줄기의 토큰을 합쳐 읽으므로 칸 안 단추가 표의 상태로 눌린다.
-      // Sorting is a toggle too — the 'sort' token comes from the table, not the cell, and since the context bar reads tokens up the ancestor chain, a button inside a cell can still show the table's own pressed state.
       {
         kind: 'toggle',
         name: 'sortable',
@@ -1148,10 +1067,6 @@ export const tableWing: Wing = {
         icon: TABLE_ICONS.sortable,
         label: TABLE_TEXT.sortable,
       },
-      // 표 삭제 단추는 여기 없다 — 표를 통째로 지우는 길은 이미 블록 선택 + 삭제로 나 있어 같은 일을 하는 문이 둘일 필요가 없다.
-      // No delete-table button here — whole-table deletion already works via block-select + delete, so a second door for the same job is unnecessary.
-      // 커맨드(`deleteTable`)는 남는다 — 호스트가 제 화면에서 부를 길이다.
-      // The `deleteTable` command still exists, for hosts to call from their own UI.
     ],
   },
   styles: TABLE_CSS,

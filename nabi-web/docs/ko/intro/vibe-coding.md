@@ -5,7 +5,7 @@ description: 코딩 에이전트가 현재 공개 API와 문서 경계를 읽고
 
 # AI 바이브 코딩
 
-NABI NOTE에는 AI와 자동화 도구를 위한 [`llms.txt`](/llms.txt)가 있습니다. 에이전트에게 전체 라이브러리를 추측하게 하기보다 이 색인부터 읽게 하고, 필요한 주제 문서만 따라가게 하면 답변과 구현이 모두 더 정확해집니다.
+AI와 자동화 도구에는 [`llms.txt`](/llms.txt)를 먼저 읽히고, 작업에 필요한 문서만 이어서 읽게 하세요.
 
 ## 바로 사용할 프롬프트
 
@@ -27,8 +27,6 @@ NABI NOTE(nabi-note)로 편집기를 구현해 주세요.
 URL을 읽을 수 없는 에이전트라면 `llms.txt`와 이번 작업에 해당하는 하위 문서 내용을 대화에 함께 넣어 주세요.
 
 ## 필요한 문서만 고르게 합니다
-
-`llms.txt`는 짧은 안내 색인입니다. 처음부터 모든 문서를 넣기보다 작업에 맞는 문서만 지정하는 편이 좋습니다.
 
 - npm으로 편집기를 조립할 때는 [`quickstart-npm.md`](https://nabi.saro.me/llms/quickstart-npm.md)를 읽게 합니다.
 - CDN 예제는 [`quickstart-cdn.md`](https://nabi.saro.me/llms/quickstart-cdn.md)를 사용합니다.

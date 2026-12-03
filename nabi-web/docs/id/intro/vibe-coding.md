@@ -5,7 +5,7 @@ description: Bantu agen coding memakai NABI NOTE secara akurat berdasarkan API p
 
 # Vibe coding AI
 
-NABI NOTE menyediakan [`llms.txt`](/llms.txt) untuk AI dan alat otomatisasi. Alih-alih meminta agen menebak seluruh pustaka, mulailah dengan indeks itu dan minta agen membaca hanya dokumen yang diperlukan tugas.
+Untuk AI dan alat otomatisasi, mulai dari [`llms.txt`](/llms.txt) lalu baca hanya dokumen yang diperlukan untuk tugas tersebut.
 
 ## Prompt untuk memulai
 
@@ -27,8 +27,6 @@ After implementation, run type checking and a build, then report changed files a
 Jika agen tidak dapat membuka URL, sertakan `llms.txt` dan dokumen tertaut yang relevan dalam percakapan.
 
 ## Arahkan hanya ke yang diperlukan
-
-`llms.txt` adalah indeks ringkas. Memberi agen hanya halaman yang relevan biasanya lebih berguna daripada mengirim semua dokumen sekaligus.
 
 - perakitan npm: [`quickstart-npm.md`](https://nabi.saro.me/llms/quickstart-npm.md)
 - penyiapan CDN: [`quickstart-cdn.md`](https://nabi.saro.me/llms/quickstart-cdn.md)

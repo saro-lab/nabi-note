@@ -103,8 +103,6 @@ export function mountToolboxKeyboard(root: HTMLElement): ToolboxKeyboard {
       root.contains(current) &&
       ((event.key.length === 1 && event.key !== ' ') || event.key === 'Backspace' || event.key === 'Delete')
     ) {
-      // WebKit은 버튼에 포커스가 있어도 보존된 편집 선택에 입력할 수 있다.
-      // WebKit can edit the preserved surface selection while a toolbar button has focus.
       event.preventDefault();
       return;
     }

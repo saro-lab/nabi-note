@@ -9,7 +9,7 @@ import WingDemo from '../../../.vitepress/ui/WingDemo.vue'
 
 # Kalın
 
-Seçili metni kalın yapar. Aynı aralığa tekrar uygulamak biçimlendirmeyi kaldırır. Mark, kaydedilmiş belgelerde metinle birlikte kalır.
+Seçimi kalın yapar ve biçimi kayıtta korur. Kaldırmak için aynı aralığa tekrar uygulayın.
 
 <WingDemo path="/wing/inline/bold" />
 

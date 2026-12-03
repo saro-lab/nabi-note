@@ -1,5 +1,3 @@
-// 입력은 나비트리 JSON/HTML 문자열 두 개 — 살아있는 Nabi 인스턴스 없이 임의의 두 저장본을 비교한다
-// Inputs are two saved snapshots (NabiDoc JSON or HTML) — no live Nabi instance required
 import { $fromJson, $guarded } from '../schema/json.js';
 import type { ElementNode, NabiDoc } from '../schema/types.js';
 import { parseNodes, renderParagraphHtml, type HtmlOptions } from '../html/index.js';
@@ -11,8 +9,6 @@ import { htmlText, htmlTextFormats, paintHtml, type CharRange } from './paint.js
 export type { CharRange } from './paint.js';
 export type { DiffEntry, DiffKind } from './match.js';
 
-// --- 순수 비교 ---------------------------------------------------------------------------------
-
 export interface DiffPaneBlock {
   readonly html: string;
   readonly text: string;
@@ -23,8 +19,6 @@ export interface DocDiff {
   readonly entries: readonly DiffEntry[];
   readonly before: readonly DiffPaneBlock[];
   readonly after: readonly DiffPaneBlock[];
-  // kind !== 'same'인 entry 인덱스 — 이전/다음 점프 차례표
-  // Indices where kind !== 'same' — the prev/next jump sequence
   readonly changes: readonly number[];
 }
 
@@ -36,8 +30,6 @@ const jobOf = (registry: Registry, options?: DiffOptions): HtmlOptions => ({
   ...(options?.allowLocalUrls ? { allowLocalUrls: true } : {}),
 });
 
-// HTML 문자열 갈래는 DOMParser를 쓰므로 브라우저 전용 — 없으면 null
-// The HTML-string branch needs DOMParser, so it's browser-only — null otherwise
 function normalizeInput(input: unknown, registry: Registry, options?: DiffOptions): NabiDoc | null {
   return $guarded('diff', null, () => {
     if (typeof input === 'string') {

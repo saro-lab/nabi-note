@@ -9,7 +9,7 @@ import WingDemo from '../../../.vitepress/ui/WingDemo.vue'
 
 # 굵게
 
-선택한 글자를 굵게 표시합니다. 같은 범위에 다시 적용하면 굵게를 걷어냅니다. 저장한 문서에서도 굵게 서식은 글자와 함께 유지됩니다.
+선택한 글자를 굵게 표시하고 저장할 때도 서식을 유지합니다. 같은 범위에 다시 적용하면 해제됩니다.
 
 <WingDemo path="/wing/inline/bold" />
 

@@ -9,7 +9,7 @@ import WingDemo from '../../../.vitepress/ui/WingDemo.vue'
 
 # Tebal
 
-Membuat teks terpilih menjadi tebal. Menerapkannya lagi pada rentang yang sama akan menghapus pemformatan. Mark tetap melekat pada teks di dokumen tersimpan.
+Tebalkan teks terpilih. Terapkan lagi pada rentang yang sama untuk menghapusnya. Teks tetap tebal saat disimpan.
 
 <WingDemo path="/wing/inline/bold" />
 

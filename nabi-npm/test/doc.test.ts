@@ -1,5 +1,3 @@
-// doc 그물 — 입력·삭제 표 전 행, 병합 속성, 범위·물건, 리스트 부품, 마크 연산, 공통 계약을 검사한다.
-// Doc test net covering the full insert/delete tables, attribute merging, range and object deletion, list parts, mark ops, and the shared result contract.
 import { makeEnv, type ElementNode, type NabiDoc, type NabiNode } from '../src/schema/index.js';
 import {
   comparePositions,
@@ -33,7 +31,6 @@ const ENV: EditEnv = {
   joinOnDelete: new Set(['ul', 'ol', 'tl', 'quote']),
 };
 
-// --- 재료 ------------------------------------------------------------------------------------
 const p = (ch: readonly NabiNode[], a?: Record<string, string | number>): ElementNode =>
   a ? { w: 'p', a, ch } : { w: 'p', ch };
 const el = (w: string, ch: readonly NabiNode[] = [], a?: Record<string, string | number>): ElementNode =>
@@ -45,8 +42,6 @@ const wrap = (lump: ElementNode, a?: Record<string, string | number>): ElementNo
   a ? { w: 'p', a, ch: [lump] } : { w: 'p', ch: [lump] };
 const at = (path: readonly number[], offset: number): Position => ({ path, offset });
 
-// 공통 계약 — 모든 연산의 반환 자리는 반환 문서에 실재한다.
-// Shared contract — every operation's returned position must actually exist in the returned document.
 function checked(name: string, result: EditResult): EditResult {
   ok(`${name} — 캐럿 실재`, positionExists(result.doc, result.caret, ENV), JSON.stringify(result.caret));
   if (result.anchor) {
@@ -55,9 +50,7 @@ function checked(name: string, result: EditResult): EditResult {
   return result;
 }
 
-// --- 입력 표 (§2.4) --------------------------------------------------------------------------
 {
-  // 삽입 — 마크는 앞 글자를 따른다 (경계 정규화).
   const doc: NabiDoc = [p(['ab', b(['cd']), 'ef'])];
   const r1 = checked('삽입: 마크 끝 경계(안)', insertText(doc, at([0], 4), 'X', ENV));
   eq('삽입: 마크 끝 경계는 마크 안', r1.doc, [p(['ab', b(['cdX']), 'ef'])]);
@@ -73,7 +66,6 @@ function checked(name: string, result: EditResult): EditResult {
   eq('삽입: 예약 마크가 기본을 이긴다', r4.doc, [p([b(['X']), 'ab', b(['cd']), 'ef'])]);
 }
 {
-  // 래퍼문단 0/1 — 위/아래에 새 문단이 생기며 글자가 들어간다.
   const doc: NabiDoc = [wrap(img())];
   const up = checked('삽입: 래퍼 0 → 위', insertText(doc, at([0], 0), 'X', ENV));
   eq('삽입: 래퍼 위 새 문단', up.doc, [p(['X']), wrap(img())]);
@@ -83,7 +75,6 @@ function checked(name: string, result: EditResult): EditResult {
   eq('삽입: 래퍼 아래 캐럿', down.caret, at([1], 1));
 }
 {
-  // 라인 — 마크 안에서 마크를 잇는다 (예: <b>45<br/>6</b>).
   const doc: NabiDoc = [p(['123', b(['456']), '789'])];
   const r = checked('라인: 마크 안', insertLine(doc, at([0], 5), ENV));
   eq('라인: 마크 안에 선다', r.doc, [p(['123', b(['45', br(), '6']), '789'])]);
@@ -96,15 +87,12 @@ function checked(name: string, result: EditResult): EditResult {
   eq('라인: 래퍼에서는 빈 문단(엔터와 같은 길)', r3.doc, [wrap(img()), p([])]);
 }
 {
-  // 분할 — 마크는 끊기고(캐럿이 마크 밖) 뒤쪽 절반의 마크는 산다.
   const doc: NabiDoc = [p(['123', b(['456']), '789'])];
   const r = checked('분할: 마크 경계', splitParagraph(doc, at([0], 5), ENV));
   eq('분할: 두 문단', r.doc, [p(['123', b(['45'])]), p([b(['6']), '789'])]);
   eq('분할: 캐럿 새 문단 처음', r.caret, at([1], 0));
 }
 {
-  // 분할 속성 — a는 양쪽 다(자리잡기), dc는 첫 글자 쪽만, h는 글이 있는 쪽만(빈 문단은 제목이 아니다).
-  // Split attributes — a copies to both sides (positioning), dc follows the first character, h only to the side with text (an empty paragraph isn't a heading).
   const doc: NabiDoc = [p(['Xy'], { h: 2, a: 'c', dc: 1 })];
   const mid = checked('분할: 속성(중간)', splitParagraph(doc, at([0], 1), ENV));
   eq('분할: 가운데를 가르면 양쪽 다 제목이다', mid.doc, [
@@ -118,19 +106,15 @@ function checked(name: string, result: EditResult): EditResult {
     p(['Xy'], { h: 2, a: 'c', dc: 1 }),
   ]);
 
-  // 제목 끝 엔터의 다음 줄은 본문 자리다 — 빈 문단이 제목을 물려받으면 칠 때마다 제목이 둘로 늘었다.
-  // The line after Enter at a heading's end is meant for body text — inheriting the heading made every keystroke create a second heading.
   const tailDoc: NabiDoc = [p(['제목글'], { h: 1 })];
   const end = checked('분할: 제목 끝', splitParagraph(tailDoc, at([0], 3), ENV));
   eq('분할: 제목 끝의 엔터는 평범한 문단을 연다', end.doc, [p(['제목글'], { h: 1 }), p([])]);
 
-  // 정렬은 이어진다 — 제목만 안 따라간다.
   const centred: NabiDoc = [p(['가나'], { h: 2, a: 'c' })];
   const after = checked('분할: 정렬 든 제목 끝', splitParagraph(centred, at([0], 2), ENV));
   eq('분할: 정렬은 이어지고 제목만 떨어진다', after.doc, [p(['가나'], { h: 2, a: 'c' }), p([], { a: 'c' })]);
 }
 {
-  // 분할 — 래퍼 0=위·1=아래 빈 문단 (옛 060 이 규칙이 된 자리).
   const doc: NabiDoc = [wrap(img())];
   const up = checked('분할: 래퍼 0', splitParagraph(doc, at([0], 0), ENV));
   eq('분할: 위에 빈 문단', up.doc, [p([]), wrap(img())]);
@@ -140,7 +124,6 @@ function checked(name: string, result: EditResult): EditResult {
   eq('분할: 캐럿 아래 빈 문단', down.caret, at([1], 0));
 }
 {
-  // 분할 — 인라인 홀더(code)와 문단 하나 고정(td) 속의 엔터는 라인이다.
   const codeDoc: NabiDoc = [wrap(el('code', ['xy'], { lang: 'ts' }))];
   const r = checked('분할: code 속 = 라인', splitParagraph(codeDoc, at([0, 0], 1), ENV));
   eq('분할: code 에 라인', r.doc, [wrap(el('code', ['x', br(), 'y'], { lang: 'ts' }))]);
@@ -150,9 +133,7 @@ function checked(name: string, result: EditResult): EditResult {
   eq('분할: 칸의 문단에 라인', r2.doc, [wrap(el('table', [el('tr', [el('td', [p(['a', br(), 'b'])])])]))]);
 }
 
-// --- 삭제 표 (§2.5) --------------------------------------------------------------------------
 {
-  // 홀더 안 한 칸.
   const r = checked('BS: 글자 한 칸', deleteBackward([p(['ab'])], at([0], 2), ENV));
   eq('BS: 글자', r.doc, [p(['a'])]);
   eq('BS: 캐럿', r.caret, at([0], 1));
@@ -169,7 +150,6 @@ function checked(name: string, result: EditResult): EditResult {
   eq('Del: 캐럿 제자리', r4.caret, at([0], 0));
 }
 {
-  // 문단 첫머리 — 글 있는 앞 문단이면 병합하고, 빈 앞 문단이면 그것만 걷는다.
   const r = checked('BS: 병합', deleteBackward([p(['ab'], { h: 1 }), p(['cd'], { a: 'c' })], at([1], 0), ENV));
   eq('BS: 병합 — 윗 속성', r.doc, [p(['abcd'], { h: 1 })]);
   eq('BS: 병합 — 이음매 캐럿', r.caret, at([0], 2));
@@ -199,15 +179,11 @@ function checked(name: string, result: EditResult): EditResult {
   eq('BS: 물건 선택 끝', r.caret, at([0], 1));
 }
 {
-  // 앞이 글을 품은 그릇이면 통째 삭제가 아니라 그 속 마지막 글자리에 이어 붙는다.
-  // When the prior sibling is a container holding text, backspace merges into its last text spot instead of deleting it whole — backspace after a list used to wipe the whole list.
   const quote = el('quote', [p(['quoted'])]);
   const r = checked('BS: 앞 그릇에 이어 붙는다', deleteBackward([wrap(quote), p(['tail'])], at([1], 0), ENV));
   eq('BS: 그릇 속 마지막 글자리에 붙었다', r.doc, [wrap(el('quote', [p(['quotedtail'])]))]);
   eq('BS: 캐럿은 이어 붙은 자리', r.caret, at([0, 0, 0], 6));
 
-  // 목록 사이 문단이 사라지면 위아래 목록을 하나로 합친다 — 둘로 남기면 번호가 1부터 다시 시작한다.
-  // Deleting a paragraph between two lists merges them back into one — leaving them split would restart numbering at 1.
   const listOf = (...texts: string[]) =>
     el(
       'ul',
@@ -220,7 +196,6 @@ function checked(name: string, result: EditResult): EditResult {
   eq('BS: 문단이 앞 목록 끝에 붙고 뒤 목록도 합쳐진다', between.doc, [wrap(listOf('aaamid', 'bbb'))]);
   eq('BS: 캐럿은 붙은 자리', between.caret, at([0, 0, 0, 0], 3));
 
-  // 갈래가 다르면 안 합친다 — 글머리와 번호는 서로 다른 목록이다.
   const mixed = checked(
     'BS: 갈래가 다른 목록',
     deleteBackward([wrap(listOf('aaa')), p(['mid']), wrap(el('ol', [el('oli', [p(['bbb'])])]))], at([1], 0), ENV),
@@ -250,7 +225,6 @@ function checked(name: string, result: EditResult): EditResult {
   eq('BS: 빈 문단 캐럿', removed.caret, at([0], 0));
 }
 {
-  // 래퍼 안 — 0(물건 앞) 백스페이스 = 앞 이웃에 작용.
   const r = checked('BS: 래퍼 0 경계', deleteBackward([p(['1234']), wrap(el('table'))], at([1], 0), ENV));
   eq('BS: 앞 문단 끝 글자 삭제', r.doc, [p(['123']), wrap(el('table'))]);
   eq('BS: 캐럿이 앞 문단으로', r.caret, at([0], 3));
@@ -268,7 +242,6 @@ function checked(name: string, result: EditResult): EditResult {
   eq('BS: 아무 일 없음', none.doc, [wrap(img())]);
 }
 {
-  // Delete 대칭.
   const merge = checked('Del: 병합', deleteForward([p(['ab'], { h: 1 }), p(['cd'], { a: 'c' })], at([0], 2), ENV));
   eq('Del: 병합 — 지금(윗) 속성', merge.doc, [p(['abcd'], { h: 1 })]);
   eq('Del: 캐럿 제자리', merge.caret, at([0], 2));
@@ -295,7 +268,6 @@ function checked(name: string, result: EditResult): EditResult {
   eq('Del: 아무 일 없음', end.doc, [p(['ab'])]);
 }
 
-// --- 범위 삭제 -------------------------------------------------------------------------------
 {
   const same = checked(
     '범위: 한 홀더 안',
@@ -317,8 +289,6 @@ function checked(name: string, result: EditResult): EditResult {
   eq('범위: 잘리고 병합(윗 속성)', cross.doc, [p(['abef'], { h: 1 })]);
   eq('범위: 캐럿 시작', cross.caret, at([0], 2));
 
-  // 빈 문서의 모양은 하나다 — 전체선택 삭제가 시작 문단의 정렬·제목 속성까지 남기면 다 지운 자리가 여전히 그 서식으로 남는다.
-  // An emptied document has one shape — if select-all-delete kept the first paragraph's alignment/heading, the blank result would still carry that formatting.
   const wipeAlign = checked(
     '범위: 통째로 지우면 정렬이 안 남는다',
     deleteRange([p(['abc'], { a: 'c' })], { anchor: at([0], 0), focus: at([0], 3) }, ENV),
@@ -332,7 +302,6 @@ function checked(name: string, result: EditResult): EditResult {
   );
   eq('범위: 제목도 안 남는다', wipeAll.doc, [p([])]);
 
-  // 문단 **하나만** 비운 것은 안 건드린다 — 그 줄을 다시 쓰려는 것이라 서식이 남는 것이 맞다.
   const oneLine = checked(
     '범위: 여러 줄 중 한 줄만 비우기',
     deleteRange([p(['abc'], { a: 'c' }), p(['def'])], { anchor: at([0], 0), focus: at([0], 3) }, ENV),
@@ -360,7 +329,6 @@ function checked(name: string, result: EditResult): EditResult {
   eq('범위: 캐럿', whole.caret, at([0], 0));
 }
 {
-  // 부분 걸린 컨테이너 — 속만 비운다 (구조는 지킨다).
   const table = wrap(el('table', [el('tr', [el('td', [p(['cd'])]), el('td', [p(['ef'])])])]));
   const r = checked(
     '범위: 표 부분 — 속만',
@@ -372,9 +340,6 @@ function checked(name: string, result: EditResult): EditResult {
   ]);
   eq('범위: 캐럿 시작', r.caret, at([0], 1));
 }
-// --- 목록 앞 문단 끝 + Delete -------------------------------------------------
-// 뒤 그릇을 통째로 지우던 옛 규칙은 속 없는 물건(그림 등)의 답이라, 목록에 그대로 적용하면 항목을 든 채 통째로 사라졌다.
-// The old whole-container delete was meant for empty objects (images, rules) — applied to a list, Delete at a paragraph's end wiped the whole list, items and all.
 {
   const item = (text: string) => ({ w: 'li', ch: [p([text])] });
   const ul = (...texts: string[]) => p([{ w: 'ul', ch: texts.map(item) }]);
@@ -390,16 +355,12 @@ function checked(name: string, result: EditResult): EditResult {
   const q = deleteForward([p(['head']), quote], at([0], 4), ENV);
   eq('Delete: 인용도 같은 길 — 첫 문단만 올라온다', q.doc, [p(['headq1']), p([{ w: 'quote', ch: [p(['q2'])] }])]);
 
-  // 속이 없는 물건은 예전대로 통째 삭제다 — 끌어올릴 글이 없다.
   const rule = deleteForward([p(['head']), p([{ w: 'hr', ch: [] }])], at([0], 4), ENV);
   eq('Delete: 구분선은 먼저 선택한다', rule.doc, [p(['head']), p([{ w: 'hr', ch: [] }])]);
   eq('Delete: 구분선 선택 시작', rule.anchor, at([1], 0));
   eq('Delete: 구분선 선택 끝', rule.caret, at([1], 1));
 }
 
-// --- 범위 삭제 — 지운 뒤 두 끝이 만난다 ------------------------------------
-// 글 문단끼리는 원래 그랬다 — 목록이 걸친 범위도 반쪽으로 남기지 않고 같은 규칙으로 맞췄다.
-// Deleting a range joins the two remaining ends — always true for plain paragraphs, now also enforced when the range spans a list.
 {
   const item = (text: string) => ({ w: 'li', ch: [p([text])] });
   const ul = (...texts: string[]) => p([{ w: 'ul', ch: texts.map(item) }]);
@@ -413,18 +374,15 @@ function checked(name: string, result: EditResult): EditResult {
   const tail = deleteRange([ul('aaa'), p(['tail'])], { anchor: at([0, 0, 0, 0], 1), focus: at([1], 2) }, ENV);
   eq('범위: 항목+뒤 문단도 만난다', tail.doc, [ul('ail')]);
 
-  // 전부 잡았으면 목록이 걷힌다 — 빈 항목 껍데기를 남기지 않는다.
   const whole = deleteRange([ul('aaa', 'bbb')], { anchor: at([0, 0, 0, 0], 0), focus: at([0, 0, 1, 0], 3) }, ENV);
   eq('범위: 목록 글을 전부 잡으면 목록이 걷힌다', whole.doc, [p([])]);
 
-  // 접기 제목은 문단이 아니다 — 그 경계는 병합의 자리가 아니다.
   const box = p([{ w: 'details', ch: [{ w: 'summary', ch: ['제목'] }, p(['속'])] }]);
   const kept = deleteRange([p(['ab']), box], { anchor: at([0], 1), focus: at([1, 0, 0], 1) }, ENV);
   ok('범위: 접기 제목과는 안 합친다', JSON.stringify(kept.doc).includes('summary'));
 }
 
 {
-  // 같은 컨테이너(자유 스코프) 안 — 통삭제와 병합이 산다.
   const doc: NabiDoc = [wrap(el('quote', [p(['ab']), p(['cd']), p(['ef'])]))];
   const r = checked(
     '범위: 인용 속 문단들',
@@ -433,7 +391,6 @@ function checked(name: string, result: EditResult): EditResult {
   eq('범위: 인용 속 병합', r.doc, [wrap(el('quote', [p(['af'])]))]);
 }
 
-// --- 리스트 부품 -----------------------------------------------------------------------------
 {
   const li = (text: string): ElementNode => el('li', [p([text])]);
   const list = (items: readonly ElementNode[]): ElementNode => wrap(el('ul', items));
@@ -454,7 +411,6 @@ function checked(name: string, result: EditResult): EditResult {
   eq('리스트: 리스트가 사라진다', only.doc, [p(['x'])]);
 }
 
-// --- 마크 연산 -------------------------------------------------------------------------------
 {
   const range = { anchor: at([0], 1), focus: at([0], 3) };
   const add = checked('마크: 토글 입힘', toggleMark([p(['abcd'])], range, b([]), ENV));
@@ -497,7 +453,6 @@ function checked(name: string, result: EditResult): EditResult {
   eq('마크: 맨글로', clear.doc, [p(['ab'])]);
 }
 {
-  // 문단 속성 — 접힌 캐럿은 자기 문단, 래퍼는 정렬만, 값 검증은 cocoon 과 같은 규칙.
   const one = checked(
     '속성: 제목',
     setParagraphAttr([p(['ab'])], { anchor: at([0], 1), focus: at([0], 1) }, 'h', 2, ENV),
@@ -535,7 +490,6 @@ function checked(name: string, result: EditResult): EditResult {
   eq('속성: 두 문단 정렬', many.doc, [p(['ab'], { a: 'r' }), p(['cd'], { a: 'r' })]);
 }
 
-// --- 좌표 질서 -------------------------------------------------------------------------------
 {
   ok('순서: 래퍼 0 은 속보다 앞', comparePositions(at([1], 0), at([1, 0, 0, 0, 0], 0)) < 0);
   ok('순서: 래퍼 1 은 속보다 뒤', comparePositions(at([1], 1), at([1, 0, 0, 0, 0], 3)) > 0);
@@ -543,7 +497,6 @@ function checked(name: string, result: EditResult): EditResult {
   ok('순서: 형제', comparePositions(at([0], 5), at([1], 0)) < 0);
 }
 
-// --- document index --------------------------------------------------------------------------
 {
   const nested: NabiDoc = [
     {

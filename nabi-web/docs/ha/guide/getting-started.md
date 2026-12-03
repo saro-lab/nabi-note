@@ -5,7 +5,7 @@ description: Hanyar asali ta hada editan NABI NOTE a burauza, da adanawa da dawo
 
 # Asalin amfani
 
-Wannan takarda tana bayani ne bisa editan CSR da ke aiki a burauza. Zaɓi fuka-fukan da za a yi amfani da su, haɗa editan da allon, sannan ajiye NABI TREE JSON a sake loda shi.
+Zaɓi wings, haɗa edita da UI a burauza (CSR), sannan ka adana ko ka sake loda NABI TREE JSON.
 
 ## Shigarwa da asalin HTML
 

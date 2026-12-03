@@ -1,7 +1,3 @@
-// 편집 화면의 각주 — 번호 매기기, 본문 밖 하단 목록, 번호 클릭으로 고치기 판 열기, 붙은 지우기는 먼저 고르기.
-// Footnotes on the editing screen: numbering, the list below the body (outside contenteditable), opening the edit prompt on a number click, and selecting first on an adjacent delete.
-// 번호는 DOM 순서로 매긴다 — 화면은 트리를 그린 것이라 순서가 같고, 문단 단위 다시 그리기·조합 뒤 전체 다시 그리기처럼 change 알림 없이 DOM이 바뀌는 길도 관찰자가 잡는다.
-// Numbers follow DOM order, which matches the tree it was drawn from; an observer also catches DOM rewrites that arrive without a change event (per-paragraph redraws, full redraws after composition).
 import { sameSelection } from '../../caret/index.js';
 import { nodeAt } from '../../doc/index.js';
 import { hostOf } from '../../editor/index.js';
@@ -15,8 +11,6 @@ const NUMBER_ATTR = 'data-nabi-n';
 const PICKED_ATTR = 'data-nabi-picked';
 
 export const attachFootnotes: Attach = ({ root, nabi, doc, env, onDispose }) => {
-  // 그물의 껍데기 root — 화면이 없으면 할 일이 없다.
-  // A test-shell root; with no screen there is nothing to do.
   if (typeof root.querySelectorAll !== 'function' || !root.ownerDocument) return () => {};
   const owner = root.ownerDocument;
   let area: HTMLElement | null = null;
@@ -58,8 +52,6 @@ export const attachFootnotes: Attach = ({ root, nabi, doc, env, onDispose }) => 
     return sameSelection(nabi.getSelection(), selection) || nabi.select(selection);
   };
 
-  // 하단 목록은 본문 contenteditable의 형제다 — 그 안에 두면 커서·입력·지우기를 따로 막아야 한다. 각주가 없으면 영역째 없앤다.
-  // The list is a sibling of the body's contenteditable; inside it, caret entry, typing, and deletion would each need blocking. No footnotes, no area at all.
   const drawArea = (): void => {
     const html = renderAppendixHtml(doc(), { env, appendices: { [FN]: footnoteList } });
     if (html === '') {
@@ -79,8 +71,6 @@ export const attachFootnotes: Attach = ({ root, nabi, doc, env, onDispose }) => 
     }
   };
 
-  // 누르는 순간 각주를 통째로 고른다 — 첨부 링크와 같은 규칙이고, mouseup·click도 삼켜야 브라우저가 캐럿을 도로 놓지 않는다.
-  // Pressing selects the whole footnote at once, the attachment-link rule; mouseup and click are swallowed too, or the browser replants the caret.
   const onMouseDown = (event: MouseEvent): void => {
     took = false;
     if (event.button > 0 || event.shiftKey) return;
@@ -103,8 +93,6 @@ export const attachFootnotes: Attach = ({ root, nabi, doc, env, onDispose }) => 
     mouseStart = null;
   };
   const onSwallow = (event: MouseEvent): void => {
-    // 바깥 클릭 저장이 누른 DOM을 바꿨으면 mouseup에서 새 번호를 이어 받는다.
-    // Outside-click submission can replace the pressed DOM; resume on the new marker at mouseup.
     if (event.type === 'mouseup' && !took && mouseStart && !mouseStart.marker.isConnected) {
       const start = mouseStart;
       mouseStart = null;
@@ -121,8 +109,6 @@ export const attachFootnotes: Attach = ({ root, nabi, doc, env, onDispose }) => 
     if (event.type !== 'click') return;
     took = false;
     mouseStart = null;
-    // 고른 뒤 상황 줄이 다시 그려진 다음에 판이 열린다 — ui가 받는 자리를 걸어 두지 않았으면 고르기만 한다.
-    // The prompt opens after the context row rebuilds for the new selection; with no ui receiver bound, this only selects.
     hostOf(nabi).requestContext(FN);
   };
 
@@ -166,8 +152,6 @@ export const attachFootnotes: Attach = ({ root, nabi, doc, env, onDispose }) => 
     if (!hit || !start.marker.contains(hit)) return;
     const index = markers().indexOf(start.marker);
     if (index < 0) return;
-    // 속성 줄이 생기며 번호가 움직이므로 합성 마우스 클릭 전에 탭을 마친다.
-    // Finish the tap before synthetic mouse events can hit a marker shifted by the property row.
     event.preventDefault();
     took = false;
     if (select(index)) hostOf(nabi).requestContext(FN);

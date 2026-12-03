@@ -9,7 +9,7 @@ import WingDemo from '../../../.vitepress/ui/WingDemo.vue'
 
 # Sublinhado
 
-Sublinha o texto selecionado. Pode parecer um link, mas é apenas uma formatação de texto e não adiciona endereço nem ação de navegação.
+Sublinha a seleção. Pode parecer um link, mas não tem endereço nem navegação.
 
 <WingDemo path="/wing/inline/underline" />
 

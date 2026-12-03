@@ -9,7 +9,7 @@ import WingDemo from '../../../.vitepress/ui/WingDemo.vue'
 
 # Fett
 
-Macht den ausgewählten Text fett. Wird die Formatierung erneut auf denselben Bereich angewendet, wird sie entfernt. Die Markierung bleibt im gespeicherten Dokument mit dem Text verbunden.
+Fettet den ausgewählten Text und speichert die Formatierung mit. Erneutes Anwenden auf denselben Bereich hebt sie auf.
 
 <WingDemo path="/wing/inline/bold" />
 

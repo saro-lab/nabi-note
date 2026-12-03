@@ -1,5 +1,3 @@
-<!-- 아이콘은 글꼴이 아니라 인라인 SVG다 — 글꼴은 늦게 와 리거처 낱말이 깜박이며 줄을 튀게 한다(2026-08-19). 1em 크기라 호출부 글자 크기를 그대로 따른다. -->
-<!-- An inline SVG, not an icon font — the font arrives late and its ligature word flashes then shifts the line (2026-08-19). Sized at 1em, so it follows the caller's font size. -->
 <template>
   <svg
     class="ui-icon"
@@ -20,8 +18,6 @@ const props = withDefaults(defineProps<{ name: keyof typeof PATHS; weight?: numb
 })
 const { name, weight } = props
 
-// 16×16 틀, currentColor 획, 둥근 끝 — nabi-npm 툴바 아이콘과 같은 결이다.
-// A 16x16 grid, currentColor stroke, round caps — matching nabi-npm's toolbar icons.
 const PATHS = {
   menu: '<path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/>',
   search: '<circle cx="7" cy="7" r="4.25"/><path d="m10.2 10.2 3.05 3.05"/>',

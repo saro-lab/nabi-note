@@ -126,8 +126,6 @@ async function applied(page: Page, target: Target): Promise<void> {
   else await expect(page.locator('#tap-surface b')).toHaveText('two');
 }
 
-// 실제 iOS 선택 메뉴 대신 터치 이벤트 경로를 검증한다.
-// This verifies touch dispatch, not the native iOS selection callout.
 test.describe('iOS touch dispatch', () => {
   test.use({
     userAgent:

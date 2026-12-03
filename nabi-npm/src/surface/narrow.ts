@@ -1,6 +1,3 @@
-// 컨테이너 쿼리로 안 재는 까닭 — container-type이 fixed의 containing block을 바꿔, 그 안의 position:fixed 판이 화면이 아니라 툴바 상자 가운데에 선다. 그래서 폭은 JS로 재고 CSS는 클래스만 듣는다.
-// Not measured via container queries — container-type turns the box into a containing block for position:fixed, so a fixed panel inside it would center on the toolbar, not the viewport. Width is measured in JS instead, and CSS only reacts to a class.
-
 import { NARROW_REM } from '../style/tokens.js';
 import { HostElementLease } from '../lifecycle.js';
 
@@ -8,8 +5,6 @@ export const NARROW_CLASS = 'nabi-narrow';
 
 type Watcher = { observe(el: Element): void; disconnect(): void };
 
-// 측정 요소가 CSS 길이와 상속을 그대로 따른다. source는 body로 옮겨진 패널도 원래 편집기를 재게 한다.
-// The probe follows CSS lengths and inheritance; source keeps portaled panels tied to their original editor.
 export function watchNarrow(
   el: HTMLElement,
   source: HTMLElement = el,

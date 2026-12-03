@@ -9,7 +9,7 @@ import WingDemo from '../../../.vitepress/ui/WingDemo.vue'
 
 # Mstari wa chini
 
-Hupigia mstari maandishi yaliyochaguliwa. Huenda yakaonekana kama kiungo, lakini huu ni uumbizaji wa maandishi tu; hauongezi anwani wala kitendo cha kuelekeza mahali pengine.
+Hupigia mstari maandishi yaliyochaguliwa. Yanaweza kufanana na kiungo, lakini hayana anwani wala uelekezaji.
 
 <WingDemo path="/wing/inline/underline" />
 

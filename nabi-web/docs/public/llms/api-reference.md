@@ -1,6 +1,6 @@
 # Public API reference
 
-This is an index, not a tutorial. Import paths are public package exports; internal source paths are not.
+Import the public package subpaths below.
 
 ## Package subpaths
 

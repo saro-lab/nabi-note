@@ -1,10 +1,8 @@
 # SSR and hydration
 
-Use `nabi-note/ssr` when the process must not import browser surface or UI code.
+Use `nabi-note/ssr` for DOM-free rendering.
 
 ## SSR exports
-
-The entry exports:
 
 - `makeRegistry`, `renderStoredHtml`, `renderStoredEditorHtml`;
 - `renderToolbarHtml`, `renderViewToolsHtml`, `toolbarSlots`, `TOOLBAR_GROUPS`;

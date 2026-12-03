@@ -5,7 +5,7 @@ description: Crea un editor NABI NOTE per browser, quindi salva e ripristina i s
 
 # Utilizzo di base
 
-Questa guida tratta un editor renderizzato sul client (CSR) nel browser: scegli le wing, monta l'editor e la sua interfaccia, quindi salva e ripristina JSON NABI TREE.
+Scegli le wing, monta l’editor e la sua interfaccia nel browser (CSR), poi salva e ricarica il JSON NABI TREE.
 
 ## Installa e aggiungi il markup di base
 

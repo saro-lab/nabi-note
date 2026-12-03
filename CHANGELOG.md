@@ -1,7 +1,5 @@
 # Changelog
 
-All notable changes to this project are documented in this file.
-
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Dates use Korea Standard Time (KST).
 
@@ -9,33 +7,33 @@ Dates use Korea Standard Time (KST).
 
 ### Added
 
-- Added the Small paragraph toolbar button for sources and other compact paragraphs. In both the editor and published content, small paragraphs use the same default sans-serif typeface as tables, with reduced font size, line height, and spacing between consecutive items.
+- Added a Small paragraph button for compact text such as sources. In the editor and published content, small paragraphs use the table sans-serif font with smaller text, shorter lines, and tighter spacing between consecutive items.
 
 ## [1.6.2] - 2026-11-04
 
 ### Added
 
-- On mobile, a blank area appears below a table, details block, image, or other block object at the end of the document. Tap it to create an empty paragraph and start typing. Until then, the saved document has no extra paragraph.
+- On mobile, tap below a final table, details block, image, or other block object to create an empty paragraph and start typing. The saved document gains a paragraph only on tap.
 
 ### Changed
 
-- When leaving a block object such as a table, float, details block, or image, Up moves to the end of the preceding paragraph and Down to the start of the following paragraph. At a document edge or between two objects, the editor creates one empty paragraph on that side. The caret exits nested objects one level at a time. When an exit creates a paragraph, one undo restores the previous state.
+- Up exits a table, float, details, image, or other block to the previous paragraph end. Down exits to the next paragraph start. The editor creates an empty paragraph if needed, exits one nesting level at a time, and undoes exits that create paragraphs in one step.
 
 ### Fixed
 
-- Typing with the caret at either edge of an object, or with one object selected, places text in the paragraph on the focus side. Fixed an issue where Korean text typed after a table appeared on screen without being saved, and Backspace could delete the table or its cell content.
-- Fixed Down failing to leave the last row of a table or the last line of open details when the line ends with a footnote. The caret moves to the start of the following text paragraph, creating one if needed.
-- Fixed Enter and Shift+Enter deleting a clicked divider. When a single object such as a divider, image, or table is selected, either key opens an empty paragraph on the focus side of the selection.
-- Inserting a divider in the middle of a sentence now splits the paragraph at the caret and keeps the formatting on both sides. This also works within a table cell or the body of a details block.
-- Fixed images, dividers, and tables disappearing from pasted HTML or imported HTML and JSON when enclosed in bold, links, or other text formatting. Each object gets its own paragraph in the original position, and the surrounding text keeps its formatting.
+- Typing at either object edge or with one object selected inserts text in the paragraph on the selection focus side. Fixed unsaved Korean input after a table and Backspace deleting the table or cell content.
+- Down exits the last table row or last open details line even if it ends with a footnote. It goes to the next paragraph start, creating a paragraph if needed.
+- Enter or Shift+Enter on a single selected divider, image, or table opens an empty paragraph on the selection focus side. This fixes accidental divider deletion.
+- Inserting a divider splits only the current paragraph at the caret, retaining formatting on both sides, including in table cells or details bodies.
+- HTML paste and HTML/JSON import preserve images, dividers, and tables inside formatting such as bold or links. Objects get their own paragraphs in place and surrounding text keeps its formatting.
 
 ## [1.6.1] - 2026-10-31
 
 ### Fixed
 
-- Headings (H1-H6), tables, code blocks, and dividers now continue beside floats instead of clearing them. Wide tables and code scroll within their own blocks. Narrow-screen and print stacking, and separate comparison rows, remain unchanged.
-- Fixed copying or cutting an exactly selected object, such as an image inside a float or table cell, including its enclosing containers. Only the selected object and its formatting are copied; whole-table, whole-container, and cell-range selections retain their behavior.
-- Fixed moving an object into an empty table cell leaving its default empty paragraph behind. A cell containing only one empty paragraph replaces that placeholder and keeps its background, spans, and header status. User-entered spaces, line breaks, and empty paragraphs alongside other content are preserved, and the move supports one-step undo.
+- Headings (H1-H6), tables, code blocks, and dividers flow beside floats. Wide tables and code scroll within their blocks. Narrow screens and print still stack, and diff rows stay separate.
+- Copying or cutting one selected object, such as an image in a float or cell, copies only its content and formatting. Whole-table, whole-container, and cell-range copying still works.
+- Moving an object into a cell replaces its sole empty paragraph. Cell background, spans, header status, user-entered whitespace and line breaks, and empty paragraphs beside other content are preserved. The move is one undo step.
 
 ## [1.6.0] - 2026-10-31
 

@@ -9,7 +9,7 @@ import WingDemo from '../../../.vitepress/ui/WingDemo.vue'
 
 # Gras
 
-Met le texte sélectionné en gras. L'appliquer à nouveau sur la même plage supprime le formatage. La marque reste associée au texte dans les documents sauvegardés.
+Met la sélection en gras et conserve ce format à l’enregistrement. Réappliquez-le à la même plage pour le retirer.
 
 <WingDemo path="/wing/inline/bold" />
 

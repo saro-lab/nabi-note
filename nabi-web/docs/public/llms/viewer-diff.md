@@ -1,8 +1,8 @@
 # Viewer and diff
 
-The 1.6.0 contract includes click merge and the standalone comparison guide in every documentation locale. Its demo messages and sample documents follow the page language.
+Since 1.6.0, every documentation locale has a standalone comparison guide with click merge and localized demo messages and samples.
 
-These features live in separate package entry points so a published page does not pay for the editor.
+Viewer and diff have separate entry points for use outside the editor.
 
 ## Published-page viewer
 

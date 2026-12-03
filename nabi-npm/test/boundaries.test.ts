@@ -1,5 +1,3 @@
-// 층 계약을 사람이 아니라 기계로 지킨다 — src를 정적으로 훑어 import 방향·DOM 어휘·최상위 상태를 검사한다.
-// Enforces layer contracts by machine, not review — statically scans src for import direction, DOM vocabulary, and top-level state.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,8 +5,6 @@ import { done, ok } from './net.js';
 
 const SRC = fileURLToPath(new URL('../src', import.meta.url));
 
-// 아래가 위를 모르는 순서다 — code·style은 서로 다른 두 상위 층에서 함께 쓰이기 때문에 맨 아래에 고정했다.
-// Lower layers stay unaware of upper ones — code and style sit lowest since two unrelated upper layers each depend on them.
 const ORDER = [
   'style',
   'locale',
@@ -26,16 +22,10 @@ const ORDER = [
   'viewer',
 ];
 
-// 예외 천장 없음 — html은 schema만 딛으면 되고, 과잉 허용이던 옛 wing 천장은 걷었다.
-// No exception ceilings — html only needs schema below it; the old, overly permissive wing ceiling was removed.
 const CEILING: Record<string, string> = {};
 
-// 모듈 최상위 가변 상태를 금지하는 층 — 상태는 editor·caret 인스턴스 안에만 산다.
-// Layers barred from top-level mutable state — state lives only inside editor/caret instances.
 const NO_TOP_LEVEL_STATE = ['schema', 'doc', 'caret', 'editor', 'wing', 'wings'];
 
-// DOM 어휘는 surface 위쪽 층만 쓴다 — html/parse.ts만 예외로, 넘겨받은 el.ownerDocument로 돈다.
-// DOM vocabulary is confined to surface and above — html/parse.ts is the sole exception, working via the element it's given (el.ownerDocument), never globals.
 const DOM_LAYERS = ['surface', 'ui', 'viewer'];
 const DOM_EXEMPT = 'html/parse.ts';
 
@@ -50,9 +40,6 @@ const wingOf = (rel: string): string => {
 };
 const lineAt = (source: string, index: number): number => source.slice(0, index).split('\n').length;
 
-// --- 소스 훑기 -----------------------------------------------------------------------------
-// 주석만 지운 code와 문자열·정규식까지 지운 bare, 두 벌을 낸다 — "document" 같은 문자열이 DOM 사용으로 오인되지 않게.
-// Produces two scrubbed variants: code (comments stripped) and bare (strings/regex stripped too) so literal text isn't mistaken for DOM usage.
 function scan(source: string): { code: string; bare: string } {
   const code: string[] = [];
   const bare: string[] = [];
@@ -69,8 +56,6 @@ function scan(source: string): { code: string; bare: string } {
     code.push(ch);
     bare.push(ch === '\n' ? '\n' : ' ');
   };
-  // 정규식 시작인지 나눗셈인지 — 직전 의미 있는 글자로 가른다(값이 끝난 자리면 나눗셈).
-  // Regex literal vs division — decided by the last meaningful character (a completed value means division).
   const startsRegex = (prev: string): boolean => prev === '' || !/[\w$)\]]/.test(prev);
 
   const modes: string[] = ['code'];
@@ -125,8 +110,6 @@ function scan(source: string): { code: string; bare: string } {
         continue;
       }
       if (ch === '}' && modes.length > 1 && braces[braces.length - 1] === 0) {
-        // 템플릿 `${ }`를 닫는 자리 — 바깥 템플릿 모드로 되돌아간다.
-        // Closes a template `${ }` — returns to the enclosing template mode.
         keep(ch);
         modes.pop();
         braces.pop();
@@ -142,7 +125,6 @@ function scan(source: string): { code: string; bare: string } {
       continue;
     }
 
-    // 문자열·템플릿 안
     if (ch === '\\') {
       text(source[i++]!);
       if (i < source.length) text(source[i++]!);
@@ -170,8 +152,6 @@ function scan(source: string): { code: string; bare: string } {
   return { code: code.join(''), bare: bare.join('') };
 }
 
-// 정적 import, 동적 import(), 부작용 import 세 형태 모두에서 경로를 뽑는다.
-// Extracts specifiers from all three import forms — static, dynamic import(), and side-effect only.
 function specifiers(code: string): { spec: string; index: number }[] {
   const found: { spec: string; index: number }[] = [];
   const patterns = [
@@ -210,7 +190,6 @@ const sources = files.map((rel) => {
   return { rel, layer: layerOf(rel), wing: wingOf(rel), ...scan(raw) };
 });
 
-// --- 규칙 ----------------------------------------------------------------------------------
 const wingsToUi: string[] = [];
 const siblingWing: string[] = [];
 const wrongWay: string[] = [];

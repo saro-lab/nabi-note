@@ -9,7 +9,7 @@ import WingDemo from '../../../.vitepress/ui/WingDemo.vue'
 
 # Garis bawah
 
-Menggarisbawahi teks terpilih. Teks mungkin terlihat seperti tautan, tetapi ini hanya format teks dan tidak menambahkan alamat atau tindakan navigasi.
+Garisbawahi teks terpilih. Tampilannya bisa seperti tautan, tanpa alamat atau navigasi.
 
 <WingDemo path="/wing/inline/underline" />
 

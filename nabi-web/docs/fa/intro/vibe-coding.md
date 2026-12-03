@@ -5,7 +5,7 @@ description: با تکیه بر API عمومی کنونی و مرزهای مست
 
 # کدنویسی وایب با AI
 
-NABI NOTE برای ابزارهای AI و خودکارسازی، [`llms.txt`](/llms.txt) را فراهم می‌کند. به‌جای آن‌که از عامل بخواهید کل کتابخانه را حدس بزند، از آن فهرست آغاز کنید و بگذارید فقط سندهای لازم برای کار را بخواند.
+برای ابزارهای هوش مصنوعی و خودکارسازی، از [`llms.txt`](/llms.txt) آغاز کنید و فقط سندهای لازم برای کار را بخوانید.
 
 ## prompt آغازین
 
@@ -27,8 +27,6 @@ After implementation, run type checking and a build, then report changed files a
 اگر عامل نمی‌تواند URLها را باز کند، `llms.txt` و سندهای پیوندشدهٔ مرتبط را در گفتگو بگنجانید.
 
 ## فقط به چیزهای لازم ارجاع دهید
-
-`llms.txt` یک فهرست فشرده است. دادن تنها صفحه‌های مرتبط به عامل معمولاً سودمندتر از فرستادن یک‌جای همهٔ سندها است.
 
 - پیکربندی npm: [`quickstart-npm.md`](https://nabi.saro.me/llms/quickstart-npm.md)
 - پیکربندی CDN: [`quickstart-cdn.md`](https://nabi.saro.me/llms/quickstart-cdn.md)

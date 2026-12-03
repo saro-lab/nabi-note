@@ -1,6 +1,3 @@
-// 만들어진 파일이다 — 손으로 고치지 않는다.
-// wing 칩의 이름 한 벌이다(언어마다). 데모가 코어를 기다리지 않고 칩 줄을 그리려고
-// `npm run build:trees` 가 패키지 사전에서 뽑아 굳힌다.
 export interface Chip {
   readonly id: string
   readonly label: string

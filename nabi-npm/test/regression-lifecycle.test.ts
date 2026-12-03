@@ -1,5 +1,3 @@
-// 0.9 수명 회귀망 - 취소, unmount, 늦은 Promise, document 전역 자원의 소유권을 고정한다.
-// 0.9 lifecycle regression net — pins down ownership of cancellation, unmount, late promises, and document-global resources.
 import { JSDOM } from 'jsdom';
 import { writeNabiFile, type FileStore } from '../src/io/index.js';
 import { createNabiWith, makeRegistry, simpleMark } from '../src/wing/index.js';
@@ -666,8 +664,6 @@ function deferred<T>(): { promise: Promise<T>; resolve: (value: T) => void } {
   root.style.setProperty('--nabi-keyboard-top', '17px');
   root.style.setProperty('--nabi-keyboard-bottom', '19px');
   root.style.setProperty('--nabi-bar-height', '23px');
-  // jsdom의 지연 초기화 리스너를 편집기 리스너와 따로 센다.
-  // Initialize jsdom's lazy selector listeners before counting editor listeners.
   surface.focus();
   view.getComputedStyle(root);
   let adds = 0;

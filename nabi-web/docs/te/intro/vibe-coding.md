@@ -5,7 +5,7 @@ description: కోడింగ్ ఏజెంట్లు ప్రస్త�
 
 # AI వైబ్ కోడింగ్
 
-NABI NOTE AI, ఆటోమేషన్ సాధనాల కోసం [`llms.txt`](/llms.txt)ను అందిస్తుంది. ఏజెంట్‌తో మొత్తం లైబ్రరీని ఊహింపజేయకుండా, ఆ సూచికతో మొదలుపెట్టి పనికి అవసరమైన పత్రాలనే చదివించండి.
+AI, ఆటోమేషన్ సాధనాల కోసం [`llms.txt`](/llms.txt)తో మొదలుపెట్టి, పనికి అవసరమైన పత్రాలనే చదవండి.
 
 ## ప్రారంభ ప్రాంప్ట్
 
@@ -27,8 +27,6 @@ After implementation, run type checking and a build, then report changed files a
 ఏజెంట్ URLలను తెరవలేకపోతే, సంభాషణలో `llms.txt`, సంబంధిత లింక్ చేసిన పత్రాలను చేర్చండి.
 
 ## అవసరమైన వాటికే దారి చూపండి
-
-`llms.txt` సంక్షిప్త సూచిక. ప్రతి పత్రాన్ని ఒకేసారి పంపడం కంటే, ఏజెంట్‌కు సంబంధిత పేజీలను మాత్రమే ఇవ్వడం సాధారణంగా ఉపయోగకరం.
 
 - npm అసెంబ్లీ: [`quickstart-npm.md`](https://nabi.saro.me/llms/quickstart-npm.md)
 - CDN అమరిక: [`quickstart-cdn.md`](https://nabi.saro.me/llms/quickstart-cdn.md)

@@ -1,5 +1,3 @@
-// schema 그물 — 왕복 멱등·래퍼 불변식·빈 문단 보존·_id 결정성·attrs 정책·런 뷰.
-// Schema test net for roundtrip idempotence, wrapper invariants, empty-paragraph preservation, _id determinism, attrs policy, and run views.
 import { cocoon } from '../src/schema/cocoon.js';
 import { isWrapper, makeEnv } from '../src/schema/env.js';
 import { $fromJson, $parseJson, $toJson } from '../src/schema/json.js';
@@ -7,8 +5,6 @@ import { lengthOf, marksBefore, runsOf } from '../src/schema/runs.js';
 import { isElement, type ElementNode, type NabiNode } from '../src/schema/types.js';
 import { done, eq, ok } from './net.js';
 
-// wing 선언에서 짓는 환경을 여기서는 확정된 기본 갈래로 손수 짓는다.
-// The env normally built from wing declarations is hand-built here from a fixed default set.
 const ENV = makeEnv({
   voids: ['hr', 'img', 'youtube'],
   lumps: ['hr', 'img', 'youtube', 'table', 'ul', 'ol', 'tl', 'quote', 'details', 'code'],
@@ -17,8 +13,6 @@ const ENV = makeEnv({
   boolAttrs: ['dc', 'o', 'ck'],
 });
 
-// EX — 확정 스키마의 정본 문서 전체 예시다.
-// EX is the canonical full example document for the finalized schema.
 const EX = [
   { w: 'p', a: { h: 1 }, ch: ['제목글'] },
   {
@@ -80,8 +74,6 @@ const EX = [
   { w: 'p', ch: [{ w: 'code', a: { lang: 'ts' }, ch: ['const x = 1', { w: 'br', ch: [] }, 'const y = 2'] }] },
 ];
 
-// --- 왕복 멱등 -----------------------------------------------------------------------------
-
 const doc = $fromJson(EX, ENV);
 ok('전체 예시를 받는다', doc !== null);
 if (doc === null) {
@@ -94,8 +86,6 @@ eq('왕복이 예시를 그대로 돌려준다', json1, EX);
 const doc2 = $fromJson(json1, ENV);
 eq('f(f(x)) = f(x) — 두 번 돌려도 같다', doc2 === null ? null : $toJson(doc2), json1);
 ok('사용자 JSON 에 _ 필드가 없다', !JSON.stringify(json1).includes('"_'));
-
-// --- _id — 결정성·유일성·안정성 ------------------------------------------------------------
 
 const ids = (nodes: readonly NabiNode[]): string[] => {
   const out: string[] = [];
@@ -134,8 +124,6 @@ ok(
 );
 const unsafe = cocoon([{ w: 'p', ch: [], _id: '"><script>' }], ENV);
 ok('위험한 글자의 _id 는 다시 짓는다', unsafe[0]?._id === 'n0');
-
-// --- 래퍼 불변식 ----------------------------------------------------------------------------
 
 const bare = $fromJson([{ w: 'img', a: { src: '/x.png' }, ch: [] }], ENV) ?? [];
 eq('맨몸 물건은 래퍼문단을 입는다', $toJson(bare), [{ w: 'p', ch: [{ w: 'img', a: { src: '/x.png' }, ch: [] }] }]);
@@ -212,8 +200,6 @@ eq('인라인만 받는 홀더 안에서는 물건을 밖으로 옮기지 않는
   { w: 'p', ch: [{ w: 'code', ch: [{ w: 'b', ch: ['코드'] }] }] },
 ]);
 
-// --- 빈 문단·문단 규칙 ----------------------------------------------------------------------
-
 const blanks =
   $fromJson(
     [
@@ -234,8 +220,6 @@ eq('떠도는 글자·마크는 문단으로 모인다 (이웃 글자는 잇는�
 
 const nested = $fromJson([{ w: 'p', ch: ['a', { w: 'p', ch: ['b'] }] }], ENV) ?? [];
 eq('문단 속 문단은 껍데기를 벗는다', $toJson(nested), [{ w: 'p', ch: ['ab'] }]);
-
-// --- attrs 정책 -----------------------------------------------------------------------------
 
 const pAttrs =
   $fromJson([{ w: 'p', a: { h: 3, a: 'c', dc: 1, tf: 'serif', fs: 'lg', x: 'y' }, ch: ['글'] }], ENV) ?? [];
@@ -280,8 +264,6 @@ const junk = $fromJson(
 );
 eq('모르는 여벌 키와 _ 키는 벗긴다', junk === null ? null : $toJson(junk), [{ w: 'p', ch: [] }]);
 
-// --- 블록 자리 정리 ------------------------------------------------------------------------
-
 const voidKids = $fromJson([{ w: 'img', a: { src: '/x.png' }, ch: ['잘못 든 글'] }], ENV) ?? [];
 eq('단말의 속은 강제로 빈다', $toJson(voidKids), [{ w: 'p', ch: [{ w: 'img', a: { src: '/x.png' }, ch: [] }] }]);
 
@@ -295,8 +277,6 @@ eq('칸 속 떠도는 글도 문단을 입는다', $toJson([tdNode] as unknown a
   { w: 'td', ch: [{ w: 'p', ch: ['칸 글'] }] },
 ]);
 
-// --- repair 위임 ----------------------------------------------------------------------------
-
 const repaired = cocoon(
   [{ w: 'table', ch: [] }],
   makeEnv({
@@ -308,8 +288,6 @@ const repaired = cocoon(
 const tableNode = (repaired[0] as ElementNode).ch[0] as ElementNode;
 ok('타입별 복구는 repair 훅에 위임된다', tableNode.a?.['fixed'] === '1');
 
-// --- 거절 (나비트리가 아니면 null) ----------------------------------------------------------
-
 ok('루트가 배열이 아니면 거절', $fromJson({ w: 'root', ch: [] }, ENV) === null);
 ok('w 없는 엘리먼트는 거절', $fromJson([{ ch: [] }], ENV) === null);
 ok('w 가 문자열이 아니면 거절', $fromJson([{ w: 1, ch: [] }], ENV) === null);
@@ -317,8 +295,6 @@ ok('ch 가 배열이 아니면 거절', $fromJson([{ w: 'p', ch: 'x' }], ENV) ==
 ok('attr 값이 객체면 거절', $fromJson([{ w: 'p', a: { k: {} }, ch: [] }], ENV) === null);
 ok('깨진 JSON 글자열은 거절', $parseJson('{no', ENV) === null);
 ok('ch 를 뺀 말단은 받는다', $fromJson([{ w: 'p', ch: [{ w: 'img', a: { src: '/x.png' } }] }], ENV) !== null);
-
-// --- 런 뷰 ----------------------------------------------------------------------------------
 
 const runsDoc = $fromJson([{ w: 'p', ch: ['12', { w: 'b', ch: ['34', { w: 'br', ch: [] }, '5'] }, '6'] }], ENV) ?? [];
 const runsP = runsDoc[0] as ElementNode;

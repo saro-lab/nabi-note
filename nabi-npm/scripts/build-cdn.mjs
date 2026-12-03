@@ -1,5 +1,3 @@
-// CDN 배포 한 벌을 `cdn/dist/`에 모은다 — 빌드 산출물에 손으로 쓴 예문(index.html·cdn.css)과 생성된 시작 문서(sample.js)를 더해, 상대 경로만으로 서버 없이도(file://) 선다.
-// Assembles the CDN release into `cdn/dist/` — build output plus hand-written samples (index.html, cdn.css) and a generated sample doc (sample.js), all relative paths so it works even opened as a local file (file://).
 import { cpSync, copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -7,8 +5,6 @@ import { dirname, join } from 'node:path';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'cdn', 'dist');
 
-// 시작 문서 → 전역 하나. `cdn/index.html` 은 모듈을 안 쓰므로 import 로 못 받는다.
-// Sample doc becomes one global — `cdn/index.html` uses no modules, so it can't receive it via import.
 export function sampleScript(sample) {
   return [
     '// 생성물 — `demo/sample.ts` 에서 나왔다. 손으로 고치지 마라 (scripts/build-cdn.mjs).',
@@ -27,8 +23,6 @@ function need(path, what) {
 }
 
 async function main() {
-  // 시작 문서는 타입스크립트 파일에 산다 — tsx 로 불러온다(그물이 쓰는 그 러너다).
-  // The sample doc lives in a TypeScript file — loaded via tsx, the same runner the test nets use.
   const { SAMPLE } = await import('../demo/sample.ts');
 
   rmSync(out, { recursive: true, force: true });
@@ -53,8 +47,6 @@ async function main() {
   );
 }
 
-// 그물이 순수부(`sampleScript`)만 가져다 쓸 수 있게, 직접 돌 때만 모은다.
-// Only assembles when run directly, so test nets can import just the pure part (`sampleScript`).
 if (process.argv[1] && process.argv[1].endsWith('build-cdn.mjs')) {
   main().catch((error) => {
     console.error(error.message);

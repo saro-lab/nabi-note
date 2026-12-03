@@ -1,6 +1,6 @@
 # Built-in wings
 
-The official catalog lists wings in a stable order. `defaultWings` and `wings().all()` contain all of them.
+`defaultWings` and `wings().all()` list the official wings in stable order.
 
 ## Marks
 

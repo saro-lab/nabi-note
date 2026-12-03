@@ -12,8 +12,6 @@ import {
 } from './position.js';
 import { fromRuns, holderRuns, sliceRuns, stepAfter, stepBefore, withChildren } from './runs-edit.js';
 
-// 부모 자식 목록의 [index, index+count)를 replacement로 갈아 끼운다.
-// Swaps [index, index+count) in the parent's children for replacement.
 function spliceSiblings(
   doc: NabiDoc,
   parentPath: readonly number[],
@@ -106,8 +104,6 @@ function joinFromVessel(
   const filled = withChildren(cur, fromRuns([...holderRuns(cur, terminal), ...holderRuns(source, terminal)]));
   let out = replaceAt(doc, [...parentPath, index], [filled]);
 
-  // 글을 내준 글자리를 걷고, 그로 인해 빈 껍데기가 생기면 항목째·목록째·래퍼문단째 따라 걷는다.
-  // Removes the holder that gave up its text, then keeps walking up through any husk it leaves — item, then list, then wrapper.
   let cut: readonly number[] = inner;
   for (;;) {
     const ownerPath = cut.slice(0, -1);
@@ -116,12 +112,10 @@ function joinFromVessel(
     const at = cut[cut.length - 1] as number;
     const kept = [...owner.ch.slice(0, at), ...owner.ch.slice(at + 1)];
     if (kept.length === 0 && ownerPath.length > 0) {
-      cut = ownerPath; // 껍데기가 비었다 — 한 겹 위를 걷는다
+      cut = ownerPath;
       continue;
     }
     if (kept.length === 0) {
-      // 그릇이 통째로 비었다 — 래퍼문단째 걷는다.
-      // The container is now fully empty — remove the whole wrapper.
       out = spliceSiblings(out, parentPath, index + 1, 1, []);
       return { doc: out, caret: { path: [...parentPath, index], offset: junction } };
     }
@@ -132,8 +126,6 @@ function joinFromVessel(
   return { doc: out, caret: { path: [...parentPath, index], offset: junction } };
 }
 
-// 문단을 앞 그릇의 마지막 글자리에 잇고, 뒤따르는 같은 갈래의 그릇도 함께 이어 붙인다 — 아니면 둘로 남아 번호가 1부터 다시 시작한다.
-// Joins the paragraph to the preceding container's last holder, then fuses a following container of the same kind too — otherwise it'd stay split and numbering would restart at 1.
 function joinIntoVessel(
   doc: NabiDoc,
   parentPath: readonly number[],
@@ -163,8 +155,6 @@ function joinIntoVessel(
   const junction = holderLength(target, env);
   const filled = withChildren(target, fromRuns([...holderRuns(target, terminal), ...holderRuns(cur, terminal)]));
 
-  // 래퍼문단째 갈아 끼우므로 바깥 구조는 안 흔들린다.
-  // Swapped in via the whole wrapper, so the outer structure never shifts.
   const wrapperPath = [...parentPath, index - 1];
   let next = replaceAt(doc, [...wrapperPath, ...inner], [filled]);
 
@@ -174,7 +164,7 @@ function joinIntoVessel(
     const head = nodeAt(next, [...wrapperPath, 0]);
     if (head) {
       next = replaceAt(next, [...wrapperPath, 0], [withChildren(head, [...head.ch, ...follower.ch])]);
-      next = spliceSiblings(next, parentPath, index, 2, []); // 문단과 뒤 그릇을 함께 걷는다
+      next = spliceSiblings(next, parentPath, index, 2, []);
       return { doc: next, caret: { path: [...wrapperPath, ...inner], offset: junction } };
     }
   }
@@ -225,8 +215,6 @@ function removeEmptyAtBlock(
   return selectBlock(next, blockPath);
 }
 
-// [at-step, at)이면 백스페이스, [at, at+step)이면 Delete.
-// [at-step, at) for Backspace, [at, at+step) for Delete.
 function removeSlot(
   doc: NabiDoc,
   path: readonly number[],
@@ -280,8 +268,6 @@ export function deleteBackward(doc: NabiDoc, pos: Position, env: EditEnv): EditR
     }
     return mergeParagraphs(doc, parentPath, index - 1, prev, holder, env);
   }
-  // 앞이 문단이 아닌 홀더(접기 제목 등)면 경계는 병합의 자리가 아니다.
-  // A non-paragraph holder (a details title, say) before it means this boundary never merges.
   return unchanged(doc, pos);
 }
 
@@ -343,7 +329,6 @@ function actOnNeighbour(
   if (!isHolder(neighbour, env)) return unchanged(doc, pos);
   const length = holderLength(neighbour, env);
 
-  // 빈 이웃 — 그 빈 문단이 사라진다 (유도 케이스, 그물로 고정).
   if (length === 0) {
     const next = spliceSiblings(doc, parentPath, at, 1, []);
     const shifted = dir === -1 ? index - 1 : index;

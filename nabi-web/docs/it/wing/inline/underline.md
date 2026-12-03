@@ -9,7 +9,7 @@ import WingDemo from '../../../.vitepress/ui/WingDemo.vue'
 
 # Sottolineato
 
-Sottolinea il testo selezionato. Può sembrare un collegamento, ma è solo un formato del testo e non aggiunge un indirizzo né un’azione di navigazione.
+Sottolinea la selezione. Può sembrare un collegamento, ma senza indirizzo né navigazione.
 
 <WingDemo path="/wing/inline/underline" />
 

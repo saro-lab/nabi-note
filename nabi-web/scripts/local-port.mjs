@@ -21,8 +21,6 @@ export async function findAvailablePort(startPort, { host, strictPort = false } 
   }
   if (startPort === 0) return 0;
 
-  // macOS에서는 전체 주소와 루프백이 같은 포트에 함께 연결될 수 있어 둘 다 검사한다.
-  // macOS can bind wildcard and loopback addresses to the same port, so check both.
   const hosts = new Set(['127.0.0.1', '::1', '0.0.0.0', '::']);
   if (typeof host === 'string') hosts.add(host);
 

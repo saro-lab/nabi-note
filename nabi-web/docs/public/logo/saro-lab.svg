@@ -1,8 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="512" height="512">
   <title>SARO Lab</title>
-  <!-- 크기가 다른 반짝임 셋. 오목한 변이라 축소에도 형태가 남고, 셋의 크기 차이가
-       리듬을 만든다. 투명 배경 — 파비콘(SVG)과 헤더 로고가 이 파일을 쓴다.
-       파비콘은 시스템 테마를 따라가야 해서 잉크를 미디어 쿼리로 뒤집는다. -->
   <style>
     .s1 { fill: #5b46b8; }
     .s2 { fill: #7c68d8; }

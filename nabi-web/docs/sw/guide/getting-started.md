@@ -5,7 +5,7 @@ description: Unda kihariri cha NABI NOTE kinachofanya kazi kwenye kivinjari, kis
 
 # Matumizi ya msingi
 
-Mwongozo huu unaeleza kihariri cha client-side rendered (CSR) kwenye kivinjari: chagua wings, mount kihariri na UI yake, halafu hifadhi na urejeshe NABI TREE JSON.
+Chagua wing, unganisha kihariri na kiolesura kwenye kivinjari (CSR), kisha hifadhi na upakie tena JSON ya NABI TREE.
 
 ## Sakinisha na uongeze markup ya msingi
 

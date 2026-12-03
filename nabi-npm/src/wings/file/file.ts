@@ -1,8 +1,3 @@
-// 열기·저장 — `.nabi` 파일을 문서 하나와 통째로 주고받는 도구 wing 둘. 여기엔 모양과 커맨드 선언뿐이다.
-// Save/open — two tool wings trading a whole document with a `.nabi` file; this file only declares shape and commands.
-//
-// 내려받기·대화상자는 DOM이 필요해 wings 경계 밖(surface의 `mountFile`)이 든다 — 기본 구현은 아무 일도 안 한다.
-// Downloads/dialogs need the DOM, outside the wings boundary — `mountFile` (surface) overrides these no-op defaults.
 import type { Command } from '../../editor/index.js';
 import type { Wing } from '../../wing/index.js';
 import type { LocaleText } from '../../locale/index.js';
@@ -43,12 +38,8 @@ const OPEN_NAME: LocaleText = {
 const SAVE_ICON = 'file-save';
 const OPEN_ICON = 'file-open';
 
-// `.nabi` 원형은 io 층으로 내려갔다 — 내장 필터(nabi/html/md)가 한 자리에 모여야 형식 순서가 한 곳에서 정해진다.
-// The `.nabi` format itself lives in the io layer, so all built-in filters (nabi/html/md) share one ordering source.
 export * from '../../io/file.js';
 
-// DOM 없는 자리의 기본 — mountFile이 인스턴스 소유 구현으로 덮는다.
-// A DOM-free default; `mountFile` overrides it with the real, instance-owned implementation.
 const inert: Command = () => null;
 
 export const saveFileWing: Wing = {
@@ -57,13 +48,9 @@ export const saveFileWing: Wing = {
   commands: { saveFile: inert },
   button: {
     group: 'file',
-    // 이 wing을 등록한 편집기에만 있는 키다 — 안 든 편집기에서는 단추도 키도 없어 브라우저의 저장이 그대로 뜬다.
-    // Only editors registering this wing get the key; without it, no button means the key falls through to the browser's own save.
     accelerator: 'mod+s',
     icon: SAVE_ICON,
     label: SAVE_NAME,
-    // 가속키는 이제 단추를 그냥 누른다(형식이 여럿이 된 뒤 "지금 그대로 저장"이 뜻을 잃었다) — 판이 실제로 열릴 때만 키를 삼킨다.
-    // The accelerator just clicks the button now (multiple formats made "save as-is" meaningless) — it only swallows the key when a panel is actually mounted.
     action: { kind: 'host' },
   },
 };

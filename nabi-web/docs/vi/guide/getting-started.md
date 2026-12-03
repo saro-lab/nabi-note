@@ -5,7 +5,7 @@ description: Tạo trình soạn thảo NABI NOTE trên trình duyệt, sau đó
 
 # Cách dùng cơ bản
 
-Hướng dẫn này trình bày một trình soạn thảo kết xuất phía máy khách (CSR) trên trình duyệt: chọn wing, gắn trình soạn thảo cùng giao diện, rồi lưu và khôi phục NABI TREE JSON.
+Chọn wing, gắn trình soạn thảo và giao diện trong trình duyệt (CSR), rồi lưu và nạp lại JSON NABI TREE.
 
 ## Cài đặt và thêm markup cơ bản
 

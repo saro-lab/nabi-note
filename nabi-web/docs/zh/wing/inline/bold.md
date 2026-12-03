@@ -9,7 +9,7 @@ import WingDemo from '../../../.vitepress/ui/WingDemo.vue'
 
 # 加粗
 
-将选中的文字设为粗体。对同一范围再次应用会移除该格式。保存文档时，这个 mark 会和文字一起保留。
+将选中文字加粗并保存该格式。对同一范围再次应用即可取消加粗。
 
 <WingDemo path="/wing/inline/bold" />
 

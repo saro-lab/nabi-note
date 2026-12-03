@@ -1,5 +1,3 @@
-// 판 하나를 두 곳에 맞춘다 — package.json이 정본이고, 코어가 못 읽는 package.json 대신 소스에 글자로 박힌 `NABI_VERSION`(.nabi 파일에 저장되는 값)을 이 스크립트가 따라가게 한다.
-// Syncs one version into two places — package.json is the source of truth, and since the core can't read it, this keeps the hand-written `NABI_VERSION` in source (the value stored in .nabi files) in step with it.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';

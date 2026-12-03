@@ -1,5 +1,3 @@
-// wings 층의 문 — 기본 wing 전부, 그 묶음(defaultWings), 고르기 빌더(wings)가 여기서 나간다.
-// The wings layer's door — every built-in wing, their bundle (defaultWings), and the picker builder (wings) all export from here.
 import type { Wing } from '../wing/index.js';
 import { $catalogWings } from './builder.js';
 import { completeLocaleTree } from '../locale/complete.js';
@@ -45,8 +43,6 @@ export * from './extra.js';
 export { wingNames, wings } from './builder.js';
 export type { WingName, WingUseOptions, WingsBuilder } from './builder.js';
 
-// 기본 묶음 전체 — `createNabiWith(defaultWings)` 하나로 에디터가 선다. 원본은 builder.ts의 CATALOG 한 자리뿐이다.
-// The full default bundle — `createNabiWith(defaultWings)` alone stands up an editor; its only source is builder.ts's CATALOG.
 export const defaultWings: readonly Wing[] = $catalogWings;
 completeLocaleTree(DICTIONARY);
 completeLocaleTree(defaultWings);

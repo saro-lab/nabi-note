@@ -1,5 +1,3 @@
-// 값 마크(hl·tc·fs·tf)와 단순 마크(b·i·u·s·sub·sup)가 한 모양을 쓴다 — 길이가 안 바뀌므로 범위는 그대로 돌아간다.
-// Value marks (hl/tc/fs/tf) and simple marks (b/i/u/s/sub/sup) share one shape; length never changes, so the range comes back as-is.
 import {
   P,
   isWrapper,
@@ -31,8 +29,6 @@ interface Covered {
   readonly to: number;
 }
 
-// 래퍼문단은 글이 없어 마크의 자리가 아니므로 건너뛴다.
-// Wrapper paragraphs hold no text, so they're not a place for marks and get skipped.
 function coveredHolders(doc: NabiDoc, start: Position, end: Position, env: EditEnv): Covered[] {
   const out: Covered[] = [];
   for (const { path, node } of holders(doc, env)) {
@@ -48,7 +44,6 @@ function coveredHolders(doc: NabiDoc, start: Position, end: Position, env: EditE
   return out;
 }
 
-// 덮인 구간의 런만 remap 한 새 홀더.
 function remapCovered(
   doc: NabiDoc,
   covered: Covered,
@@ -81,8 +76,6 @@ const keepRange = (doc: NabiDoc, range: DocRange): EditResult => ({
   anchor: range.anchor,
 });
 
-// 덮인 글자 런 전부가 이미 그 마크를 입었을 때만 벗기고, 아니면 입힌다.
-// Strips the mark only when every covered run already has it; otherwise applies it.
 export function toggleMark(doc: NabiDoc, range: DocRange, mark: ElementNode, env: EditEnv): EditResult {
   const { start, end } = normalize(range);
   if (comparePositions(start, end) === 0) return keepRange(doc, range);
@@ -111,8 +104,6 @@ export function toggleMark(doc: NabiDoc, range: DocRange, mark: ElementNode, env
   return keepRange(next, range);
 }
 
-// attrs를 주면 같은 이름을 교체하며 입히고, null이면 벗긴다.
-// Passing attrs replaces any same-named mark; null strips it.
 export function setMark(doc: NabiDoc, range: DocRange, w: string, a: Attrs | null, env: EditEnv): EditResult {
   const { start, end } = normalize(range);
   if (comparePositions(start, end) === 0) return keepRange(doc, range);
@@ -132,8 +123,6 @@ export function setMark(doc: NabiDoc, range: DocRange, w: string, a: Attrs | nul
   return keepRange(next, range);
 }
 
-// cocoon과 같은 규칙의 이중 방어다.
-// A second line of defense with the same rules cocoon enforces.
 function validParagraphAttr(key: string, value: AttrValue): boolean {
   if (key === 'h') return typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= 6;
   if (key === 'a') return value === 'l' || value === 'c' || value === 'r';
@@ -141,8 +130,6 @@ function validParagraphAttr(key: string, value: AttrValue): boolean {
   return false;
 }
 
-// 래퍼문단은 정렬(a)만 받고, noAlign 물건(코드 상자)은 그것도 안 받는다.
-// A wrapper paragraph accepts only alignment; a noAlign object (a code box) refuses even that.
 export function setParagraphAttr(
   doc: NabiDoc,
   range: DocRange,
@@ -153,8 +140,6 @@ export function setParagraphAttr(
   const { start, end } = normalize(range);
   if (value !== null && !validParagraphAttr(key, value)) return keepRange(doc, range);
 
-  // 접힌 캐럿은 자기 문단 하나만 겨눈다.
-  // A collapsed caret targets only its own paragraph.
   const targets: { path: readonly number[]; node: ElementNode }[] = [];
   if (comparePositions(start, end) === 0) {
     const node = nodeAt(doc, start.path);
@@ -171,8 +156,6 @@ export function setParagraphAttr(
   let next = doc;
   for (const target of targets) {
     const node = nodeAt(next, target.path);
-    // 인라인 홀더(summary·code)는 문단 속성의 자리가 아니다.
-    // An inline holder (summary/code) isn't a place for paragraph attrs.
     if (!node || node.w !== P) continue;
     if (isWrapper(node, env) && key !== 'a') continue;
     if (key === 'small' && node.a?.['h'] !== undefined) continue;

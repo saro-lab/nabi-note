@@ -1,6 +1,6 @@
 # Custom wing contract
 
-A wing is a declarative module. It may add a document word, pure commands, HTML/Markdown mapping, import logic, UI declarations, input rules, and one DOM attachment. The registry validates the declaration before an editor is created.
+The registry validates each wing before editor creation. A wing can declare a document word, pure commands, HTML/Markdown mapping, import logic, UI, input rules, and one DOM attachment.
 
 ## Small factories
 
