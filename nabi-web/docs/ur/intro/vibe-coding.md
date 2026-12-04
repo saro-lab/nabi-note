@@ -1,6 +1,6 @@
 ---
 title: AI وائب کوڈنگ
-description: کوڈنگ ایجنٹس کو NABI NOTE کے موجودہ عوامی API اور دستاویز کی حدود کی بنیاد پر درست استعمال میں مدد دیں۔
+description: کوڈنگ ایجنٹس کو نابی نوٹ کے موجودہ عوامی API اور دستاویز کی حدود کی بنیاد پر درست استعمال میں مدد دیں۔
 ---
 
 # AI وائب کوڈنگ
@@ -12,7 +12,7 @@ AI اور خودکار سازی کے لیے [`llms.txt`](/llms.txt) سے آغا�
 اپنا مطلوبہ فریم ورک اور خصوصیات بھریں۔
 
 ```text
-Build an editor with NABI NOTE (nabi-note).
+Build an editor with نابی نوٹ (nabi-note).
 First read https://nabi.saro.me/llms.txt, then read only the documents needed for this task.
 
 Environment: Vue 3 + TypeScript

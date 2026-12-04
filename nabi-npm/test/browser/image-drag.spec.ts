@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
+import { test } from './clipboard.js';
 import type { Nabi } from '../../src/index.js';
 
 const image = { w: 'p', a: { a: 'r' }, ch: [{ w: 'img', a: { src: '/drag-image.svg', w: '40' }, ch: [] }] };
@@ -287,7 +288,7 @@ test('a detached source dragend releases ordinary selection, paste, and external
     const root = document.getElementById('content')!;
     const transfer = new DataTransfer();
     transfer.setData('text/plain', 'paste');
-    root.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: transfer }));
+    root.dispatchEvent(window.createTestClipboardEvent('paste', transfer));
   });
   await expect(target).toHaveText('Replacement!paste');
   await page.evaluate(() => {

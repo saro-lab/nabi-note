@@ -5,7 +5,7 @@ description: Cấu hình màu sắc, phông chữ, kích thước và chế đ�
 
 # Chủ đề CSS
 
-NABI NOTE dùng cùng CSS cho nội dung soạn thảo và xuất bản. Tải stylesheet của gói một lần, rồi chỉ ghi đè các biến cần thiết trên vùng chứa của dịch vụ.
+GHI CHÚ NA-BI dùng cùng CSS cho nội dung soạn thảo và xuất bản. Tải stylesheet của gói một lần, rồi chỉ ghi đè các biến cần thiết trên vùng chứa của dịch vụ.
 
 ```ts
 import 'nabi-note/nabi.css'

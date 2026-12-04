@@ -1,6 +1,6 @@
 ---
 title: Lập trình vibe với AI
-description: Giúp các tác tử lập trình sử dụng NABI NOTE chính xác bằng cách dựa vào API công khai hiện tại và phạm vi tài liệu.
+description: Giúp các tác tử lập trình sử dụng GHI CHÚ NA-BI chính xác bằng cách dựa vào API công khai hiện tại và phạm vi tài liệu.
 ---
 
 # Lập trình vibe với AI
@@ -12,7 +12,7 @@ Với AI và công cụ tự động hóa, hãy bắt đầu từ [`llms.txt`](/
 Hãy điền framework và các tính năng bạn cần vào ví dụ dưới đây.
 
 ```text
-Hãy xây dựng trình soạn thảo với NABI NOTE (nabi-note).
+Hãy xây dựng trình soạn thảo với GHI CHÚ NA-BI (nabi-note).
 Trước hết, hãy đọc https://nabi.saro.me/llms.txt, sau đó chỉ đọc các tài liệu cần thiết cho công việc này.
 
 Môi trường: Vue 3 + TypeScript

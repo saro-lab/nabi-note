@@ -5,7 +5,7 @@ export interface NabiFileBody {
   readonly body: unknown;
 }
 
-export const NABI_VERSION = '1.6.3';
+export const NABI_VERSION = '1.6.4';
 export const NABI_FILE_VERSION = NABI_VERSION.split('.').slice(0, 2).join('.');
 
 export function writeNabiFile(body: unknown): string {

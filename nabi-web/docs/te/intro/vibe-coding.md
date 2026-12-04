@@ -1,6 +1,6 @@
 ---
 title: AI వైబ్ కోడింగ్
-description: కోడింగ్ ఏజెంట్లు ప్రస్తుత పబ్లిక్ API, డాక్యుమెంటేషన్ పరిమితుల ఆధారంగా NABI NOTEను కచ్చితంగా వాడేలా చేయండి.
+description: కోడింగ్ ఏజెంట్లు ప్రస్తుత పబ్లిక్ API, డాక్యుమెంటేషన్ పరిమితుల ఆధారంగా నాబి నోట్ను కచ్చితంగా వాడేలా చేయండి.
 ---
 
 # AI వైబ్ కోడింగ్
@@ -12,7 +12,7 @@ AI, ఆటోమేషన్ సాధనాల కోసం [`llms.txt`](/llms.
 మీకు అవసరమైన ఫ్రేమ్‌వర్క్, ఫీచర్‌లను పూరించండి.
 
 ```text
-Build an editor with NABI NOTE (nabi-note).
+Build an editor with నాబి నోట్ (nabi-note).
 First read https://nabi.saro.me/llms.txt, then read only the documents needed for this task.
 
 Environment: Vue 3 + TypeScript

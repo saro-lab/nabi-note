@@ -63,7 +63,7 @@ JSON yana adana `a.side` da `a.w` na kumburin `float` tare da tubalan cikinsa. H
 <p>Wannan sakin layi yana ci gaba a gefen yankin.</p>
 ```
 
-Fitarwa zuwa Markdown yana kiyaye yankin a matsayin HTML. Ba a shigo da salon CSS `float` na son rai, don haka yi amfani da JSON ko HTML da NABI NOTE ya samar wajen adanawa da dawo da abun ciki. Haɗa fuka-fukai da CSS iri ɗaya a edita, SSR, samfoti da shafin da aka wallafa don kiyaye gefe da faɗi.
+Fitarwa zuwa Markdown yana kiyaye yankin a matsayin HTML. Ba a shigo da salon CSS `float` na son rai, don haka yi amfani da JSON ko HTML da KUNDIN NABI ya samar wajen adanawa da dawo da abun ciki. Haɗa fuka-fukai da CSS iri ɗaya a edita, SSR, samfoti da shafin da aka wallafa don kiyaye gefe da faɗi.
 
 ## Salon CSS
 

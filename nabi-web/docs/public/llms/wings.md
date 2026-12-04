@@ -77,7 +77,7 @@ Headings and drop caps target inner text paragraphs. Header cells (`td.a.th === 
 | `ol` | `orderedListWing` | Parts include `oli` |
 | `tl` | `taskListWing` | Parts include `tli`; check state is boolean |
 | `quote` | `quoteWing` | Block container |
-| `float` | `floatWing` | Editable block container; `side: left|right`, `w: 20|30|40|50` |
+| `float` | `floatWing` | Editable block container with physical side (`left` or `right`) and maximum width (`w`, percent) |
 | `details` | `detailsWing` | Part `summary`; open state is boolean |
 | `code` | `codeWing` | Inline holder, one paragraph, no alignment |
 | `table` | `tableWings` | Parts `tr`, `td`; cell grid repair and cell-range attachment |
@@ -188,7 +188,9 @@ The rectangle colors both body cells and centers their eligible inner paragraphs
 
 ### Float regions
 
-`floatWing` is included in `defaultWings`, `all()`, and `allBasic()`. Use `wings().use('float')` or a direct array containing `floatWing` to opt in explicitly. `FLOAT_WIDTHS` exports the allowed numeric widths.
+`floatWing` is included in `defaultWings`, `all()`, and `allBasic()`. Its default maximum-width choices are 20%, 30%, 40%, and 50%, exported as `FLOAT_WIDTHS`.
+
+Use `wings().allBasic().use('float', { widths: [25, 50] })` to change the choices, or pass `makeFloatWing({ widths: [25, 50] })` in a direct wing array. Each number must be a whole percentage from 1 to 100. Invalid entries throw during configuration. The wing removes duplicates and sorts widths in ascending order. Omitting `widths` or passing `[]` uses the default choices.
 
 Stored shape:
 
@@ -196,13 +198,13 @@ Stored shape:
 [{"w":"p","ch":[{"w":"float","a":{"side":"right","w":40},"ch":[{"w":"p","ch":["Inside the float"]}]}]},{"w":"p","ch":["Following text flows beside the float."]}]
 ```
 
-- `insertFloat({ side?, w? })` defaults to physical right and maximum width 40 percent. At a collapsed root selection it inserts a blank region after the current paragraph, reusing an empty paragraph. A non-collapsed root selection wraps the touched whole paragraphs. Nested insertion and wrapping an existing float are rejected.
-- `setFloatSide({ side })` accepts `left|right`. `setFloatWidth({ w })` accepts 20, 30, 40, or 50 (numbers or numeric strings). Invalid command values are rejected. Repeating the current value does not change the document.
+- `insertFloat({ side?, w? })` defaults to physical right. Its initial maximum width is 40% when that choice is available, otherwise the smallest configured width. At a collapsed root selection it inserts a blank region after the current paragraph, reusing an empty paragraph. A non-collapsed root selection wraps the touched whole paragraphs. Nested insertion and wrapping an existing float are rejected.
+- `setFloatSide({ side })` accepts `left` or `right`. Both `insertFloat` and `setFloatWidth({ w })` accept configured widths as numbers or numeric strings. An explicit width outside the configured list is rejected. Repeating the current value does not change the document.
 - `unwrapFloat()` replaces the wrapper with its child blocks, preserving content. Each command is undoable.
-- Normalization repairs missing/invalid stored attributes to right/40, provides an empty paragraph when necessary, and unwraps nested float descendants without losing their content.
+- Normalization uses the same initial width for a missing or unlisted stored width. A missing or invalid side becomes `right`. Normalization provides an empty paragraph when necessary and unwraps nested float descendants without losing their content.
 - Internal image/video/table/divider insertion, upload commits, and list/quote/details/code conversion operate within the float using `Wing.scopedCommands`. A selection crossing that scope boundary is rejected for these commands. Pasting text, rich fragments, or a single table/image into an inner paragraph also stays inside the float and supports undo. Existing operations outside floats retain their behavior.
 - A caret inside the region exposes an editor-only move handle above it. Mouse or touch dragging moves the whole region, preserving its contents, side, width, and wrapper alignment. Floats move only between root-level blocks; nested destinations are rejected. See `io-security.md#media-dragging`.
-- The context toolbar shows left/right controls, a four-step maximum-width range, and a float-with-X unwrap icon directly beside the width readout. The icon retains the localized unwrap label for tooltips and accessibility; its theme key is `context-float-unwrap`. A range gesture commits on change, not every intermediate input event.
+- The context toolbar shows left/right controls and the unwrap button. With multiple widths it also shows a slider with one step per choice and a percentage readout. With `widths: [50]`, the float's maximum width is 50% and the toolbar omits both the slider and its readout. A slider gesture commits on change. The unwrap icon uses the theme key `context-float-unwrap` and the localized unwrap label for tooltips and accessibility.
 - HTML uses `div[data-nabi-float="left|right"][data-nabi-float-width]` inside the standard object paragraph wrapper. The importer recognizes only this marker, not arbitrary external float styles. Markdown uses the HTML fallback.
 - Load the same registry and wing CSS for editor, stored rendering, SSR, preview, and diff. Older/missing-wing importers can unwrap the unknown region and discard its attributes; update readers before storing the new word.
 
@@ -287,7 +289,7 @@ const selected = wings()
 - `drop()` throws if a remaining wing would lose every required dependency.
 - Name typos, option typos, wrong option shapes, unknown values, and invalid custom names throw at the builder/registry boundary.
 
-Builder options exist only for `tf`, `fs`, `tc`, `hl` with `{ values }`, and `img`, `upload` with `{ allowLocalUrls }`.
+The builder accepts `{ values }` for `tf`, `fs`, `tc`, and `hl`, `{ widths }` for `float`, and `{ allowLocalUrls }` for `img` and `upload`.
 
 For a small tree-shakable npm build, use a direct array such as `[boldWing, italicWing]`; importing the name-based builder pulls the catalog.
 

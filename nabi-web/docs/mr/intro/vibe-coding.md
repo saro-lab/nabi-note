@@ -1,6 +1,6 @@
 ---
 title: AI vibe coding
-description: coding agents ना NABI NOTE चे सध्याचे public API आणि दस्तऐवजांच्या मर्यादांवर आधार देऊन ते अचूकपणे वापरायला मदत करा.
+description: coding agents ना नाबी नोटचे सध्याचे public API आणि दस्तऐवजांच्या मर्यादांवर आधार देऊन ते अचूकपणे वापरायला मदत करा.
 ---
 
 # AI vibe coding
@@ -12,7 +12,7 @@ AI आणि ऑटोमेशन साधनांसाठी [`llms.txt`](/
 तुम्हाला आवश्यक framework आणि features भरा.
 
 ```text
-Build an editor with NABI NOTE (nabi-note).
+Build an editor with नाबी नोट (nabi-note).
 First read https://nabi.saro.me/llms.txt, then read only the documents needed for this task.
 
 Environment: Vue 3 + TypeScript

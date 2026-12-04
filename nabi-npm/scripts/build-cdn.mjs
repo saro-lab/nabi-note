@@ -23,7 +23,7 @@ function need(path, what) {
 }
 
 async function main() {
-  const { SAMPLE } = await import('../demo/sample.ts');
+  const { makeSample } = await import('../demo/sample.ts');
 
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
@@ -38,7 +38,7 @@ async function main() {
   copyFileSync(bundle, join(out, 'nabi-note.min.js'));
   copyFileSync(sheet, join(out, 'nabi.css'));
   cpSync(join(root, 'dist', 'icons'), join(out, 'icons'), { recursive: true });
-  writeFileSync(join(out, 'sample.js'), sampleScript(SAMPLE));
+  writeFileSync(join(out, 'sample.js'), sampleScript(makeSample('나비 노트')));
 
   const size = (name) => `${(readFileSync(join(out, name)).length / 1024).toFixed(1)}KB`;
   console.log(

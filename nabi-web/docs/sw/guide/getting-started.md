@@ -1,6 +1,6 @@
 ---
 title: Matumizi ya msingi
-description: Unda kihariri cha NABI NOTE kinachofanya kazi kwenye kivinjari, kisha hifadhi na urejeshe hati zake.
+description: Unda kihariri cha DAFTARI LA NABI kinachofanya kazi kwenye kivinjari, kisha hifadhi na urejeshe hati zake.
 ---
 
 # Matumizi ya msingi
@@ -126,7 +126,7 @@ Tumia `setHtml()` kuingiza HTML ya nje. Kihariri cha kivinjari tayari hutoa HTML
 nabi.setHtml('<p>Hati iliyoingizwa</p>')
 ```
 
-JSON na HTML zote ni ingizo lisiloaminika. NABI NOTE huzisoma kupitia wings zilizosajiliwa na sheria zake zinazoruhusiwa, lakini hilo halichukui nafasi ya ruhusa ya upload au sera ya usalama ya huduma yako.
+JSON na HTML zote ni ingizo lisiloaminika. DAFTARI LA NABI huzisoma kupitia wings zilizosajiliwa na sheria zake zinazoruhusiwa, lakini hilo halichukui nafasi ya ruhusa ya upload au sera ya usalama ya huduma yako.
 
 ## API zinazotumika mara nyingi
 

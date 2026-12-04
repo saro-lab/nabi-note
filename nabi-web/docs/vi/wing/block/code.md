@@ -41,9 +41,9 @@ viewer.unmount()
 
 Nếu không có trình tô sáng riêng hoặc nó không xử lý được ngôn ngữ đó, bộ tách từ tích hợp không phụ thuộc sẽ tô màu thay thế. Các span token do trình tô sáng thêm chỉ tồn tại trên màn hình, không còn trong JSON đã lưu hay nguồn HTML xuất bản. `refresh()` và `unmount()` xóa các span này và kết nối lại với mã nguồn hiện tại.
 
-### Cách website NABI kết nối Shiki
+### Cách website GHI CHÚ NA-BI kết nối Shiki
 
-Để loại Shiki khỏi màn hình đầu tiên và gói SSR, website NABI tải trình tô sáng động. `loadCodeHighlighting()` trong `nabi-web/docs/.vitepress/src/highlight.ts` tạo Shiki core và chỉ lấy ngữ pháp của ngôn ngữ khi mã thực sự cần đến. Dưới đây là cùng cách kết nối dùng trên trang xuất bản.
+Để loại Shiki khỏi màn hình đầu tiên và gói SSR, website GHI CHÚ NA-BI tải trình tô sáng động. `loadCodeHighlighting()` trong `nabi-web/docs/.vitepress/src/highlight.ts` tạo Shiki core và chỉ lấy ngữ pháp của ngôn ngữ khi mã thực sự cần đến. Dưới đây là cùng cách kết nối dùng trên trang xuất bản.
 
 ```ts
 import { attachViewer } from 'nabi-note/viewer'
@@ -64,7 +64,7 @@ viewer.unmount()
 
 Khi gặp một ngôn ngữ lần đầu, việc tải ngữ pháp bắt đầu và trong lúc đó mã hiển thị bằng bộ tách từ tích hợp hoặc văn bản thuần. Khi ngữ pháp đến, `onGrammarLoaded()` gọi `viewer.refresh()` để tô màu lại. Nhờ vậy chỉ ngôn ngữ cần thiết được tải, và ngữ pháp đến muộn cũng được phản ánh mà không cần chuyển màn hình.
 
-Phía trình soạn thảo cũng dùng cùng hàm `highlight`. Bản demo của website NABI chỉ thay `attach` của `codeWing` mặc định bằng `makeCodeAttach({ highlight, version })`. `version` thay đổi mỗi khi một ngữ pháp đến và là dấu hiệu để tô lại cả mã đã vẽ. Dịch vụ độc lập nên kết nối trang xuất bản trước, rồi thêm cách này khi thật sự cần tô màu Shiki trong lúc chỉnh sửa.
+Phía trình soạn thảo cũng dùng cùng hàm `highlight`. Bản demo của website GHI CHÚ NA-BI chỉ thay `attach` của `codeWing` mặc định bằng `makeCodeAttach({ highlight, version })`. `version` thay đổi mỗi khi một ngữ pháp đến và là dấu hiệu để tô lại cả mã đã vẽ. Dịch vụ độc lập nên kết nối trang xuất bản trước, rồi thêm cách này khi thật sự cần tô màu Shiki trong lúc chỉnh sửa.
 
 ## Kiểu CSS
 

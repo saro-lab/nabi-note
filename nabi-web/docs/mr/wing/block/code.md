@@ -41,9 +41,9 @@ viewer.unmount()
 
 वेगळा highlighter नसेल किंवा तो भाषा हाताळू शकत नसेल तर dependency नसलेला अंतर्भूत tokenizer कोड रंगवतो. highlighter ने घातलेले token span फक्त स्क्रीनवर असतात; ते साठवलेल्या JSON मध्ये किंवा मूळ प्रकाशित HTML मध्ये परत लिहिले जात नाहीत. `refresh()` आणि `unmount()` हे span काढून सध्याच्या मूळ कोडापासून पुन्हा जोडतात.
 
-### NABI वेबसाइट Shiki कसे जोडते
+### नाबी नोट वेबसाइट Shiki कसे जोडते
 
-NABI वेबसाइट highlighter गतिमानपणे लोड करते, त्यामुळे Shiki पहिल्या स्क्रीनमध्ये किंवा SSR bundle मध्ये जात नाही. `nabi-web/docs/.vitepress/src/highlight.ts` मधील `loadCodeHighlighting()` Shiki core तयार करते आणि त्या भाषेतील कोड खरोखर लागल्यावरच तिचे grammar आणते. खालील उदाहरण प्रकाशित दृश्यात हाच जोड वापरते.
+नाबी नोट वेबसाइट highlighter गतिमानपणे लोड करते, त्यामुळे Shiki पहिल्या स्क्रीनमध्ये किंवा SSR bundle मध्ये जात नाही. `nabi-web/docs/.vitepress/src/highlight.ts` मधील `loadCodeHighlighting()` Shiki core तयार करते आणि त्या भाषेतील कोड खरोखर लागल्यावरच तिचे grammar आणते. खालील उदाहरण प्रकाशित दृश्यात हाच जोड वापरते.
 
 ```ts
 import { attachViewer } from 'nabi-note/viewer'
@@ -64,7 +64,7 @@ viewer.unmount()
 
 एखादी भाषा प्रथम दिसल्यावर तिचे grammar download सुरू होते. तोपर्यंत block अंतर्भूत tokenizer ने किंवा साधा मजकूर म्हणून दिसतो. grammar आल्यावर `onGrammarLoaded()` `viewer.refresh()` कॉल करते आणि block पुन्हा रंगवते. त्यामुळे लागणाऱ्या भाषाच download होतात आणि उशिरा आलेले grammar दुसरे page navigation न करता लागू होते.
 
-संपादक बाजूही तीच `highlight` function वापरते. NABI वेबसाइट demo मध्ये फक्त default `codeWing` चे `attach` बदलून `makeCodeAttach({ highlight, version })` केले आहे. grammar आल्यावर `version` बदलते आणि आधी काढलेल्या कोडाला पुन्हा रंगवण्याचा संकेत म्हणून काम करते. स्वतंत्र सेवेत आधी प्रकाशित दृश्याचा जोड लागू करता येतो; संपादनातही Shiki रंगभरणी हवी असेल तरच पुढे हा मार्ग जोडा.
+संपादक बाजूही तीच `highlight` function वापरते. नाबी नोट वेबसाइट demo मध्ये फक्त default `codeWing` चे `attach` बदलून `makeCodeAttach({ highlight, version })` केले आहे. grammar आल्यावर `version` बदलते आणि आधी काढलेल्या कोडाला पुन्हा रंगवण्याचा संकेत म्हणून काम करते. स्वतंत्र सेवेत आधी प्रकाशित दृश्याचा जोड लागू करता येतो; संपादनातही Shiki रंगभरणी हवी असेल तरच पुढे हा मार्ग जोडा.
 
 ## CSS शैली
 

@@ -5,7 +5,7 @@ description: Sanidi rangi, fonti, ukubwa na dark mode kwa vihariri na maudhui ya
 
 # Mandhari ya CSS
 
-NABI NOTE hutumia CSS ileile kwa kuhariri na maudhui yaliyochapishwa. Pakia stylesheet ya kifurushi mara moja, kisha override variables unazohitaji tu kwenye container ya huduma.
+DAFTARI LA NABI hutumia CSS ileile kwa kuhariri na maudhui yaliyochapishwa. Pakia stylesheet ya kifurushi mara moja, kisha override variables unazohitaji tu kwenye container ya huduma.
 
 ```ts
 import 'nabi-note/nabi.css'

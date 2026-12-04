@@ -33,7 +33,7 @@ const selected = wings()
 
 ## 服务器 API 约定
 
-NABI NOTE 不会自行把文件发送到你的服务器。`uploader` 函数负责把一个文件发送到服务器，并在成功时只返回一个公开或需要认证的 `https:` URL。最简单的 API 约定如下。
+纳比笔记不会自行把文件发送到你的服务器。`uploader` 函数负责把一个文件发送到服务器，并在成功时只返回一个公开或需要认证的 `https:` URL。最简单的 API 约定如下。
 
 ```text
 POST /api/uploads
@@ -58,7 +58,7 @@ Failure: 4xx or 5xx response
 
 ## 在浏览器中连接上传器
 
-下面的例子是 NABI NOTE 期望的真实连接方式。它使用 `XMLHttpRequest`，因为浏览器标准 `fetch()` 不提供上传进度。只返回服务器响应中的 `url`；图片会变成图片块，其他文件会变成附件链接。
+下面的例子是纳比笔记期望的真实连接方式。它使用 `XMLHttpRequest`，因为浏览器标准 `fetch()` 不提供上传进度。只返回服务器响应中的 `url`；图片会变成图片块，其他文件会变成附件链接。
 
 ```ts
 import {

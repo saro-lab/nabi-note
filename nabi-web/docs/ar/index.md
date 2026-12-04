@@ -1,6 +1,6 @@
 ---
 layout: home
-title: NABI NOTE
+title: نابي نوت
 description: محرر WYSIWYG بنموذج مستند متين.
 ---
 

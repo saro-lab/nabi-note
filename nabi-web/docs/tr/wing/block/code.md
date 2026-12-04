@@ -41,9 +41,9 @@ viewer.unmount()
 
 Ayrı bir vurgulayıcı yoksa veya vurgulayıcı ilgili dili işleyemiyorsa, bağımlılıksız yerleşik belirteçleyici kodu renklendirir. Vurgulayıcının eklediği token span'leri yalnızca ekranda bulunur; kaydedilen JSON'a veya özgün yayımlanmış HTML'e yazılmaz. `refresh()` ve `unmount()` bu span'leri kaldırır ve güncel özgün koddan yeniden bağlanır.
 
-### NABI web sitesi Shiki'yi nasıl bağlar?
+### NABİ NOT web sitesi Shiki'yi nasıl bağlar?
 
-NABI web sitesi, Shiki'nin ilk ekrana veya SSR paketine girmemesi için vurgulayıcıyı dinamik olarak yükler. `nabi-web/docs/.vitepress/src/highlight.ts` içindeki `loadCodeHighlighting()`, Shiki core'u oluşturur; ardından yalnızca o dildeki koda gerçekten ihtiyaç olduğunda ilgili dil dilbilgisini getirir. Aşağıdaki örnek, yayımlanan görünümde aynı bağlantıyı kullanır.
+NABİ NOT web sitesi, Shiki'nin ilk ekrana veya SSR paketine girmemesi için vurgulayıcıyı dinamik olarak yükler. `nabi-web/docs/.vitepress/src/highlight.ts` içindeki `loadCodeHighlighting()`, Shiki core'u oluşturur; ardından yalnızca o dildeki koda gerçekten ihtiyaç olduğunda ilgili dil dilbilgisini getirir. Aşağıdaki örnek, yayımlanan görünümde aynı bağlantıyı kullanır.
 
 ```ts
 import { attachViewer } from 'nabi-note/viewer'
@@ -64,7 +64,7 @@ viewer.unmount()
 
 Bir dille ilk kez karşılaşıldığında dilbilgisi indirmesi başlar. O zamana kadar blok, yerleşik belirteçleyiciyle veya düz metin olarak gösterilir. Dilbilgisi geldiğinde `onGrammarLoaded()`, `viewer.refresh()` çağrısı yaparak bloğu yeniden renklendirir. Böylece yalnızca gereken diller indirilir ve geç gelen dilbilgisi başka bir sayfa geçişi olmadan uygulanır.
 
-Düzenleyici tarafı da aynı `highlight` işlevini kullanır. NABI web sitesi demosu, varsayılan `codeWing` içindeki yalnızca `attach` işlevini `makeCodeAttach({ highlight, version })` ile değiştirir. `version`, her dilbilgisi geldiğinde değişir ve daha önce çizilmiş kodun yeniden renklendirilmesini sağlayan bir işaret görevi görür. Bağımsız bir hizmet önce yayımlanmış görünüm bağlantısını uygulayabilir; düzenleme sırasında da Shiki renklendirmesi gerekirse bu yaklaşımı ekleyebilir.
+Düzenleyici tarafı da aynı `highlight` işlevini kullanır. NABİ NOT web sitesi demosu, varsayılan `codeWing` içindeki yalnızca `attach` işlevini `makeCodeAttach({ highlight, version })` ile değiştirir. `version`, her dilbilgisi geldiğinde değişir ve daha önce çizilmiş kodun yeniden renklendirilmesini sağlayan bir işaret görevi görür. Bağımsız bir hizmet önce yayımlanmış görünüm bağlantısını uygulayabilir; düzenleme sırasında da Shiki renklendirmesi gerekirse bu yaklaşımı ekleyebilir.
 
 ## CSS stilleri
 

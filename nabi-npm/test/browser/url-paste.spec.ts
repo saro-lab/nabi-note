@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './clipboard.js';
 import type { Nabi } from '../../src/index.js';
 
 const entry = `/@fs${new URL('../../src/index.ts', import.meta.url).pathname}`;
@@ -23,7 +24,7 @@ test('pasting a whole URL creates a link immediately in the mounted editor', asy
     nabi.select({ anchor: point, focus: point });
     const transfer = new DataTransfer();
     transfer.setData('text/plain', href);
-    const event = new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: transfer });
+    const event = window.createTestClipboardEvent('paste', transfer);
     root.dispatchEvent(event);
     return { prevented: event.defaultPrevented, doc: nabi.getJson(), label: root.querySelector('a')?.textContent };
   }, href);
@@ -77,7 +78,7 @@ test('an asynchronous URL label preserves native typing and the current caret', 
     const root = document.querySelector<HTMLElement>('#url-content')!;
     const transfer = new DataTransfer();
     transfer.setData('text/plain', state.url);
-    root.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: transfer }));
+    root.dispatchEvent(window.createTestClipboardEvent('paste', transfer));
     return { url: state.url, args: state.args, label: root.querySelector('a')?.textContent };
   });
   expect(initial.label).toBe(initial.url);

@@ -1,6 +1,6 @@
 ---
 title: AI 바이브 코딩
-description: 코딩 에이전트가 현재 공개 API와 문서 경계를 읽고 NABI NOTE를 정확하게 사용하도록 돕습니다.
+description: 코딩 에이전트가 현재 공개 API와 문서 경계를 읽고 나비 노트를 정확하게 사용하도록 돕습니다.
 ---
 
 # AI 바이브 코딩
@@ -12,7 +12,7 @@ AI와 자동화 도구에는 [`llms.txt`](/llms.txt)를 먼저 읽히고, 작업
 아래 예시에 사용하는 프레임워크와 필요한 기능만 채워 넣어 보세요.
 
 ```text
-NABI NOTE(nabi-note)로 편집기를 구현해 주세요.
+나비 노트(nabi-note)로 편집기를 구현해 주세요.
 먼저 https://nabi.saro.me/llms.txt를 읽고, 이번 작업에 필요한 문서만 이어서 읽으세요.
 
 환경: Vue 3 + TypeScript

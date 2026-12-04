@@ -1,6 +1,6 @@
 import { createNabi } from '../src/editor/index.js';
 import { createNabiWith, makeRegistry, nabiOptionsOf, routeKey, type Wing } from '../src/wing/index.js';
-import { defaultWings, floatWing, wings } from '../src/wings/index.js';
+import { defaultWings, floatWing, makeFloatWing, wings } from '../src/wings/index.js';
 import { positionExists } from '../src/doc/index.js';
 import { renderStoredHtml, renderStoredEditorHtml } from '../src/ssr.js';
 import { diffDocs } from '../src/diff/index.js';
@@ -57,6 +57,39 @@ const json = (nabi: ReturnType<typeof make>): NabiDoc => nabi.getJson() as NabiD
   ok('잘못된 방향 거절', !nabi.applyCommand('setFloatSide', { side: 'center' }));
   ok('방향 undo', nabi.undo());
   eq('방향 복원', (json(nabi)[0]?.ch[0] as ElementNode).a?.['side'], 'right');
+}
+{
+  const registry = makeRegistry(
+    wings()
+      .all()
+      .use('float', { widths: [65, 25, 25] })
+      .build(),
+  );
+  const nabi = createNabi(nabiOptionsOf(registry, { parseHtml: tinyHtml }));
+  ok('목록 밖의 명시적 삽입 너비 거절', !nabi.applyCommand('insertFloat', { w: 40 }));
+  ok('새 플로트 삽입', nabi.applyCommand('insertFloat'));
+  eq('40이 없으면 가장 작은 너비로 삽입', json(nabi), [float([p()], 'right', 25)]);
+  ok('목록에 없는 기본 단계로 변경 거절', !nabi.applyCommand('setFloatWidth', { w: 30 }));
+  ok('설정한 너비의 숫자 문자열 허용', nabi.applyCommand('setFloatWidth', { w: '65' }));
+  const expected = [float([p()], 'right', 65)];
+  eq('설정한 너비 저장', json(nabi), expected);
+  const html = nabi.getHtml();
+  eq('설정한 너비 SSR 출력', renderStoredHtml(expected, registry), html);
+  nabi.setJson([p()]);
+  ok('설정한 너비 HTML 가져오기', nabi.setHtml(html));
+  eq('설정한 너비 HTML 왕복', json(nabi), expected);
+  nabi.setJson([float([p('기존 본문')], 'left', 30)]);
+  eq('새 목록 밖의 저장 너비 보정', json(nabi), [float([p('기존 본문')], 'left', 25)]);
+}
+{
+  for (const widths of [[], [25, 40, 65]]) {
+    const { nabi } = createNabiWith([makeFloatWing({ widths })]);
+    ok('40이 포함된 목록의 기본 삽입', nabi.applyCommand('insertFloat'));
+    eq('40이 포함되면 기본 너비 유지', json(nabi), [float([p()])]);
+    if (!widths.length) {
+      for (const w of [20, 30, 50]) ok(`빈 목록은 기본 너비 ${w} 허용`, nabi.applyCommand('setFloatWidth', { w }));
+    }
+  }
 }
 for (const [command, args, expected] of [
   ['insertImage', { src: 'https://example.com/photo.png' }, 'img'],

@@ -1,6 +1,6 @@
 ---
 title: Amfani da CDN
-description: Misalin haɗa NABI NOTE don mai bincike ba tare da kayan aikin build ba.
+description: Misalin haɗa KUNDIN NABI don mai bincike ba tare da kayan aikin build ba.
 ---
 
 <script setup>
@@ -9,11 +9,11 @@ import CdnDemo from '../../.vitepress/ui/CdnDemo.vue'
 
 # Amfani da CDN
 
-A shafi na tsaye inda shigar da kunshi yake da wahala, za ka iya loda browser bundle da CSS na NABI NOTE daga CDN. Misalin da ke ƙasa yana karanta sigar kunshin kai tsaye a lokacin build don ƙirƙirar adireshi, sannan ya haɗa editan da global object `NabiNote`.
+A shafi na tsaye inda shigar da kunshi yake da wahala, za ka iya loda browser bundle da CSS na KUNDIN NABI daga CDN. Misalin da ke ƙasa yana karanta sigar kunshin kai tsaye a lokacin build don ƙirƙirar adireshi, sannan ya haɗa editan da global object `NabiNote`.
 
 <CdnDemo />
 
-## Abubuwan da za a duba a NABI NOTE
+## Abubuwan da za a duba a KUNDIN NABI
 
 - A cikin lambar turawa, yi amfani da sigar tsayayyiya iri ɗaya don CSS da JavaScript na mai bincike. Adireshin da ba shi da sigar kamar `latest` na iya canza aiki ranar da sabuwar siga ta fito.
 - Browser bundle yana ba da tushen API a matsayin `window.NabiNote`. Babu bundle na duniya dabam ga `nabi-note/ssr`, `nabi-note/viewer`, da `nabi-note/diff`.

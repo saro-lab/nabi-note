@@ -5,7 +5,7 @@ description: Configura colori, font, dimensioni e modalità scura per editor e c
 
 # Temi CSS
 
-NABI NOTE usa lo stesso CSS per la modifica e per il contenuto pubblicato. Carica una volta il foglio di stile del pacchetto, quindi sovrascrivi soltanto le variabili necessarie su un contenitore del servizio.
+NABI NOTA usa lo stesso CSS per la modifica e per il contenuto pubblicato. Carica una volta il foglio di stile del pacchetto, quindi sovrascrivi soltanto le variabili necessarie su un contenitore del servizio.
 
 ```ts
 import 'nabi-note/nabi.css'

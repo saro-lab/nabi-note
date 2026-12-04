@@ -63,7 +63,7 @@ El JSON guarda `a.side` y `a.w` del nodo `float`, junto con sus bloques internos
 <p>Este párrafo continúa junto a la región.</p>
 ```
 
-La exportación a Markdown conserva la región como HTML. No se importan estilos CSS `float` arbitrarios, así que usa JSON o HTML generado por NABI NOTE para guardar y restaurar. Conecta las mismas alas y el mismo CSS en el editor, SSR, vista previa y vista publicada para mantener el lado y la anchura.
+La exportación a Markdown conserva la región como HTML. No se importan estilos CSS `float` arbitrarios, así que usa JSON o HTML generado por NABI NOTA para guardar y restaurar. Conecta las mismas alas y el mismo CSS en el editor, SSR, vista previa y vista publicada para mantener el lado y la anchura.
 
 ## Estilos CSS
 

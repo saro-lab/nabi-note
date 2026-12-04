@@ -1,6 +1,6 @@
 ---
 layout: home
-title: NABI NOTE
+title: నాబి నోట్
 description: దృఢమైన డాక్యుమెంట్ మోడల్ ఉన్న WYSIWYG ఎడిటర్.
 ---
 

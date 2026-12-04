@@ -1,6 +1,6 @@
 ---
 title: کدنویسی وایب با AI
-description: با تکیه بر API عمومی کنونی و مرزهای مستندات، به عامل‌های کدنویسی کمک کنید NABI NOTE را دقیق به‌کار ببرند.
+description: با تکیه بر API عمومی کنونی و مرزهای مستندات، به عامل‌های کدنویسی کمک کنید نابی نوت را دقیق به‌کار ببرند.
 ---
 
 # کدنویسی وایب با AI
@@ -12,7 +12,7 @@ description: با تکیه بر API عمومی کنونی و مرزهای مست
 framework و قابلیت‌های مورد نیاز را پر کنید.
 
 ```text
-Build an editor with NABI NOTE (nabi-note).
+Build an editor with نابی نوت (nabi-note).
 First read https://nabi.saro.me/llms.txt, then read only the documents needed for this task.
 
 Environment: Vue 3 + TypeScript

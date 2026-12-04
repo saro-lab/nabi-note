@@ -1,6 +1,6 @@
 ---
 title: AI ভাইব কোডিং
-description: বর্তমান public API ও নথির সীমা ধরে NABI NOTE নির্ভুলভাবে ব্যবহার করতে coding agent-কে সাহায্য করুন।
+description: বর্তমান public API ও নথির সীমা ধরে নাবি নোট নির্ভুলভাবে ব্যবহার করতে coding agent-কে সাহায্য করুন।
 ---
 
 # AI ভাইব কোডিং
@@ -12,7 +12,7 @@ AI ও অটোমেশন টুলের জন্য [`llms.txt`](/llms.txt
 প্রয়োজনীয় framework ও feature পূরণ করুন।
 
 ```text
-Build an editor with NABI NOTE (nabi-note).
+Build an editor with নাবি নোট (nabi-note).
 First read https://nabi.saro.me/llms.txt, then read only the documents needed for this task.
 
 Environment: Vue 3 + TypeScript

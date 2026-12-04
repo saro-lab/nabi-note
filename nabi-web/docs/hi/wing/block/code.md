@@ -41,9 +41,9 @@ viewer.unmount()
 
 अलग highlighter न हो या भाषा संभाल न सके तो dependency-free built-in tokenizer रंग देता है। highlighter के token spans केवल screen पर होते हैं और saved JSON या मूल प्रकाशित HTML में नहीं जाते। `refresh()` और `unmount()` इन spans को हटाकर मौजूदा source code से दोबारा जोड़ते हैं।
 
-### NABI वेबसाइट का Shiki integration
+### नाबी नोट वेबसाइट का Shiki integration
 
-NABI वेबसाइट पहले screen और SSR bundle से Shiki को बाहर रखने के लिए highlighter dynamically लोड करती है। `nabi-web/docs/.vitepress/src/highlight.ts` की `loadCodeHighlighting()` Shiki core बनाती है और किसी code भाषा की वास्तव में आवश्यकता होने पर केवल उसी की grammar लाती है। नीचे प्रकाशित पृष्ठ का वही तरीका है।
+नाबी नोट वेबसाइट पहले screen और SSR bundle से Shiki को बाहर रखने के लिए highlighter dynamically लोड करती है। `nabi-web/docs/.vitepress/src/highlight.ts` की `loadCodeHighlighting()` Shiki core बनाती है और किसी code भाषा की वास्तव में आवश्यकता होने पर केवल उसी की grammar लाती है। नीचे प्रकाशित पृष्ठ का वही तरीका है।
 
 ```ts
 import { attachViewer } from 'nabi-note/viewer'
@@ -64,7 +64,7 @@ viewer.unmount()
 
 किसी भाषा के पहली बार मिलने पर उसकी grammar download शुरू होती है; तब तक built-in tokenizer या plain text दिखता है। grammar आने पर `onGrammarLoaded()` फिर रंगने के लिए `viewer.refresh()` बुलाता है। इससे केवल आवश्यक भाषाएँ डाउनलोड होती हैं और देर से आई grammar अगली screen पर जाए बिना लागू होती है।
 
-editor भी वही `highlight` function उपयोग करता है। NABI वेबसाइट के demo में basic `codeWing` का केवल `attach`, `makeCodeAttach({ highlight, version })` से बदला जाता है। हर grammar आने पर `version` बदलती है और पहले से बनाए code को फिर रंगने का संकेत देती है। स्वतंत्र service पहले केवल published view integration बनाए; editing में Shiki अनिवार्य हो तभी यह तरीका जोड़े।
+editor भी वही `highlight` function उपयोग करता है। नाबी नोट वेबसाइट के demo में basic `codeWing` का केवल `attach`, `makeCodeAttach({ highlight, version })` से बदला जाता है। हर grammar आने पर `version` बदलती है और पहले से बनाए code को फिर रंगने का संकेत देती है। स्वतंत्र service पहले केवल published view integration बनाए; editing में Shiki अनिवार्य हो तभी यह तरीका जोड़े।
 
 ## CSS शैलियाँ
 

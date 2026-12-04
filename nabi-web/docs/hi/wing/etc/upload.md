@@ -33,7 +33,7 @@ const selected = wings()
 
 ## सर्वर API अनुबंध
 
-NABI NOTE अपने-आप आपकी सेवा को फ़ाइल नहीं भेजता। `uploader` function एक फ़ाइल सर्वर को भेजता है और सफलता पर केवल public या authenticated `https:` URL लौटाता है। सबसे सरल API अनुबंध ऐसा है।
+नाबी नोट अपने-आप आपकी सेवा को फ़ाइल नहीं भेजता। `uploader` function एक फ़ाइल सर्वर को भेजता है और सफलता पर केवल public या authenticated `https:` URL लौटाता है। सबसे सरल API अनुबंध ऐसा है।
 
 ```text
 POST /api/uploads
@@ -58,7 +58,7 @@ Client-side `extensions` और `maxFileSize` तेज़ user feedback का 
 
 ## ब्राउज़र में अपलोडर जोड़ें
 
-नीचे का उदाहरण NABI NOTE की अपेक्षित वास्तविक कड़ी है। इसमें `XMLHttpRequest` है, क्योंकि ब्राउज़र का मानक `fetch()` upload progress नहीं देता। सर्वर response से केवल `url` लौटाएँ; चित्र image blocks और दूसरी फ़ाइलें attachment links बनती हैं।
+नीचे का उदाहरण नाबी नोट की अपेक्षित वास्तविक कड़ी है। इसमें `XMLHttpRequest` है, क्योंकि ब्राउज़र का मानक `fetch()` upload progress नहीं देता। सर्वर response से केवल `url` लौटाएँ; चित्र image blocks और दूसरी फ़ाइलें attachment links बनती हैं।
 
 ```ts
 import {

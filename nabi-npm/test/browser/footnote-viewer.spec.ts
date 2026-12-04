@@ -185,7 +185,10 @@ for (const width of [1280, 390]) {
     });
 
     for (const mode of ['published', 'preview']) {
-      test(`${mode} bubbles keep compact sans text, even padding, and stable document spacing`, async ({ page }) => {
+      test(`${mode} bubbles keep compact sans text, even padding, and stable document spacing`, async ({
+        page,
+        browserName,
+      }) => {
         await setupEditor(page);
         await page.evaluate(
           async ({ entry, mode }) => {
@@ -260,16 +263,17 @@ for (const width of [1280, 390]) {
         await expect(tip).toBeVisible();
         expect(await layout()).toEqual(before);
         await page.keyboard.press('Tab');
+        const linkTab = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
         if (mode === 'published') {
           await expect(tip.locator('button')).toBeFocused();
-          await page.keyboard.press('Tab');
+          await page.keyboard.press(linkTab);
         }
         await expect(tip.locator('a')).toBeFocused();
-        await page.keyboard.press('Shift+Tab');
         if (mode === 'published') {
+          await page.keyboard.press(`Shift+${linkTab}`);
           await expect(tip.locator('button')).toBeFocused();
-          await page.keyboard.press('Shift+Tab');
         }
+        await page.keyboard.press('Shift+Tab');
         await expect(marker).toBeFocused();
         if (mode === 'preview') {
           await marker.click();

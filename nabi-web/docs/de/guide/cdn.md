@@ -1,6 +1,6 @@
 ---
 title: Verwendung von CDN
-description: Laden Sie den Browser-Build von NABI NOTE ohne Build-Tool.
+description: Laden Sie den Browser-Build von NABI NOTIZ ohne Build-Tool.
 ---
 
 <script setup>
@@ -13,7 +13,7 @@ Für eine statische Seite, bei der die Installation eines Pakets unpraktisch ist
 
 <CdnDemo />
 
-## Hinweise zu NABI NOTE
+## Hinweise zu NABI NOTIZ
 
 - Verwenden Sie in bereitgestelltem Code CSS und Browser-JavaScript mit derselben Version. Eine URL ohne Versionsangabe, wie z. B. `latest`, kann sich ändern, wenn eine neue Veröffentlichung erscheint.
 - Das Browser-Bundle stellt die Root-API über `window.NabiNote` zur Verfügung. `nabi-note/ssr`, `nabi-note/viewer` und `nabi-note/diff` sind keine separaten globalen Bundles.

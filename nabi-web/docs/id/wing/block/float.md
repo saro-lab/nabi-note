@@ -63,7 +63,7 @@ JSON menyimpan `a.side` dan `a.w` dari simpul `float` beserta blok di dalamnya. 
 <p>Paragraf ini mengalir di samping area.</p>
 ```
 
-Ekspor Markdown mempertahankan area sebagai HTML. Gaya CSS `float` sembarang tidak diimpor, jadi gunakan JSON atau HTML yang dibuat oleh NABI NOTE untuk menyimpan dan memulihkan. Hubungkan sayap dan CSS yang sama pada editor, SSR, pratinjau, dan tampilan terbit agar sisi serta lebarnya tetap terjaga.
+Ekspor Markdown mempertahankan area sebagai HTML. Gaya CSS `float` sembarang tidak diimpor, jadi gunakan JSON atau HTML yang dibuat oleh CATATAN NABI untuk menyimpan dan memulihkan. Hubungkan sayap dan CSS yang sama pada editor, SSR, pratinjau, dan tampilan terbit agar sisi serta lebarnya tetap terjaga.
 
 ## Gaya CSS
 

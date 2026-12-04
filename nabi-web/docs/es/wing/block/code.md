@@ -41,9 +41,9 @@ viewer.unmount()
 
 Si no hay un resaltador separado, o si ese resaltador no puede manejar el idioma, se usa en su lugar el tokenizador integrado sin dependencias. Los `span` de tokens que inserta el resaltador existen solo en pantalla y no se escriben de vuelta en el JSON guardado ni en el HTML publicado original. `refresh()` y `unmount()` quitan esos `span` y se reconectan desde el código original actual.
 
-### Cómo conecta Shiki el sitio web de NABI
+### Cómo conecta Shiki el sitio web de NABI NOTA
 
-El sitio web de NABI carga el resaltador dinámicamente para que Shiki no entre en el bundle de SSR ni de primera pantalla. `loadCodeHighlighting()` en `nabi-web/docs/.vitepress/src/highlight.ts` crea el núcleo de Shiki y luego descarga una gramática de idioma solo cuando realmente se necesita código de ese idioma. El ejemplo siguiente usa la misma conexión en la vista publicada.
+El sitio web de NABI NOTA carga el resaltador dinámicamente para que Shiki no entre en el bundle de SSR ni de primera pantalla. `loadCodeHighlighting()` en `nabi-web/docs/.vitepress/src/highlight.ts` crea el núcleo de Shiki y luego descarga una gramática de idioma solo cuando realmente se necesita código de ese idioma. El ejemplo siguiente usa la misma conexión en la vista publicada.
 
 ```ts
 import { attachViewer } from 'nabi-note/viewer'
@@ -64,7 +64,7 @@ viewer.unmount()
 
 Cuando aparece un idioma por primera vez, empieza la descarga de su gramática. Hasta entonces, el bloque se muestra con el tokenizador integrado o como texto plano. Cuando llega la gramática, `onGrammarLoaded()` llama a `viewer.refresh()` y colorea el bloque de nuevo. Así solo se descargan los idiomas necesarios, y una gramática que llega tarde se aplica sin navegar otra vez por la página.
 
-El lado del editor usa la misma función `highlight`. La demo del sitio NABI sustituye solo el `attach` predeterminado de `codeWing` por `makeCodeAttach({ highlight, version })`. `version` cambia cada vez que llega una gramática y actúa como señal para volver a pintar el código ya dibujado. Un servicio independiente puede implementar primero la conexión de la vista publicada y añadir este enfoque solo si también necesita coloreado de Shiki durante la edición.
+El lado del editor usa la misma función `highlight`. La demo del sitio de NABI NOTA sustituye solo el `attach` predeterminado de `codeWing` por `makeCodeAttach({ highlight, version })`. `version` cambia cada vez que llega una gramática y actúa como señal para volver a pintar el código ya dibujado. Un servicio independiente puede implementar primero la conexión de la vista publicada y añadir este enfoque solo si también necesita coloreado de Shiki durante la edición.
 
 ## Estilos CSS
 

@@ -1,6 +1,6 @@
 ---
 title: Cách dùng cơ bản
-description: Tạo trình soạn thảo NABI NOTE trên trình duyệt, sau đó lưu và khôi phục tài liệu.
+description: Tạo trình soạn thảo GHI CHÚ NA-BI trên trình duyệt, sau đó lưu và khôi phục tài liệu.
 ---
 
 # Cách dùng cơ bản
@@ -126,7 +126,7 @@ Dùng `setHtml()` để nhập HTML bên ngoài. Trình soạn thảo trên trì
 nabi.setHtml('<p>Tài liệu đã nhập</p>')
 ```
 
-JSON và HTML đều là đầu vào không đáng tin cậy. NABI NOTE đọc chúng thông qua các wing đã đăng ký và quy tắc được phép của chúng, nhưng điều đó không thay thế việc cấp quyền tải lên hay chính sách bảo mật của dịch vụ.
+JSON và HTML đều là đầu vào không đáng tin cậy. GHI CHÚ NA-BI đọc chúng thông qua các wing đã đăng ký và quy tắc được phép của chúng, nhưng điều đó không thay thế việc cấp quyền tải lên hay chính sách bảo mật của dịch vụ.
 
 ## API thường dùng
 

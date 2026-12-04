@@ -1,5 +1,5 @@
-export const SAMPLE: unknown[] = [
-  { w: 'p', ch: [{ w: 'fs', a: { v: 'xl' }, ch: [{ w: 'b', ch: ['NABI NOTE'] }] }] },
+export const makeSample = (productName: string): unknown[] => [
+  { w: 'p', ch: [{ w: 'fs', a: { v: 'xl' }, ch: [{ w: 'b', ch: [productName] }] }] },
 
   {
     w: 'p',
@@ -128,7 +128,7 @@ export const SAMPLE: unknown[] = [
   {
     w: 'p',
     a: { a: 'c' },
-    ch: [{ w: 'img', a: { src: 'https://nabi.saro.me/logo/nabi-mark-demo.svg', alt: 'NABI NOTE', w: '60' }, ch: [] }],
+    ch: [{ w: 'img', a: { src: 'https://nabi.saro.me/logo/nabi-mark-demo.svg', alt: productName, w: '60' }, ch: [] }],
   },
   { w: 'p', a: { a: 'c' }, ch: [{ w: 'youtube', a: { v: '6j-gQmaZ9Zk', w: '60' }, ch: [] }] },
   { w: 'p', a: { h: 2 }, ch: ['Sources and further reading'] },
@@ -149,3 +149,5 @@ export const SAMPLE: unknown[] = [
     ],
   },
 ];
+
+export const SAMPLE = makeSample('NABI NOTE');

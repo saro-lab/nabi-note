@@ -63,7 +63,7 @@ Il JSON salva `a.side` e `a.w` del nodo `float` insieme ai blocchi interni. L’
 <p>Questo paragrafo prosegue accanto all’area.</p>
 ```
 
-L’esportazione Markdown conserva l’area come HTML. Non vengono importati stili CSS `float` arbitrari, quindi usa JSON o HTML generato da NABI NOTE per salvare e ripristinare. Collega le stesse ali e lo stesso CSS nell’editor, in SSR, nell’anteprima e nella vista pubblicata per mantenere lato e larghezza.
+L’esportazione Markdown conserva l’area come HTML. Non vengono importati stili CSS `float` arbitrari, quindi usa JSON o HTML generato da NABI NOTA per salvare e ripristinare. Collega le stesse ali e lo stesso CSS nell’editor, in SSR, nell’anteprima e nella vista pubblicata per mantenere lato e larghezza.
 
 ## Stili CSS
 

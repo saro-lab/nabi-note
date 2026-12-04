@@ -1,6 +1,6 @@
 ---
 layout: home
-title: NABI NOTE
+title: CATATAN NABI
 description: Editor WYSIWYG dengan model dokumen yang tahan lama.
 ---
 

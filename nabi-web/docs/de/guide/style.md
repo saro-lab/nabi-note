@@ -5,7 +5,7 @@ description: Konfigurieren Sie Farben, Schriftarten, Größen und den Dunkelmodu
 
 # CSS-Themes
 
-NABI NOTE verwendet dasselbe CSS zum Bearbeiten und für veröffentlichte Inhalte. Laden Sie das Paket-Stylesheet einmal und überschreiben Sie nur die Variablen, die Sie benötigen, auf einem Dienstcontainer.
+NABI NOTIZ verwendet dasselbe CSS zum Bearbeiten und für veröffentlichte Inhalte. Laden Sie das Paket-Stylesheet einmal und überschreiben Sie nur die Variablen, die Sie benötigen, auf einem Dienstcontainer.
 
 ```ts
 import 'nabi-note/nabi.css'

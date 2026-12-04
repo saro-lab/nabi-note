@@ -1,6 +1,6 @@
 ---
 layout: home
-title: NABI NOTE
+title: नाबी नोट
 description: एक टिकाऊ दस्तावेज़ मॉडल वाला WYSIWYG एडिटर।
 ---
 

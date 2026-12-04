@@ -33,7 +33,7 @@ Chỉnh sửa hoặc thay thế tài liệu trong lúc chọn tệp hay xử lý
 
 ## Cam kết API máy chủ
 
-NABI NOTE không gửi tệp tới máy chủ. Hàm `uploader` gửi một tệp tới máy chủ và khi thành công chỉ trả URL `https:` công khai hoặc đã xác thực. Cam kết API đơn giản nhất như sau.
+GHI CHÚ NA-BI không gửi tệp tới máy chủ. Hàm `uploader` gửi một tệp tới máy chủ và khi thành công chỉ trả URL `https:` công khai hoặc đã xác thực. Cam kết API đơn giản nhất như sau.
 
 ```text
 POST /api/uploads
@@ -58,7 +58,7 @@ Máy chủ không được chỉ tin tên tệp gốc, phần mở rộng hay MI
 
 ## Kết nối trình tải lên trong trình duyệt
 
-Ví dụ dưới đây là kết nối thực tế mà NABI NOTE mong đợi. Dùng `XMLHttpRequest` vì `fetch()` mặc định của trình duyệt không cung cấp tiến độ tải lên. Khi chỉ trả `url` từ máy chủ, ảnh được đưa vào khối ảnh và tệp khác thành liên kết đính kèm.
+Ví dụ dưới đây là kết nối thực tế mà GHI CHÚ NA-BI mong đợi. Dùng `XMLHttpRequest` vì `fetch()` mặc định của trình duyệt không cung cấp tiến độ tải lên. Khi chỉ trả `url` từ máy chủ, ảnh được đưa vào khối ảnh và tệp khác thành liên kết đính kèm.
 
 ```ts
 import {

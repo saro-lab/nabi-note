@@ -5,7 +5,7 @@ description: CSS variables ने संपादक आणि प्रका�
 
 # CSS थीम
 
-NABI NOTE संपादन आणि प्रकाशित मजकुरासाठी एकच CSS वापरते. package stylesheet एकदा लोड करा, नंतर service container वर लागणारे variablesच override करा.
+नाबी नोट संपादन आणि प्रकाशित मजकुरासाठी एकच CSS वापरते. package stylesheet एकदा लोड करा, नंतर service container वर लागणारे variablesच override करा.
 
 ```ts
 import 'nabi-note/nabi.css'

@@ -1,6 +1,6 @@
 ---
 title: CDN の使い方
-description: ビルドツールなしで NABI NOTE のブラウザー版を読み込みます。
+description: ビルドツールなしでナビノートのブラウザー版を読み込みます。
 ---
 
 <script setup>
@@ -13,7 +13,7 @@ import CdnDemo from '../../.vitepress/ui/CdnDemo.vue'
 
 <CdnDemo />
 
-## NABI NOTE での注意点
+## ナビノートでの注意点
 
 - 配布するコードでは、CSS とブラウザー JavaScript を同じバージョンに固定してください。`latest` のようにバージョンのない URL は、新しいリリースが出たときに動作が変わることがあります。
 - ブラウザーバンドルはルート API を `window.NabiNote` として公開します。`nabi-note/ssr`、`nabi-note/viewer`、`nabi-note/diff` は別々のグローバルバンドルとしては提供されません。

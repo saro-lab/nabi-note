@@ -1,6 +1,6 @@
 ---
 title: CDN 的使用方法
-description: 不使用构建工具，连接浏览器版 NABI NOTE 的示例。
+description: 不使用构建工具，连接浏览器版纳比笔记的示例。
 ---
 
 <script setup>
@@ -13,7 +13,7 @@ import CdnDemo from '../../.vitepress/ui/CdnDemo.vue'
 
 <CdnDemo />
 
-## NABI NOTE 注意事项
+## 纳比笔记注意事项
 
 - 部署代码中，请把 CSS 和浏览器 JavaScript 固定到同一个版本。像 `latest` 这样不写版本的 URL，可能会在新版本发布时改变行为。
 - 浏览器 bundle 通过 `window.NabiNote` 暴露 root API。`nabi-note/ssr`、`nabi-note/viewer`、`nabi-note/diff` 不会作为单独的全局 bundle 提供。

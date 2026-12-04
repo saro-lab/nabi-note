@@ -1,6 +1,6 @@
 ---
 title: Usar CDN
-description: Carga la versión para navegador de NABI NOTE sin una herramienta de compilación.
+description: Carga la versión para navegador de NABI NOTA sin una herramienta de compilación.
 ---
 
 <script setup>
@@ -13,7 +13,7 @@ En una página estática donde no resulta práctico instalar un paquete, carga l
 
 <CdnDemo />
 
-## Puntos a tener en cuenta en NABI NOTE
+## Puntos a tener en cuenta en NABI NOTA
 
 - En código desplegado, fija la misma versión para el CSS y el JavaScript del navegador. Una URL sin versión, como `latest`, puede cambiar de comportamiento cuando se publica una nueva versión.
 - El bundle del navegador expone la API raíz mediante `window.NabiNote`. `nabi-note/ssr`, `nabi-note/viewer` y `nabi-note/diff` no se publican como bundles globales separados.

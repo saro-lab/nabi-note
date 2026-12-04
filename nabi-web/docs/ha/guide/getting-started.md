@@ -1,6 +1,6 @@
 ---
 title: Asalin amfani
-description: Hanyar asali ta hada editan NABI NOTE a burauza, da adanawa da dawo da shi.
+description: Hanyar asali ta hada editan KUNDIN NABI a burauza, da adanawa da dawo da shi.
 ---
 
 # Asalin amfani

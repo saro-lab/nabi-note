@@ -63,7 +63,7 @@ JSON lưu `a.side` và `a.w` của nút `float` cùng với các khối bên tro
 <p>Đoạn văn này tiếp tục bên cạnh vùng.</p>
 ```
 
-Khi xuất Markdown, vùng được giữ dưới dạng HTML. Các kiểu CSS `float` tùy ý không được nhập, vì vậy hãy dùng JSON hoặc HTML do NABI NOTE tạo để lưu và khôi phục. Kết nối cùng các cánh và CSS ở trình soạn thảo, SSR, bản xem trước và màn hình đã xuất bản để giữ nguyên phía và chiều rộng.
+Khi xuất Markdown, vùng được giữ dưới dạng HTML. Các kiểu CSS `float` tùy ý không được nhập, vì vậy hãy dùng JSON hoặc HTML do GHI CHÚ NA-BI tạo để lưu và khôi phục. Kết nối cùng các cánh và CSS ở trình soạn thảo, SSR, bản xem trước và màn hình đã xuất bản để giữ nguyên phía và chiều rộng.
 
 ## Kiểu CSS
 

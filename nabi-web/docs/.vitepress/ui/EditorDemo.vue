@@ -569,7 +569,7 @@ function build(): void {
       nabi,
       registry,
       store: mod.browserFileStore(document),
-      name: () => 'nabi-note',
+      name: () => t('productName'),
       allowLocalUrls: true,
       locale: here,
     }) as never

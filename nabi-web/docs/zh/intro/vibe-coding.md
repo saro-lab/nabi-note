@@ -1,6 +1,6 @@
 ---
 title: AI 氛围编程
-description: 帮助编码 agent 读取当前公开 API 和文档边界，从而准确使用 NABI NOTE。
+description: 帮助编码 agent 读取当前公开 API 和文档边界，从而准确使用纳比笔记。
 ---
 
 # AI 氛围编程
@@ -12,7 +12,7 @@ description: 帮助编码 agent 读取当前公开 API 和文档边界，从而�
 填入你需要的框架和功能。
 
 ```text
-Build an editor with NABI NOTE (nabi-note).
+Build an editor with 纳比笔记 (nabi-note).
 First read https://nabi.saro.me/llms.txt, then read only the documents needed for this task.
 
 Environment: Vue 3 + TypeScript

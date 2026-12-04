@@ -1,6 +1,6 @@
 ---
 title: AI vibe coding
-description: Ajude agentes de codificação a usar o NABI NOTE com precisão, apoiando-os na API pública atual e nos limites da documentação.
+description: Ajude agentes de codificação a usar o NABI NOTA com precisão, apoiando-os na API pública atual e nos limites da documentação.
 ---
 
 # AI vibe coding
@@ -12,7 +12,7 @@ Para ferramentas de IA e automação, comece por [`llms.txt`](/llms.txt) e leia 
 Preencha o framework e os recursos de que você precisa.
 
 ```text
-Build an editor with NABI NOTE (nabi-note).
+Build an editor with NABI NOTA (nabi-note).
 First read https://nabi.saro.me/llms.txt, then read only the documents needed for this task.
 
 Environment: Vue 3 + TypeScript

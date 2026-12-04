@@ -33,7 +33,7 @@ Gyara ko maye gurbin takarda yayin zaɓen fayil ko aiki na bayan fage yana soke 
 
 ## Yarjejeniyar API na sabar
 
-NABI NOTE ba ya aika fayil zuwa sabar. Aikin `uploader` ne yake aika fayil guda zuwa sabar, kuma idan ya yi nasara ya mayar da URL na `https:` wanda jama'a ko masu izini kawai za su iya samu. Yarjejeniyar API mafi sauƙi ita ce kamar haka.
+KUNDIN NABI ba ya aika fayil zuwa sabar. Aikin `uploader` ne yake aika fayil guda zuwa sabar, kuma idan ya yi nasara ya mayar da URL na `https:` wanda jama'a ko masu izini kawai za su iya samu. Yarjejeniyar API mafi sauƙi ita ce kamar haka.
 
 ```text
 POST /api/uploads
@@ -58,7 +58,7 @@ Kada sabar ta amince da asalin sunan fayil, tsawo, ko MIME da mai bincike ya aik
 
 ## Haɗa mai loda a mai bincike
 
-Misalin da ke ƙasa shi ne ainihin haɗawar da NABI NOTE yake tsammani. Dalilin amfani da `XMLHttpRequest` shi ne `fetch()` na asali a mai bincike ba ya ba da ci gaban loda fayil. Idan kawai ka mayar da `url` da sabar ta amsa, hoto zai shiga tubalin hoto, sauran fayiloli kuma za su shiga mahaɗin abin da aka haɗa.
+Misalin da ke ƙasa shi ne ainihin haɗawar da KUNDIN NABI yake tsammani. Dalilin amfani da `XMLHttpRequest` shi ne `fetch()` na asali a mai bincike ba ya ba da ci gaban loda fayil. Idan kawai ka mayar da `url` da sabar ta amsa, hoto zai shiga tubalin hoto, sauran fayiloli kuma za su shiga mahaɗin abin da aka haɗa.
 
 ```ts
 import {

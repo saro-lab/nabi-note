@@ -41,9 +41,9 @@ viewer.unmount()
 
 Ikiwa hakuna kiangazio tofauti, au kiangazio hicho hakiwezi kushughulikia lugha, kitenganishi tokeni kilichojengwa ndani kisichohitaji utegemezi huipaka rangi badala yake. Span za tokeni zinazoingizwa na kiangazio zipo kwenye skrini pekee na haziandikwi tena kwenye JSON iliyohifadhiwa au HTML asili iliyochapishwa. `refresh()` na `unmount()` huondoa span hizo na kuunganisha tena kutoka kwenye msimbo asili wa sasa.
 
-### Jinsi Tovuti ya NABI Inavyounganisha Shiki
+### Jinsi Tovuti ya DAFTARI LA NABI Inavyounganisha Shiki
 
-Tovuti ya NABI hupakia kiangazio kwa nguvu ili Shiki isiingie kwenye skrini ya kwanza au kifurushi cha SSR. `loadCodeHighlighting()` katika `nabi-web/docs/.vitepress/src/highlight.ts` huunda kiini cha Shiki, kisha huchukua sarufi ya lugha tu wakati msimbo katika lugha hiyo unapohitajika kweli. Mfano hapa chini hutumia muunganisho huohuo katika mwonekano uliochapishwa.
+Tovuti ya DAFTARI LA NABI hupakia kiangazio kwa nguvu ili Shiki isiingie kwenye skrini ya kwanza au kifurushi cha SSR. `loadCodeHighlighting()` katika `nabi-web/docs/.vitepress/src/highlight.ts` huunda kiini cha Shiki, kisha huchukua sarufi ya lugha tu wakati msimbo katika lugha hiyo unapohitajika kweli. Mfano hapa chini hutumia muunganisho huohuo katika mwonekano uliochapishwa.
 
 ```ts
 import { attachViewer } from 'nabi-note/viewer'
@@ -64,7 +64,7 @@ viewer.unmount()
 
 Lugha inapoonekana kwa mara ya kwanza, upakuaji wa sarufi huanza. Hadi wakati huo, blokii huonyeshwa kwa kitenganishi tokeni kilichojengwa ndani au kama maandishi ya kawaida. Sarufi ikifika, `onGrammarLoaded()` huita `viewer.refresh()` na kupaka blokii rangi tena. Kwa njia hiyo lugha zinazohitajika pekee hupakuliwa, na sarufi inayochelewa kufika hutumika bila kuhamia ukurasa mwingine.
 
-Upande wa kihariri hutumia kitendakazi kilekile cha `highlight`. Onyesho la tovuti ya NABI hubadilisha `attach` chaguomsingi ya `codeWing` pekee kwa `makeCodeAttach({ highlight, version })`. `version` hubadilika kila sarufi inapofika, na hufanya kazi kama ishara ya kupaka tena msimbo ambao tayari umechorwa. Huduma huru inaweza kutekeleza muunganisho wa mwonekano uliochapishwa kwanza, kisha kuongeza mbinu hii ikiwa upakaji rangi wa Shiki unahitajika pia wakati wa kuhariri.
+Upande wa kihariri hutumia kitendakazi kilekile cha `highlight`. Onyesho la tovuti ya DAFTARI LA NABI hubadilisha `attach` chaguomsingi ya `codeWing` pekee kwa `makeCodeAttach({ highlight, version })`. `version` hubadilika kila sarufi inapofika, na hufanya kazi kama ishara ya kupaka tena msimbo ambao tayari umechorwa. Huduma huru inaweza kutekeleza muunganisho wa mwonekano uliochapishwa kwanza, kisha kuongeza mbinu hii ikiwa upakaji rangi wa Shiki unahitajika pia wakati wa kuhariri.
 
 ## Mitindo ya CSS
 

@@ -37,17 +37,28 @@
         </template>
       </div>
 
-      <div class="projects pt-3">
-        <div class="mb-1 px-2 text-[0.8rem] font-semibold opacity-60">{{ t('menu_projects') }}</div>
+      <div v-for="group in projectGroups" :key="group.key" class="projects mt-3 pt-3">
+        <div class="mb-1 px-2 text-[0.8rem] font-semibold opacity-60">{{ t(group.key) }}</div>
         <a
-          v-for="project in PROJECTS"
-          :key="project.name"
+          v-for="project in group.links"
+          :key="project.href"
           :href="project.href"
           target="_blank"
           rel="noreferrer"
           class="flex items-center gap-2 rounded px-2 py-1 g-link-hover"
         >
-          <img :src="project.icon" :alt="project.name" width="16" height="16" class="size-4 shrink-0" loading="lazy" />
+          <img
+            :src="project.icon"
+            alt=""
+            width="16"
+            height="16"
+            class="size-4 shrink-0"
+            :class="{
+              'scale-[0.875]': project.icon === '/logo/saro-lab.svg',
+              'scale-[1.375]': group.key === 'menu_nabi_family',
+            }"
+            loading="lazy"
+          />
           <span class="truncate">{{ project.name }}</span>
           <Icon name="open_in_new" class="ml-auto text-[0.85rem]! opacity-45" />
         </a>
@@ -61,17 +72,21 @@ import Icon from './Icon.vue'
 import { useData } from 'vitepress'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { navFor, isLink, type NavEntry } from '../src/nav.ts'
-import { PROJECTS } from '../src/projects.ts'
+import { PROJECTS, nabiFamilyLinks } from '../src/projects.ts'
 import { useRoot, useTranslate } from '../src/langs.ts'
 
 const props = defineProps<{ modelValue: boolean }>()
 const emit = defineEmits<{ 'update:modelValue': [boolean] }>()
 
-const { page, lang } = useData()
+const { page, lang, localeIndex } = useData()
 const { t } = useTranslate()
 const root = useRoot()
 
 const nav = computed(() => navFor(lang.value))
+const projectGroups = computed(() => [
+  { key: 'menu_projects', links: PROJECTS },
+  { key: 'menu_nabi_family', links: nabiFamilyLinks(localeIndex.value, t) },
+])
 
 const narrow = ref(false)
 const drawer = computed(() => narrow.value && props.modelValue)

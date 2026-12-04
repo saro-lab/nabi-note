@@ -4,7 +4,7 @@ import { caretAt, isCollapsed, ordered } from '../../caret/index.js';
 import { holders, replaceAt } from '../../doc/index.js';
 import type { Command } from '../../editor/index.js';
 import type { LocaleText } from '../../locale/index.js';
-import type { Wing } from '../../wing/index.js';
+import type { ContextControl, Wing } from '../../wing/index.js';
 import { blockOwnerAt, blocksBoundaryEscape, insertLump } from '../../wing/ops.js';
 
 const NAME: LocaleText = {
@@ -139,11 +139,20 @@ const UNWRAP: LocaleText = {
 };
 
 export const FLOAT_WIDTHS: readonly number[] = [20, 30, 40, 50];
-const widthOf = (value: unknown): number | null => {
-  if (typeof value !== 'string' && typeof value !== 'number') return null;
-  const width = Number(value);
-  return FLOAT_WIDTHS.includes(width) ? width : null;
-};
+
+export interface FloatWingOptions {
+  readonly widths?: readonly number[];
+}
+
+function configuredWidths(widths: readonly number[] = FLOAT_WIDTHS): readonly number[] {
+  if (!Array.isArray(widths)) throw new Error("'float' 의 widths 는 배열이어야 합니다");
+  if (widths.length === 0) return FLOAT_WIDTHS;
+  for (const width of widths) {
+    if (!Number.isInteger(width) || width < 1 || width > 100)
+      throw new Error("'float' 의 widths 에는 1부터 100까지의 정수를 지정해 주세요");
+  }
+  return [...new Set(widths)].sort((a, b) => a - b);
+}
 
 function unnest(nodes: readonly NabiNode[]): readonly NabiNode[] {
   return nodes.flatMap((node): readonly NabiNode[] => {
@@ -155,41 +164,6 @@ function unnest(nodes: readonly NabiNode[]): readonly NabiNode[] {
     return ch.every((child, i) => child === node.ch[i]) && ch.length === node.ch.length ? [node] : [{ ...node, ch }];
   });
 }
-
-function repairFloat(node: ElementNode): ElementNode {
-  const side = node.a?.['side'] === 'left' ? 'left' : 'right';
-  const w = widthOf(node.a?.['w']) ?? 40;
-  const children = unnest(node.ch);
-  const ch = children.length > 0 ? children : [{ w: P, ch: [] }];
-  if (
-    node.a?.['side'] === side &&
-    node.a?.['w'] === w &&
-    ch.length === node.ch.length &&
-    ch.every((v, i) => v === node.ch[i])
-  )
-    return node;
-  return { ...node, a: { side, w }, ch };
-}
-
-const insertFloat: Command = (doc, sel, args, env) => {
-  const [start, end] = ordered(sel);
-  if (start.path.length !== 1 || end.path.length !== 1) return null;
-  const side = args['side'] ?? 'right';
-  const w = args['w'] === undefined ? 40 : widthOf(args['w']);
-  if ((side !== 'left' && side !== 'right') || w === null) return null;
-  const a = start.path[0] ?? 0;
-  const b = end.path[0] ?? a;
-  const selected = !isCollapsed(sel);
-  const covered = doc.slice(a, b + 1);
-  if (selected && covered.some((node) => node.ch.some((child) => isElement(child) && child.w === 'float'))) return null;
-  const node: ElementNode = { w: 'float', a: { side, w }, ch: selected ? covered : [{ w: P, ch: [] }] };
-  if (!selected) {
-    const result = insertLump(doc, start, node, env);
-    return { doc: result.doc, selection: caretAt({ path: [...result.caret.path, 0, 0], offset: 0 }) };
-  }
-  const next = [...doc.slice(0, a), { w: P, ch: [node] }, ...doc.slice(b + 1)];
-  return { doc: next, selection: caretAt({ path: [a, 0, 0], offset: 0 }) };
-};
 
 const unwrapFloat: Command = (doc, sel, _args, env) => {
   const owner = blockOwnerAt(doc, sel.focus.path, 'float');
@@ -212,14 +186,6 @@ const setFloatSide: Command = (doc, sel, args) => {
   return { doc: replaceAt(doc, owner.path, [{ ...owner.node, a: { ...owner.node.a, side } }]), selection: sel };
 };
 
-const setFloatWidth: Command = (doc, sel, args) => {
-  const w = widthOf(args['w']);
-  if (w === null) return null;
-  const owner = blockOwnerAt(doc, sel.focus.path, 'float');
-  if (!owner || owner.node.a?.['w'] === w) return null;
-  return { doc: replaceAt(doc, owner.path, [{ ...owner.node, a: { ...owner.node.a, w } }]), selection: sel };
-};
-
 const FLOAT_CSS = `
 .nabi-ctx-group[data-wing="float"] .nabi-ctx-readout { min-inline-size: 3ch; }
 .nabi-content:has(> [data-nabi-p] > [data-nabi-float]) {
@@ -233,9 +199,10 @@ const FLOAT_CSS = `
 :is(.nabi-content, .nabi-diff-block) > [data-nabi-p]:has(> [data-nabi-float="left"]) {
   float: left; margin: 0 1em .75em 0;
 }
-:is(.nabi-content, .nabi-diff-block) > [data-nabi-p]:has(> [data-nabi-float-width="20"]) { --nabi-float-max: 20%; }
-:is(.nabi-content, .nabi-diff-block) > [data-nabi-p]:has(> [data-nabi-float-width="30"]) { --nabi-float-max: 30%; }
-:is(.nabi-content, .nabi-diff-block) > [data-nabi-p]:has(> [data-nabi-float-width="50"]) { --nabi-float-max: 50%; }
+${Array.from({ length: 100 }, (_, i) => {
+  const width = i + 1;
+  return `:is(.nabi-content, .nabi-diff-block) > [data-nabi-p]:has(> [data-nabi-float-width="${width}"]) { --nabi-float-max: ${width}%; }`;
+}).join('\n')}
 .nabi-content [data-nabi-float] { padding: .35em .5em; box-sizing: border-box; overflow-wrap: anywhere; }
 .nabi-content [data-nabi-float] > * { margin: 0; padding-block-end: .6em; }
 .nabi-content [data-nabi-float] > :last-child { padding-block-end: 0; }
@@ -259,66 +226,136 @@ const FLOAT_CSS = `
 }
 `;
 
-export const floatWing: Wing = {
-  w: 'float',
-  place: 'container',
-  holds: 'blocks',
-  basic: true,
-  noAlign: true,
-  attrs: ['side', 'w'],
-  repair: repairFloat,
-  onKey: (intent, doc, sel, env, owner) => blocksBoundaryEscape(intent, doc, sel, env, owner),
-  toHtml: (node, children, ctx) =>
-    ctx.element('div', children(), {
-      'data-nabi-float': node.a?.['side'] === 'left' ? 'left' : 'right',
-      'data-nabi-float-width': String(widthOf(node.a?.['w']) ?? 40),
-    }),
-  claim: (el, inner) =>
-    el.tag === 'div' && el.attrs['data-nabi-float'] !== undefined
-      ? [
-          {
-            w: 'float',
-            a: { side: el.attrs['data-nabi-float'] ?? 'right', w: el.attrs['data-nabi-float-width'] ?? 40 },
-            ch: inner(true),
-          },
-        ]
-      : null,
-  commands: { insertFloat, unwrapFloat, setFloatSide, setFloatWidth },
-  scopedCommands: [
-    'insertImage',
-    'commitUpload',
-    'insertYoutube',
-    'insertTable',
-    'insertDivider',
-    'toggleQuote',
-    'toggleDetails',
-    'toggleCode',
-    'toggleBulletList',
-    'toggleOrderedList',
-    'toggleTaskList',
-  ],
-  currentValue: (node) => String(node.a?.['side'] ?? 'right'),
-  button: { group: 'container', icon: 'float-float', label: NAME, action: { kind: 'command', command: 'insertFloat' } },
-  context: {
-    title: NAME,
-    controls: [
-      { kind: 'toggle', name: 'left', label: LEFT, token: 'left', command: 'setFloatSide', args: { side: 'left' } },
-      { kind: 'toggle', name: 'right', label: RIGHT, token: 'right', command: 'setFloatSide', args: { side: 'right' } },
-      {
-        kind: 'range',
-        name: 'width',
-        label: WIDTH,
-        command: 'setFloatWidth',
-        argKey: 'w',
-        attr: 'w',
-        rest: '40',
-        readout: true,
-        values: FLOAT_WIDTHS.map((value) => ({ value, label: { en: `${value}%` } })),
-      },
-      { kind: 'button', name: 'unwrap', icon: 'float-unwrap', label: UNWRAP, command: 'unwrapFloat' },
-    ],
-  },
-  styles: FLOAT_CSS,
-};
+export function makeFloatWing(options: FloatWingOptions = {}): Wing {
+  const widths = configuredWidths(options.widths);
+  const defaultWidth = widths.includes(40) ? 40 : widths[0]!;
+  const widthOf = (value: unknown): number | null => {
+    if (typeof value !== 'string' && typeof value !== 'number') return null;
+    const width = Number(value);
+    return widths.includes(width) ? width : null;
+  };
 
-$markBuiltinAttrOwner(floatWing, ['float']);
+  function repairFloat(node: ElementNode): ElementNode {
+    const side = node.a?.['side'] === 'left' ? 'left' : 'right';
+    const w = widthOf(node.a?.['w']) ?? defaultWidth;
+    const children = unnest(node.ch);
+    const ch = children.length > 0 ? children : [{ w: P, ch: [] }];
+    if (
+      node.a?.['side'] === side &&
+      node.a?.['w'] === w &&
+      ch.length === node.ch.length &&
+      ch.every((v, i) => v === node.ch[i])
+    )
+      return node;
+    return { ...node, a: { side, w }, ch };
+  }
+
+  const insertFloat: Command = (doc, sel, args, env) => {
+    const [start, end] = ordered(sel);
+    if (start.path.length !== 1 || end.path.length !== 1) return null;
+    const side = args['side'] ?? 'right';
+    const w = args['w'] === undefined ? defaultWidth : widthOf(args['w']);
+    if ((side !== 'left' && side !== 'right') || w === null) return null;
+    const a = start.path[0] ?? 0;
+    const b = end.path[0] ?? a;
+    const selected = !isCollapsed(sel);
+    const covered = doc.slice(a, b + 1);
+    if (selected && covered.some((node) => node.ch.some((child) => isElement(child) && child.w === 'float')))
+      return null;
+    const node: ElementNode = { w: 'float', a: { side, w }, ch: selected ? covered : [{ w: P, ch: [] }] };
+    if (!selected) {
+      const result = insertLump(doc, start, node, env);
+      return { doc: result.doc, selection: caretAt({ path: [...result.caret.path, 0, 0], offset: 0 }) };
+    }
+    const next = [...doc.slice(0, a), { w: P, ch: [node] }, ...doc.slice(b + 1)];
+    return { doc: next, selection: caretAt({ path: [a, 0, 0], offset: 0 }) };
+  };
+
+  const setFloatWidth: Command = (doc, sel, args) => {
+    const w = widthOf(args['w']);
+    if (w === null) return null;
+    const owner = blockOwnerAt(doc, sel.focus.path, 'float');
+    if (!owner || owner.node.a?.['w'] === w) return null;
+    return { doc: replaceAt(doc, owner.path, [{ ...owner.node, a: { ...owner.node.a, w } }]), selection: sel };
+  };
+
+  const widthControl: ContextControl = {
+    kind: 'range',
+    name: 'width',
+    label: WIDTH,
+    command: 'setFloatWidth',
+    argKey: 'w',
+    attr: 'w',
+    rest: String(defaultWidth),
+    readout: true,
+    values: widths.map((value) => ({ value, label: { en: `${value}%` } })),
+  };
+  const wing: Wing = {
+    w: 'float',
+    place: 'container',
+    holds: 'blocks',
+    basic: true,
+    noAlign: true,
+    attrs: ['side', 'w'],
+    repair: repairFloat,
+    onKey: (intent, doc, sel, env, owner) => blocksBoundaryEscape(intent, doc, sel, env, owner),
+    toHtml: (node, children, ctx) =>
+      ctx.element('div', children(), {
+        'data-nabi-float': node.a?.['side'] === 'left' ? 'left' : 'right',
+        'data-nabi-float-width': String(widthOf(node.a?.['w']) ?? defaultWidth),
+      }),
+    claim: (el, inner) =>
+      el.tag === 'div' && el.attrs['data-nabi-float'] !== undefined
+        ? [
+            {
+              w: 'float',
+              a: { side: el.attrs['data-nabi-float'] ?? 'right', w: el.attrs['data-nabi-float-width'] ?? defaultWidth },
+              ch: inner(true),
+            },
+          ]
+        : null,
+    commands: { insertFloat, unwrapFloat, setFloatSide, setFloatWidth },
+    scopedCommands: [
+      'insertImage',
+      'commitUpload',
+      'insertYoutube',
+      'insertTable',
+      'insertDivider',
+      'toggleQuote',
+      'toggleDetails',
+      'toggleCode',
+      'toggleBulletList',
+      'toggleOrderedList',
+      'toggleTaskList',
+    ],
+    currentValue: (node) => String(node.a?.['side'] ?? 'right'),
+    button: {
+      group: 'container',
+      icon: 'float-float',
+      label: NAME,
+      action: { kind: 'command', command: 'insertFloat' },
+    },
+    context: {
+      title: NAME,
+      controls: [
+        { kind: 'toggle', name: 'left', label: LEFT, token: 'left', command: 'setFloatSide', args: { side: 'left' } },
+        {
+          kind: 'toggle',
+          name: 'right',
+          label: RIGHT,
+          token: 'right',
+          command: 'setFloatSide',
+          args: { side: 'right' },
+        },
+        ...(widths.length > 1 ? [widthControl] : []),
+        { kind: 'button', name: 'unwrap', icon: 'float-unwrap', label: UNWRAP, command: 'unwrapFloat' },
+      ],
+    },
+    styles: FLOAT_CSS,
+  };
+
+  $markBuiltinAttrOwner(wing, ['float']);
+  return wing;
+}
+
+export const floatWing: Wing = makeFloatWing();

@@ -1,6 +1,6 @@
 ---
 title: CDN kullanımı
-description: Derleme aracı olmadan tarayıcı için NABI NOTE bağlama örneği.
+description: Derleme aracı olmadan tarayıcı için NABİ NOT'u bağlama örneği.
 ---
 
 <script setup>
@@ -9,11 +9,11 @@ import CdnDemo from '../../.vitepress/ui/CdnDemo.vue'
 
 # CDN kullanımı
 
-Paketi yüklemenin zor olduğu statik sayfalarda NABI NOTE tarayıcı paketini ve CSS'sini CDN üzerinden yükleyebilirsiniz. Aşağıdaki örnek, derleme sırasında paket sürümünü otomatik olarak okuyup adresleri oluşturur ve düzenleyiciyi genel `NabiNote` nesnesiyle kurar.
+Paketi yüklemenin zor olduğu statik sayfalarda NABİ NOT'un tarayıcı paketini ve CSS dosyasını CDN üzerinden yükleyebilirsiniz. Aşağıdaki örnek, derleme sırasında paket sürümünü otomatik olarak okuyup adresleri oluşturur ve düzenleyiciyi genel `NabiNote` nesnesiyle kurar.
 
 <CdnDemo />
 
-## NABI NOTE'ta dikkat edilmesi gerekenler
+## NABİ NOT'ta dikkat edilmesi gerekenler
 
 - Dağıtım kodunda CSS ve tarayıcı JavaScript'i için aynı sabit sürümü kullanın. `latest` gibi sürümü olmayan bir adres, yeni sürüm çıktığı gün davranışı değiştirebilir.
 - Tarayıcı paketi kök API'yi `window.NabiNote` olarak sunar. `nabi-note/ssr`, `nabi-note/viewer` ve `nabi-note/diff` için ayrı genel paketler yoktur.

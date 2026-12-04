@@ -23,7 +23,7 @@ export function cdnDemoHtml(lang: string): string {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NABI NOTE</title>
+  <title>${translate(lang, 'productName')}</title>
   <link rel="stylesheet" href="${CDN_SHEET}">
   <style>
     html, body { height: 100%; margin: 0; }

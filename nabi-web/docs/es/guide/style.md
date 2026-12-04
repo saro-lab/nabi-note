@@ -5,7 +5,7 @@ description: Configura colores, fuentes, tamaños y modo oscuro para el editor y
 
 # Temas CSS
 
-NABI NOTE aplica el mismo CSS al editor y a la pantalla publicada. La forma más segura es cargar una vez el CSS del paquete y sobrescribir solo las variables CSS necesarias en el contenedor de tu servicio.
+NABI NOTA aplica el mismo CSS al editor y a la pantalla publicada. La forma más segura es cargar una vez el CSS del paquete y sobrescribir solo las variables CSS necesarias en el contenedor de tu servicio.
 
 ```ts
 import 'nabi-note/nabi.css'

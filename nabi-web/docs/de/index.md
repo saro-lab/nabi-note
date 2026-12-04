@@ -1,6 +1,6 @@
 ---
 layout: home
-title: NABI NOTE
+title: NABI NOTIZ
 description: Ein WYSIWYG-Editor mit einem robusten Dokumentmodell.
 ---
 

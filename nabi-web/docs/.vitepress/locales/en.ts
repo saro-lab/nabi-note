@@ -1,5 +1,6 @@
 export const en = {
-  title: "NABI NOTE - Nabi Note, an open-source WYSIWYG editor",
+  productName: 'NABI NOTE',
+  title: "NABI NOTE — an open-source WYSIWYG editor",
   menu_inline_footnote: "Footnote",
   demo_html_footnote: "<p>WYSIWYG<sup data-nabi-fn=\"WYSIWYG stands for ‘What You See Is What You Get’: the result looks like what you see while editing.\">[1]</sup></p>",
   label: 'English',
@@ -25,6 +26,10 @@ export const en = {
 
 
   menu_projects: 'Projects',
+  menu_nabi_family: 'NABI Family',
+  nabi_view_name: 'NABI View',
+  nabi_player_name: 'NABI Player',
+  nabi_screen_name: 'NABI Screen',
 
   menu_inline: 'Inline',
   menu_inline_bold: 'Bold',

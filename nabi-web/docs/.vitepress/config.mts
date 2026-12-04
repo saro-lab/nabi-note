@@ -20,7 +20,6 @@ const NABI_CSS = existsSync(NABI_CSS_LOCAL)
   : createRequire(import.meta.url).resolve('nabi-note/nabi.css')
 
 const SITE_HOST = 'https://nabi.saro.me'
-const SITE_NAME = 'NABI NOTE'
 const SITE_TITLE = messages[DEFAULT_LOCALE].title
 const SITE_DESC = messages[DEFAULT_LOCALE].description
 
@@ -55,12 +54,7 @@ export default defineConfig({
     ['script', { async: '', src: `https://www.googletagmanager.com/gtag/js?id=${GA_ID}` }],
     ['meta', { name: 'viewport', content: 'width=device-width,initial-scale=1,interactive-widget=resizes-content' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:image', content: `${SITE_HOST}/og.png` }],
-    ['meta', { property: 'og:image:type', content: 'image/png' }],
-    ['meta', { property: 'og:image:width', content: '1200' }],
-    ['meta', { property: 'og:image:height', content: '630' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:image', content: `${SITE_HOST}/og.png` }],
   ],
   sitemap: { hostname: SITE_HOST },
   transformPageData(pageData) {
@@ -71,6 +65,7 @@ export default defineConfig({
     const url = locale ? `${SITE_HOST}/${locale}${path}` : SITE_HOST
     const title = isSitePage || !pageData.title ? siteTitle : `${siteTitle} | ${pageData.title}`
     const description = pageData.description || localized.description
+    const shareImage = locale && locale !== DEFAULT_LOCALE ? `${SITE_HOST}/og/${locale}.png` : `${SITE_HOST}/og.png`
 
     pageData.title = title
     pageData.titleTemplate = false
@@ -78,7 +73,14 @@ export default defineConfig({
     const head: HeadConfig[] = [
       ['link', { rel: 'canonical', href: url }],
       ['meta', { property: 'og:url', content: url }],
-      ['meta', { property: 'og:site_name', content: siteTitle }],
+      ['meta', { property: 'og:site_name', content: localized.productName }],
+      ['meta', { property: 'og:image', content: shareImage }],
+      ['meta', { property: 'og:image:type', content: 'image/png' }],
+      ['meta', { property: 'og:image:width', content: '1200' }],
+      ['meta', { property: 'og:image:height', content: '630' }],
+      ['meta', { property: 'og:image:alt', content: siteTitle }],
+      ['meta', { name: 'twitter:image', content: shareImage }],
+      ['meta', { name: 'twitter:image:alt', content: siteTitle }],
       ['meta', { property: 'og:title', content: title }],
       ['meta', { name: 'twitter:title', content: title }],
       ['meta', { property: 'og:description', content: description }],
@@ -104,7 +106,7 @@ export default defineConfig({
         url,
         description,
         inLanguage: locale || DEFAULT_LOCALE,
-        publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_HOST },
+        publisher: { '@type': 'Organization', name: localized.productName, url: SITE_HOST },
       }),
     ])
 

@@ -3,7 +3,25 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Dates use Korea Standard Time (KST).
 
-## [1.6.3] - Unreleased
+## [1.6.4] - Unreleased
+
+### Added
+
+- Use `makeFloatWing({ widths })` or `wings().use('float', { widths })` to configure the available maximum widths for floats. The defaults are 20%, 30%, 40%, and 50%. Setting a single width hides the width control in the context toolbar.
+- Added a NABI Family section below Projects in the documentation. Its links open the SARO Lab pages for NABI View, NABI Player, and NABI Screen directly in the current documentation language.
+
+### Changed
+
+- Upgraded the editor tests to jsdom 31 and updated Playwright, Vite, and the documentation site's development tools. The editor and documentation site use TypeScript 7.0.2 for type checking.
+- Building or testing the editor from source requires Node.js `^22.22.2 || ^24.15.0 || >=26.0.0`. The published package continues to support SSR on Node.js 20 and later.
+- Localized the product name in documentation, demos, and link previews. Korean uses “나비 노트”, and languages with letter case use the full name in uppercase according to local spelling rules.
+- Updated the SARO Lab icon in the documentation’s Projects menu to the new flask logo.
+
+### Fixed
+
+- In Firefox, you can drag a YouTube video by its grip without selecting it first. Fixed an error when the pointer crossed the player frame during a drag.
+
+## [1.6.3] - 2026-11-22
 
 ### Added
 

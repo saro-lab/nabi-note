@@ -33,7 +33,7 @@ Kuhariri au kubadilisha hati wakati wa kuchagua faili au uchakataji usiolandanis
 
 ## Mkataba wa API ya Seva
 
-NABI NOTE haitumi faili kwenye seva yako yenyewe. Kitendakazi cha `uploader` hutuma faili moja kwenye seva, na kikifaulu hurudisha URL ya `https:` ya umma au inayohitaji uthibitishaji pekee. Mkataba rahisi zaidi wa API unaonekana hivi.
+DAFTARI LA NABI halitumi faili kwenye seva yako lenyewe. Kitendakazi cha `uploader` hutuma faili moja kwenye seva, na kikifaulu hurudisha URL ya `https:` ya umma au inayohitaji uthibitishaji pekee. Mkataba rahisi zaidi wa API unaonekana hivi.
 
 ```text
 POST /api/uploads
@@ -58,7 +58,7 @@ Seva haipaswi kuamini jina asili la faili, kiendelezi au thamani ya MIME inayotu
 
 ## Kuunganisha Kipakiaji Kwenye Kivinjari
 
-Mfano hapa chini ni muunganisho halisi ambao NABI NOTE inatarajia. Unatumia `XMLHttpRequest` kwa sababu `fetch()` ya kawaida ya kivinjari haitoi maendeleo ya upakiaji. Rudisha `url` pekee kutoka kwenye jibu la seva; picha huwa blokii za picha, na faili nyingine huwa viungo vya viambatisho.
+Mfano hapa chini ni muunganisho halisi ambao DAFTARI LA NABI linatarajia. Unatumia `XMLHttpRequest` kwa sababu `fetch()` ya kawaida ya kivinjari haitoi maendeleo ya upakiaji. Rudisha `url` pekee kutoka kwenye jibu la seva; picha huwa blokii za picha, na faili nyingine huwa viungo vya viambatisho.
 
 ```ts
 import {

@@ -33,7 +33,7 @@ const selected = wings()
 
 ## সার্ভার API চুক্তি
 
-NABI NOTE নিজে আপনার সার্ভারে ফাইল পাঠায় না। `uploader` ফাংশনটি একটি করে ফাইল সার্ভারে পাঠায় এবং সফল হলে কেবল একটি public বা authenticated `https:` URL ফেরত দেয়। সবচেয়ে সহজ API চুক্তিটি এমন।
+নাবি নোট নিজে আপনার সার্ভারে ফাইল পাঠায় না। `uploader` ফাংশনটি একটি করে ফাইল সার্ভারে পাঠায় এবং সফল হলে কেবল একটি public বা authenticated `https:` URL ফেরত দেয়। সবচেয়ে সহজ API চুক্তিটি এমন।
 
 ```text
 POST /api/uploads
@@ -58,7 +58,7 @@ Content-Type: multipart/form-data
 
 ## ব্রাউজারে আপলোডার যুক্ত করা
 
-নিচের উদাহরণটি NABI NOTE যে বাস্তব সংযোগ প্রত্যাশা করে তা দেখায়। এটি `XMLHttpRequest` ব্যবহার করে, কারণ ব্রাউজারের মানক `fetch()` upload progress দেয় না। সার্ভারের response থেকে কেবল `url` ফেরত দিন; ছবি image block হবে, আর অন্য ফাইল attachment link হবে।
+নিচের উদাহরণটি নাবি নোট যে বাস্তব সংযোগ প্রত্যাশা করে তা দেখায়। এটি `XMLHttpRequest` ব্যবহার করে, কারণ ব্রাউজারের মানক `fetch()` upload progress দেয় না। সার্ভারের response থেকে কেবল `url` ফেরত দিন; ছবি image block হবে, আর অন্য ফাইল attachment link হবে।
 
 ```ts
 import {

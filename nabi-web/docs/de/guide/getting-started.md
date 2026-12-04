@@ -1,6 +1,6 @@
 ---
 title: Grundlegende Verwendung
-description: Erstellen Sie einen browserbasierten NABI NOTE-Editor, und speichern Sie sowie stellen Sie seine Dokumente wieder her.
+description: Erstellen Sie einen browserbasierten Editor mit NABI NOTIZ und lernen Sie, seine Dokumente zu speichern und wiederherzustellen.
 ---
 
 # Grundlegende Verwendung
@@ -126,7 +126,7 @@ Verwenden Sie `setHtml()`, um externes HTML zu importieren. Der Browser-Editor s
 nabi.setHtml('<p>Imported document</p>')
 ```
 
-Sowohl JSON als auch HTML sind nicht vertrauenswürdige Eingaben. NABI NOTE liest sie durch die registrierten wings und deren erlaubte Regeln, aber das ersetzt keine Upload-Autorisierung oder die Sicherheitsrichtlinie Ihres Dienstes.
+Sowohl JSON als auch HTML sind nicht vertrauenswürdige Eingaben. NABI NOTIZ liest sie durch die registrierten wings und deren erlaubte Regeln, aber das ersetzt keine Upload-Autorisierung oder die Sicherheitsrichtlinie Ihres Dienstes.
 
 ## Häufige APIs
 

@@ -1,6 +1,6 @@
 ---
 title: Yapay zekâyla vibe coding
-description: Kodlama ajanlarının güncel açık API'yi ve belge sınırlarını okuyarak NABI NOTE'u doğru kullanmasına yardım edin.
+description: Kodlama ajanlarının güncel açık API'yi ve belge sınırlarını okuyarak NABİ NOT'u doğru kullanmasına yardım edin.
 ---
 
 # Yapay zekâyla vibe coding
@@ -12,7 +12,7 @@ Yapay zekâ ve otomasyon araçları için [`llms.txt`](/llms.txt) ile başlayın
 Aşağıdaki örnekte yalnızca kullandığınız framework'ü ve gereken özellikleri doldurun.
 
 ```text
-NABI NOTE (nabi-note) ile bir düzenleyici oluşturun.
+NABİ NOT (nabi-note) ile bir düzenleyici oluşturun.
 Önce https://nabi.saro.me/llms.txt dosyasını okuyun, ardından yalnızca bu iş için gerekli belgeleri okuyun.
 
 Ortam: Vue 3 + TypeScript

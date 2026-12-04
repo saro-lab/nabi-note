@@ -1,6 +1,6 @@
 ---
 title: Vibe coding AI
-description: Bantu agen coding memakai NABI NOTE secara akurat berdasarkan API publik saat ini dan batas dokumentasinya.
+description: Bantu agen coding memakai CATATAN NABI secara akurat berdasarkan API publik saat ini dan batas dokumentasinya.
 ---
 
 # Vibe coding AI
@@ -12,7 +12,7 @@ Untuk AI dan alat otomatisasi, mulai dari [`llms.txt`](/llms.txt) lalu baca hany
 Isi kerangka kerja dan fitur yang Anda perlukan.
 
 ```text
-Build an editor with NABI NOTE (nabi-note).
+Build an editor with CATATAN NABI (nabi-note).
 First read https://nabi.saro.me/llms.txt, then read only the documents needed for this task.
 
 Environment: Vue 3 + TypeScript

@@ -33,7 +33,7 @@ Mengedit atau mengganti dokumen selama pemilihan file atau pemrosesan asinkron m
 
 ## Kontrak API server
 
-NABI NOTE tidak mengirim file ke server Anda dengan sendirinya. Fungsi `uploader` mengirim satu file ke server, lalu jika berhasil hanya mengembalikan URL `https:` publik atau yang diautentikasi. Kontrak API paling sederhana tampak seperti ini.
+CATATAN NABI tidak mengirim file ke server Anda dengan sendirinya. Fungsi `uploader` mengirim satu file ke server, lalu jika berhasil hanya mengembalikan URL `https:` publik atau yang diautentikasi. Kontrak API paling sederhana tampak seperti ini.
 
 ```text
 POST /api/uploads
@@ -58,7 +58,7 @@ Server tidak boleh hanya mempercayai nama file asli, ekstensi, atau nilai MIME y
 
 ## Menghubungkan uploader di browser
 
-Contoh di bawah ini adalah integrasi nyata yang diharapkan NABI NOTE. Contoh memakai `XMLHttpRequest` karena `fetch()` standar browser tidak menyediakan progres upload. Kembalikan hanya `url` dari respons server; gambar menjadi blok gambar dan file lainnya menjadi tautan lampiran.
+Contoh di bawah ini adalah integrasi nyata yang diharapkan CATATAN NABI. Contoh memakai `XMLHttpRequest` karena `fetch()` standar browser tidak menyediakan progres upload. Kembalikan hanya `url` dari respons server; gambar menjadi blok gambar dan file lainnya menjadi tautan lampiran.
 
 ```ts
 import {

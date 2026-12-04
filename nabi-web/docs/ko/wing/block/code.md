@@ -46,9 +46,9 @@ viewer.unmount()
 색칠합니다. 하이라이터가 넣는 토큰 span은 화면에만 존재하며 저장 JSON이나 게시 HTML 원본에는
 남지 않습니다. `refresh()`와 `unmount()`는 이 span을 지우고 현재 원본 코드로 다시 연결합니다.
 
-### NABI 웹사이트의 Shiki 연결 방식
+### 나비 노트 웹사이트의 Shiki 연결 방식
 
-NABI 웹사이트는 Shiki를 첫 화면과 SSR 번들에서 제외하기 위해 하이라이터를 동적으로 불러옵니다.
+나비 노트 웹사이트는 Shiki를 첫 화면과 SSR 번들에서 제외하기 위해 하이라이터를 동적으로 불러옵니다.
 `nabi-web/docs/.vitepress/src/highlight.ts`의 `loadCodeHighlighting()`은 Shiki core를 만들고,
 코드 언어가 실제로 필요해질 때 그 언어 문법만 가져옵니다. 아래는 게시 화면에서 쓰는 같은
 연결 방식입니다.
@@ -74,7 +74,7 @@ viewer.unmount()
 보입니다. 문법이 도착하면 `onGrammarLoaded()`가 `viewer.refresh()`를 호출해 다시 색칠합니다.
 그래서 필요한 언어만 내려받고, 늦게 도착한 문법도 다음 화면 이동 없이 반영됩니다.
 
-편집기 쪽도 같은 `highlight` 함수를 사용합니다. NABI 웹사이트의 데모는 기본 `codeWing`의
+편집기 쪽도 같은 `highlight` 함수를 사용합니다. 나비 노트 웹사이트의 데모는 기본 `codeWing`의
 `attach`만 `makeCodeAttach({ highlight, version })`으로 교체합니다. `version`은 문법이 하나
 도착할 때마다 바뀌는 값이며, 이미 그린 코드도 다시 색칠하게 하는 표시입니다. 독립된 서비스는
 먼저 게시 화면 연결만 구현하고, 편집 중에도 Shiki 색칠이 꼭 필요할 때 이 방식을 추가하면 됩니다.

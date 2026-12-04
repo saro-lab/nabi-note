@@ -1,5 +1,5 @@
 import { createContentLoader } from 'vitepress'
-
+import { messages, type LocaleCode } from '../locales/index.ts'
 
 function clean(html?: string): string {
   return (
@@ -23,7 +23,7 @@ export interface SearchDoc {
   readonly text: string
 }
 
-export function localeIndex(locale: string) {
+export function localeIndex(locale: LocaleCode) {
   return createContentLoader(`${locale}/**/*.md`, {
     includeSrc: false,
     render: true,
@@ -32,7 +32,7 @@ export function localeIndex(locale: string) {
         const firstHeading = clean(html?.match(/<h1[^>]*>(.*?)<\/h1>/i)?.[1])
         return {
           id: url,
-          title: clean(frontmatter.title as string | undefined) || firstHeading || 'NABI NOTE',
+          title: clean(frontmatter.title as string | undefined) || firstHeading || messages[locale].productName,
           text: clean(html),
         }
       })

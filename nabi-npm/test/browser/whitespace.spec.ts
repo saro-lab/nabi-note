@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './clipboard.js';
 
 for (const format of ['custom', 'html', 'plain']) {
   for (const sample of [
@@ -23,14 +24,14 @@ for (const format of ['custom', 'html', 'plain']) {
           selection.removeAllRanges();
           selection.addRange(range);
           const copied = new DataTransfer();
-          root.dispatchEvent(new ClipboardEvent('copy', { clipboardData: copied, bubbles: true, cancelable: true }));
+          root.dispatchEvent(window.createTestClipboardEvent('copy', copied));
           const transfer = new DataTransfer();
           const types = format === 'custom' ? [...copied.types] : [format === 'html' ? 'text/html' : 'text/plain'];
           for (const type of types) transfer.setData(type, copied.getData(type));
           nabi.setJson([{ w: 'p', ch: [] }]);
           root.focus();
           nabi.select({ anchor: { path: [0], offset: 0 }, focus: { path: [0], offset: 0 } });
-          root.dispatchEvent(new ClipboardEvent('paste', { clipboardData: transfer, bubbles: true, cancelable: true }));
+          root.dispatchEvent(window.createTestClipboardEvent('paste', transfer));
           return {
             html: copied.getData('text/html'),
             plain: copied.getData('text/plain'),
@@ -61,7 +62,7 @@ test('typed leading spaces survive HTML clipboard, storage, and preview', async 
     selection.removeAllRanges();
     selection.addRange(range);
     const data = new DataTransfer();
-    root.dispatchEvent(new ClipboardEvent('copy', { clipboardData: data, bubbles: true, cancelable: true }));
+    root.dispatchEvent(window.createTestClipboardEvent('copy', data));
     return data.getData('text/html');
   });
   const expected = [' abc', '   def'];
@@ -75,7 +76,7 @@ test('typed leading spaces survive HTML clipboard, storage, and preview', async 
     nabi.select({ anchor: { path: [0], offset: 0 }, focus: { path: [0], offset: 0 } });
     const data = new DataTransfer();
     data.setData('text/html', html);
-    root.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+    root.dispatchEvent(window.createTestClipboardEvent('paste', data));
     const saved = nabi.getJson();
     nabi.setJson(saved);
     nabi.setHtml(nabi.getHtml());

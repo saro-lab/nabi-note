@@ -5,7 +5,7 @@ description: CSS variables से editor और published content के रं�
 
 # CSS थीम
 
-NABI NOTE editing और published content में समान CSS उपयोग करता है। package stylesheet एक बार load करें और service container पर केवल आवश्यक variables override करें।
+नाबी नोट editing और published content में समान CSS उपयोग करता है। package stylesheet एक बार load करें और service container पर केवल आवश्यक variables override करें।
 
 ```ts
 import 'nabi-note/nabi.css'

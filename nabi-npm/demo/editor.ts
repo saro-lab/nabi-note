@@ -125,7 +125,7 @@ export function standEditor(hosts: EditorHosts, options: StandOptions = {}): Sto
         nabi,
         registry,
         store: browserFileStore(owner),
-        name: () => 'nabi-note',
+        name: () => 'NABI NOTE',
         allowLocalUrls: true,
         ...(locale ? { locale } : {}),
       });

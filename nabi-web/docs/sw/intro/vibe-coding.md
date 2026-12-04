@@ -1,6 +1,6 @@
 ---
 title: Uandishi wa msimbo kwa mtindo wa AI
-description: Huwasaidia mawakala wa programu kutumia NABI NOTE kwa usahihi kwa kuzingatia API yake ya sasa ya umma na mipaka ya nyaraka.
+description: Huwasaidia mawakala wa programu kutumia DAFTARI LA NABI kwa usahihi kwa kuzingatia API yake ya sasa ya umma na mipaka ya nyaraka.
 ---
 
 # Uandishi wa msimbo kwa mtindo wa AI
@@ -12,7 +12,7 @@ Kwa zana za AI na otomatiki, anza na [`llms.txt`](/llms.txt) kisha soma nyaraka 
 Jaza framework na vipengele unavyohitaji katika mfano ufuatao.
 
 ```text
-Tengeneza kihariri kwa NABI NOTE (nabi-note).
+Tengeneza kihariri kwa DAFTARI LA NABI (nabi-note).
 Kwanza soma https://nabi.saro.me/llms.txt, kisha soma nyaraka zinazohitajika kwa kazi hii pekee.
 
 Mazingira: Vue 3 + TypeScript

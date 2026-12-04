@@ -1,6 +1,6 @@
 ---
 title: Sử dụng CDN
-description: Ví dụ kết nối NABI NOTE cho trình duyệt mà không cần công cụ build.
+description: Ví dụ kết nối GHI CHÚ NA-BI cho trình duyệt mà không cần công cụ build.
 ---
 
 <script setup>
@@ -9,11 +9,11 @@ import CdnDemo from '../../.vitepress/ui/CdnDemo.vue'
 
 # Sử dụng CDN
 
-Trên trang tĩnh khó cài đặt gói, bạn có thể tải bundle trình duyệt và CSS của NABI NOTE từ CDN. Ví dụ dưới đây tự đọc phiên bản gói khi build để tạo địa chỉ, rồi lắp ráp trình soạn thảo bằng đối tượng toàn cục `NabiNote`.
+Trên trang tĩnh khó cài đặt gói, bạn có thể tải bundle trình duyệt và CSS của GHI CHÚ NA-BI từ CDN. Ví dụ dưới đây tự đọc phiên bản gói khi build để tạo địa chỉ, rồi lắp ráp trình soạn thảo bằng đối tượng toàn cục `NabiNote`.
 
 <CdnDemo />
 
-## Điều cần kiểm tra trong NABI NOTE
+## Điều cần kiểm tra trong GHI CHÚ NA-BI
 
 - Trong mã triển khai, dùng cùng một phiên bản cố định cho CSS và JavaScript trình duyệt. Địa chỉ không có phiên bản như `latest` có thể thay đổi hành vi khi có bản phát hành mới.
 - Bundle trình duyệt cung cấp API gốc dưới dạng `window.NabiNote`. Không có bundle toàn cục riêng cho `nabi-note/ssr`, `nabi-note/viewer` và `nabi-note/diff`.

@@ -1,6 +1,6 @@
 ---
 title: Temel kullanım
-description: Tarayıcıda NABI NOTE düzenleyicisini kurmanın, kaydetmenin ve geri yüklemenin temel akışı.
+description: Tarayıcıda NABİ NOT düzenleyicisini kurmanın, kaydetmenin ve geri yüklemenin temel akışı.
 ---
 
 # Temel kullanım

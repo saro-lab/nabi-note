@@ -1,6 +1,6 @@
 ---
 layout: home
-title: NABI NOTE
+title: นาบีโน้ต
 description: ตัวแก้ไข WYSIWYG ที่มีโมเดลเอกสารทนทาน
 ---
 

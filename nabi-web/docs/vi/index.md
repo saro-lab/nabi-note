@@ -1,6 +1,6 @@
 ---
 layout: home
-title: NABI NOTE
+title: GHI CHÚ NA-BI
 description: Trình soạn thảo WYSIWYG với mô hình tài liệu bền vững.
 ---
 

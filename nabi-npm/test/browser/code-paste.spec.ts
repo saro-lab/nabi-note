@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
+import { test } from './clipboard.js';
 import type { Nabi } from '../../src/index.js';
 import type { ElementNode, NabiDoc } from '../../src/schema/index.js';
 
@@ -72,12 +73,12 @@ for (const nested of [false, true]) {
       const breaks = children.flatMap((child, index) => (child.nodeName === 'BR' ? [index] : []));
       document.getSelection()!.setBaseAndExtent(code, breaks[0]! + 1, code, breaks[2]!);
       const transfer = new DataTransfer();
-      const cut = new ClipboardEvent('cut', { bubbles: true, cancelable: true, clipboardData: transfer });
+      const cut = window.createTestClipboardEvent('cut', transfer);
       root.dispatchEvent(cut);
       const cutDoc = nabi.getJson();
       const point = { path, offset: 'start()\n'.length };
       nabi.select({ anchor: point, focus: point });
-      const paste = new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: transfer });
+      const paste = window.createTestClipboardEvent('paste', transfer);
       root.dispatchEvent(paste);
       return {
         cutPrevented: cut.defaultPrevented,
@@ -142,7 +143,7 @@ for (const plain of ['https://example.com/path', '# Heading\n\n**literal**\n  <b
           customMime,
           JSON.stringify({ version: 1, body: [{ w: 'p', ch: [{ w: 'code', ch: ['internal content'] }] }] }),
         );
-        root.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: transfer }));
+        root.dispatchEvent(window.createTestClipboardEvent('paste', transfer));
         return nabi.getSelection();
       },
       { plain, customMime },
@@ -183,9 +184,7 @@ for (const format of ['html', 'custom']) {
             }),
           );
         }
-        document
-          .getElementById('code-surface')!
-          .dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: transfer }));
+        document.getElementById('code-surface')!.dispatchEvent(window.createTestClipboardEvent('paste', transfer));
       },
       { format, customMime },
     );

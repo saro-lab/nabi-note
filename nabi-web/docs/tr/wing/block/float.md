@@ -63,7 +63,7 @@ JSON, `float` düğümünün `a.side` ve `a.w` değerlerini iç bloklarıyla bir
 <p>Bu paragraf alanın yanında devam eder.</p>
 ```
 
-Markdown dışa aktarımı alanı HTML olarak korur. Rastgele CSS `float` stilleri içe aktarılmadığı için kaydetme ve geri yüklemede NABI NOTE tarafından oluşturulmuş JSON veya HTML kullanın. Taraf ve genişliği korumak için düzenleyici, SSR, önizleme ve yayımlanan görünümde aynı kanatları ve CSS’i bağlayın.
+Markdown dışa aktarımı alanı HTML olarak korur. Rastgele CSS `float` stilleri içe aktarılmadığı için kaydetme ve geri yüklemede NABİ NOT tarafından oluşturulmuş JSON veya HTML kullanın. Taraf ve genişliği korumak için düzenleyici, SSR, önizleme ve yayımlanan görünümde aynı kanatları ve CSS’i bağlayın.
 
 ## CSS stilleri
 

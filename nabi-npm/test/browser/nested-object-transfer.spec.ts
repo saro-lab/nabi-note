@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './clipboard.js';
 import type { Nabi } from '../../src/index.js';
 
 const image = {
@@ -57,7 +58,7 @@ test.beforeEach(async ({ page }) => {
   await expect(page.locator('#content img')).toBeVisible();
 });
 
-for (const action of ['copy', 'cut']) {
+for (const action of ['copy', 'cut'] as const) {
   for (const format of ['custom', 'html']) {
     test(`${action} selected nested image via ${format} pastes only that image into an empty cell`, async ({
       page,
@@ -68,7 +69,7 @@ for (const action of ['copy', 'cut']) {
           const nabi = (globalThis as unknown as { nabi: Nabi }).nabi;
           const root = document.getElementById('content')!;
           const data = new DataTransfer();
-          root.dispatchEvent(new ClipboardEvent(action, { clipboardData: data, bubbles: true, cancelable: true }));
+          root.dispatchEvent(window.createTestClipboardEvent(action, data));
           const afterCopy = nabi.getJson();
           const custom = JSON.parse(data.getData('application/vnd.nabi.tree+json'));
           const html = data.getData('text/html');
@@ -76,7 +77,7 @@ for (const action of ['copy', 'cut']) {
           const type = format === 'custom' ? 'application/vnd.nabi.tree+json' : 'text/html';
           transfer.setData(type, data.getData(type));
           nabi.select({ anchor: { path: targetPath, offset: 0 }, focus: { path: targetPath, offset: 0 } });
-          root.dispatchEvent(new ClipboardEvent('paste', { clipboardData: transfer, bubbles: true, cancelable: true }));
+          root.dispatchEvent(window.createTestClipboardEvent('paste', transfer));
           const pasted = nabi.getJson();
           const undone = nabi.undo();
           const restored = nabi.getJson();

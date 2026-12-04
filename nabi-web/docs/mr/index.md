@@ -1,6 +1,6 @@
 ---
 layout: home
-title: NABI NOTE
+title: नाबी नोट
 description: टिकाऊ दस्तऐवज मॉडेल असलेला WYSIWYG संपादक.
 ---
 

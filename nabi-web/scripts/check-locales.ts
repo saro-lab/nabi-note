@@ -39,6 +39,8 @@ const pageStructure = (source: string): string => markdown.parse(source.replace(
   .join('|');
 const sourcePages = new Map(pages.map((page) => [page, pageStructure(readFileSync(resolve(docs, 'ko', page), 'utf8'))]));
 for (const locale of localeCodes) {
+  const { productName } = messages[locale];
+  assert.equal(productName, productName.toLocaleUpperCase(locale), `${locale}: uppercase product name`);
   const sheet = messages[locale] as Record<string, string>;
   for (const [key, source] of Object.entries(messages.ko)) {
     assert.ok(sheet[key]?.trim(), `${locale}.${key}: missing translation`);

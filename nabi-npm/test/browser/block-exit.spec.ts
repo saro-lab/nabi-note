@@ -1,6 +1,6 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import type { ElementNode, Nabi, Selection } from '../../src/index.js';
-import { pasteHtml } from './paste-html.js';
+import { pasteHtml, test } from './clipboard.js';
 
 const paragraph = (text = ''): ElementNode => ({ w: 'p', ch: text ? [text] : [] });
 const wrap = (block: ElementNode): ElementNode => ({ w: 'p', ch: [block] });

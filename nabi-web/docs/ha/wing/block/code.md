@@ -41,9 +41,9 @@ viewer.unmount()
 
 Idan babu wani mai haskakawa dabam, ko bai iya sarrafa harshen ba, mai raba alama na ciki wanda ba shi da dogaro zai yi launi a madadinsa. span na alama da mai haskakawa ya saka suna wanzuwa a allo kawai; ba sa shiga JSON da aka adana ko asalin HTML da aka wallafa. `refresh()` da `unmount()` suna cire waɗannan span su sake haɗawa da lambar asali ta yanzu.
 
-### Yadda gidan yanar NABI ke haɗa Shiki
+### Yadda gidan yanar KUNDIN NABI ke haɗa Shiki
 
-Gidan yanar NABI yana loda mai haskakawa a hankali domin a ware Shiki daga allon farko da kundin SSR. `loadCodeHighlighting()` a `nabi-web/docs/.vitepress/src/highlight.ts` yana ƙirƙirar Shiki core, sannan yana kawo nahawun harshe ɗaya kawai idan ana bukatar wannan harshe a lamba. Ga irin wannan haɗawar da ake amfani da ita a shafin da aka wallafa.
+Gidan yanar KUNDIN NABI yana loda mai haskakawa a hankali domin a ware Shiki daga allon farko da kundin SSR. `loadCodeHighlighting()` a `nabi-web/docs/.vitepress/src/highlight.ts` yana ƙirƙirar Shiki core, sannan yana kawo nahawun harshe ɗaya kawai idan ana bukatar wannan harshe a lamba. Ga irin wannan haɗawar da ake amfani da ita a shafin da aka wallafa.
 
 ```ts
 import { attachViewer } from 'nabi-note/viewer'
@@ -64,7 +64,7 @@ viewer.unmount()
 
 Da farko idan aka haɗu da wani harshe, sauke nahawunsa yana farawa, kuma a wannan lokacin za a ga mai raba alama na ciki ko rubutu mara tsari. Idan nahawun ya iso, `onGrammarLoaded()` yana kira `viewer.refresh()` ya sake yin launi. Saboda haka ana sauke harsunan da ake bukata kawai, kuma nahawun da ya iso a makare yana bayyana ba tare da sauya shafi ba.
 
-Bangaren edita ma yana amfani da aikin `highlight` iri ɗaya. Demos na gidan yanar NABI suna maye gurbin `attach` na `codeWing` na asali kawai da `makeCodeAttach({ highlight, version })`. `version` ƙima ce da take canzawa duk lokacin da nahawu ya iso, don a sake yin launin lambar da aka riga aka zana. Sabis mai zaman kansa zai iya fara aiwatar da haɗawar shafin wallafa kawai, sannan ya ƙara wannan hanya idan ana bukatar launin Shiki yayin gyarawa.
+Bangaren edita ma yana amfani da aikin `highlight` iri ɗaya. Demos na gidan yanar KUNDIN NABI suna maye gurbin `attach` na `codeWing` na asali kawai da `makeCodeAttach({ highlight, version })`. `version` ƙima ce da take canzawa duk lokacin da nahawu ya iso, don a sake yin launin lambar da aka riga aka zana. Sabis mai zaman kansa zai iya fara aiwatar da haɗawar shafin wallafa kawai, sannan ya ƙara wannan hanya idan ana bukatar launin Shiki yayin gyarawa.
 
 ## Tsarin CSS
 

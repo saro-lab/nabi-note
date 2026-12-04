@@ -1,6 +1,6 @@
 ---
 title: CDN 이용하기
-description: 빌드 도구 없이 브라우저용 NABI NOTE를 연결하는 예제입니다.
+description: 빌드 도구 없이 브라우저용 나비 노트를 연결하는 예제입니다.
 ---
 
 <script setup>
@@ -13,7 +13,7 @@ import CdnDemo from '../../.vitepress/ui/CdnDemo.vue'
 
 <CdnDemo />
 
-## NABI NOTE에서 확인할 점
+## 나비 노트에서 확인할 점
 
 - 배포 코드에서는 CSS와 브라우저용 JavaScript에 같은 고정 버전을 사용합니다. `latest`처럼 버전이 없는 주소는 새 버전이 나온 날 동작이 바뀔 수 있습니다.
 - 브라우저 번들은 루트 API를 `window.NabiNote`로 제공합니다. `nabi-note/ssr`, `nabi-note/viewer`, `nabi-note/diff`는 별도의 전역 번들로 제공되지 않습니다.

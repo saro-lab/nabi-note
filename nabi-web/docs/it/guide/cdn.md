@@ -1,6 +1,6 @@
 ---
 title: Usare CDN
-description: Esempio di collegamento di NABI NOTE per il browser senza uno strumento di build.
+description: Esempio di collegamento di NABI NOTA per il browser senza uno strumento di build.
 ---
 
 <script setup>
@@ -9,11 +9,11 @@ import CdnDemo from '../../.vitepress/ui/CdnDemo.vue'
 
 # Usare CDN
 
-In una pagina statica dove è difficile installare il pacchetto, puoi caricare il bundle per browser e il CSS di NABI NOTE da CDN. L'esempio seguente legge automaticamente la versione del pacchetto durante la build per creare gli indirizzi e assembla l'editor tramite l'oggetto globale `NabiNote`.
+In una pagina statica dove è difficile installare il pacchetto, puoi caricare il bundle per browser e il CSS di NABI NOTA da CDN. L'esempio seguente legge automaticamente la versione del pacchetto durante la build per creare gli indirizzi e assembla l'editor tramite l'oggetto globale `NabiNote`.
 
 <CdnDemo />
 
-## Aspetti da verificare in NABI NOTE
+## Aspetti da verificare in NABI NOTA
 
 - Nel codice di distribuzione usa la stessa versione fissata sia per il CSS sia per JavaScript del browser. Un indirizzo senza versione, come `latest`, può modificare il comportamento quando esce una nuova versione.
 - Il bundle per browser espone l'API radice come `window.NabiNote`. Non esistono bundle globali separati per `nabi-note/ssr`, `nabi-note/viewer` e `nabi-note/diff`.

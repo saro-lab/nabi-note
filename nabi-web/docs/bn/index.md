@@ -1,6 +1,6 @@
 ---
 layout: home
-title: NABI NOTE
+title: নাবি নোট
 description: দীর্ঘস্থায়ী ডকুমেন্ট মডেলসহ একটি WYSIWYG এডিটর।
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: AI バイブコーディング
-description: AI エージェントが現在の公開 API と文書の境界に基づいて NABI NOTE を正しく使えるようにします。
+description: AI エージェントが現在の公開 API と文書の境界に基づいてナビノートを正しく使えるようにします。
 ---
 
 # AI バイブコーディング
@@ -12,7 +12,7 @@ AI や自動化ツールには、まず [`llms.txt`](/llms.txt)、次に作業�
 必要なフレームワークと機能を埋めて使います。
 
 ```text
-Build an editor with NABI NOTE (nabi-note).
+Build an editor with ナビノート (nabi-note).
 First read https://nabi.saro.me/llms.txt, then read only the documents needed for this task.
 
 Environment: Vue 3 + TypeScript

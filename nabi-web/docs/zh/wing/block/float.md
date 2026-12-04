@@ -63,7 +63,7 @@ JSON 会保存 `float` 节点的 `a.side`、`a.w` 及内部块。HTML 则在普�
 <p>本段沿着区域旁边继续排布。</p>
 ```
 
-导出为 Markdown 时，以 HTML 保留浮动区域。该功能不会导入任意 CSS `float` 样式，因此保存和恢复时请使用 NABI NOTE 生成的 JSON 或 HTML。编辑器、SSR、预览和发布页面需要连接相同的翼和 CSS，才能保持方向与宽度。
+导出为 Markdown 时，以 HTML 保留浮动区域。该功能不会导入任意 CSS `float` 样式，因此保存和恢复时请使用纳比笔记生成的 JSON 或 HTML。编辑器、SSR、预览和发布页面需要连接相同的翼和 CSS，才能保持方向与宽度。
 
 ## CSS 样式
 

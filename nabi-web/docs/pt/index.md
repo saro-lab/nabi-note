@@ -1,6 +1,6 @@
 ---
 layout: home
-title: NABI NOTE
+title: NABI NOTA
 description: Um editor WYSIWYG com um modelo de documento persistente.
 ---
 

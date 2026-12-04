@@ -33,7 +33,7 @@ const selected = wings()
 
 ## Server API करार
 
-NABI NOTE स्वतःहून तुमच्या server कडे फाइल पाठवत नाही. `uploader` function एक फाइल server कडे पाठवते आणि यशस्वी झाल्यावर फक्त public किंवा authentication असलेला `https:` URL परत करते. सर्वांत सोपा API करार असा दिसतो.
+नाबी नोट स्वतःहून तुमच्या server कडे फाइल पाठवत नाही. `uploader` function एक फाइल server कडे पाठवते आणि यशस्वी झाल्यावर फक्त public किंवा authentication असलेला `https:` URL परत करते. सर्वांत सोपा API करार असा दिसतो.
 
 ```text
 POST /api/uploads
@@ -58,7 +58,7 @@ Client बाजूचे `extensions` आणि `maxFileSize` वापरक�
 
 ## Browser मध्ये uploader जोडा
 
-खालील उदाहरण NABI NOTE ला अपेक्षित असलेला खरा जोड आहे. browser चे standard `fetch()` upload progress देत नसल्यामुळे यात `XMLHttpRequest` वापरले आहे. server response मधून फक्त `url` परत करा; प्रतिमा image block होतात आणि इतर फाइल attachment link होतात.
+खालील उदाहरण नाबी नोटला अपेक्षित असलेला खरा जोड आहे. browser चे standard `fetch()` upload progress देत नसल्यामुळे यात `XMLHttpRequest` वापरले आहे. server response मधून फक्त `url` परत करा; प्रतिमा image block होतात आणि इतर फाइल attachment link होतात.
 
 ```ts
 import {

@@ -5,7 +5,7 @@ description: Atur warna, font, ukuran, dan mode gelap untuk editor serta konten 
 
 # Tema CSS
 
-NABI NOTE menggunakan CSS yang sama untuk pengeditan dan konten terbitan. Muat stylesheet paket sekali, lalu timpa hanya variabel yang Anda perlukan pada container layanan.
+CATATAN NABI menggunakan CSS yang sama untuk pengeditan dan konten terbitan. Muat stylesheet paket sekali, lalu timpa hanya variabel yang Anda perlukan pada container layanan.
 
 ```ts
 import 'nabi-note/nabi.css'

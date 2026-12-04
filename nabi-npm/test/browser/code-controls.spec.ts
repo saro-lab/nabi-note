@@ -76,7 +76,7 @@ for (const scope of ['surface', 'reader']) {
     expect(await pre.evaluate((el) => getComputedStyle(el, '::before').content)).toBe('"typescript"');
     await pre.hover();
     await expect(button).toHaveCSS('opacity', '1');
-    expect(await pre.evaluate((el) => getComputedStyle(el, '::before').opacity)).toBe('0');
+    await expect(pre).toHaveCSS('opacity', '0', { pseudo: 'before' });
     expect(await pre.evaluate((el) => el.getBoundingClientRect().height)).toBe(layout.height);
     const before = await page.evaluate(() => {
       const { nabi } = (globalThis as unknown as { codeTest: CodeState }).codeTest;

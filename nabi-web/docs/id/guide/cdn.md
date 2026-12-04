@@ -1,6 +1,6 @@
 ---
 title: Menggunakan CDN
-description: Contoh menghubungkan NABI NOTE untuk browser tanpa alat build.
+description: Contoh menghubungkan CATATAN NABI untuk browser tanpa alat build.
 ---
 
 <script setup>
@@ -9,11 +9,11 @@ import CdnDemo from '../../.vitepress/ui/CdnDemo.vue'
 
 # Menggunakan CDN
 
-Pada halaman statis yang sulit memasang paket, Anda dapat memuat bundel browser dan CSS NABI NOTE melalui CDN. Contoh berikut membaca versi paket secara otomatis saat build untuk membuat alamat, lalu menyusun editor melalui objek global `NabiNote`.
+Pada halaman statis yang sulit memasang paket, Anda dapat memuat bundel browser dan CSS CATATAN NABI melalui CDN. Contoh berikut membaca versi paket secara otomatis saat build untuk membuat alamat, lalu menyusun editor melalui objek global `NabiNote`.
 
 <CdnDemo />
 
-## Hal yang perlu diperiksa di NABI NOTE
+## Hal yang perlu diperiksa di CATATAN NABI
 
 - Dalam kode penerapan, gunakan versi tetap yang sama untuk CSS dan JavaScript browser. Alamat tanpa versi seperti `latest` dapat mengubah perilaku saat versi baru dirilis.
 - Bundel browser menyediakan API akar sebagai `window.NabiNote`. Tidak ada bundel global terpisah untuk `nabi-note/ssr`, `nabi-note/viewer`, dan `nabi-note/diff`.

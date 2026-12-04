@@ -1,6 +1,6 @@
 ---
 title: Kutumia CDN
-description: Mfano wa kuunganisha NABI NOTE ya kivinjari bila zana ya build.
+description: Mfano wa kuunganisha toleo la DAFTARI LA NABI la kivinjari bila zana ya build.
 ---
 
 <script setup>
@@ -9,11 +9,11 @@ import CdnDemo from '../../.vitepress/ui/CdnDemo.vue'
 
 # Kutumia CDN
 
-Kwenye ukurasa tuli ambako ni vigumu kusakinisha kifurushi, unaweza kupakia bundle ya kivinjari na CSS ya NABI NOTE kutoka CDN. Mfano hapa chini husoma toleo la kifurushi wakati wa build ili kutengeneza anwani, kisha huunda kihariri kupitia global object `NabiNote`.
+Kwenye ukurasa tuli ambako ni vigumu kusakinisha kifurushi, unaweza kupakia bundle ya kivinjari na CSS ya DAFTARI LA NABI kutoka CDN. Mfano hapa chini husoma toleo la kifurushi wakati wa build ili kutengeneza anwani, kisha huunda kihariri kupitia global object `NabiNote`.
 
 <CdnDemo />
 
-## Mambo ya kuangalia katika NABI NOTE
+## Mambo ya kuangalia katika DAFTARI LA NABI
 
 - Katika msimbo wa usambazaji, tumia toleo lilelile lisilobadilika kwa CSS na JavaScript ya kivinjari. Anwani isiyo na toleo kama `latest` inaweza kubadilisha tabia siku toleo jipya linapotolewa.
 - Bundle ya kivinjari hutoa API ya msingi kama `window.NabiNote`. Hakuna bundle tofauti za jumla za `nabi-note/ssr`, `nabi-note/viewer`, na `nabi-note/diff`.

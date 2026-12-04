@@ -81,7 +81,7 @@
 
     <div v-else class="g-frame pt-[9rem] pb-[10rem] text-center">
       <Mark size="3.5em" class="mx-auto text-[var(--g-accent)]" />
-      <div class="mt-4 text-3xl">NABI NOTE</div>
+      <div class="mt-4 text-3xl">{{ t('productName') }}</div>
       <div class="mt-8 flex flex-wrap justify-center gap-6">
         <a v-for="[code, name] in languages" :key="code" :href="`/${code}/`" class="g-link">{{ name }}</a>
       </div>

@@ -1,6 +1,6 @@
 ---
 layout: home
-title: NABI NOTE
+title: نابی نوٹ
 description: ایک پائیدار دستاویزی ماڈل والا WYSIWYG ایڈیٹر۔
 ---
 

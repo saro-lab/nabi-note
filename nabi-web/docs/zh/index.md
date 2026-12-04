@@ -1,6 +1,6 @@
 ---
 layout: home
-title: NABI NOTE
+title: 纳比笔记
 description: 带有可持久化文档模型的 WYSIWYG 编辑器。
 ---
 

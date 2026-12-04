@@ -1,6 +1,6 @@
 ---
 layout: home
-title: NABI NOTE
+title: KUNDIN NABI
 description: Editan WYSIWYG mai tsarin takarda mai ɗorewa.
 ---
 

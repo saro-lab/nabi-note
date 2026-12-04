@@ -1,10 +1,11 @@
 export const ko = {
-  title: "NABI NOTE - 나비노트 오픈소스 이지윅 에디터",
+  productName: '나비 노트',
+  title: "나비 노트 - 오픈소스 이지윅 에디터",
   menu_inline_footnote: "각주",
   label: '한국어',
   lang: 'ko',
   link: '/ko/',
-  description: 'NABI NOTE — 오픈소스 WYSIWYG 에디터.',
+  description: '나비 노트 — 오픈소스 WYSIWYG 에디터.',
 
   menu_docs: '문서',
   menu_start: '가이드',
@@ -24,6 +25,10 @@ export const ko = {
 
 
   menu_projects: '프로젝트',
+  menu_nabi_family: '나비 패밀리',
+  nabi_view_name: '나비 뷰',
+  nabi_player_name: '나비 플레이어',
+  nabi_screen_name: '나비 스크린',
 
   menu_inline: '인라인',
   menu_inline_bold: '굵게',

@@ -33,7 +33,7 @@ Dosya seçimi veya asenkron işlem sırasında belgeyi düzenlemek ya da değiş
 
 ## Sunucu API sözleşmesi
 
-NABI NOTE dosyaları kendiliğinden sunucunuza göndermez. `uploader` işlevi tek bir dosyayı sunucuya yollar ve başarılı olduğunda yalnızca herkese açık veya kimlik doğrulamalı bir `https:` URL'si döndürür. En basit API sözleşmesi şöyledir.
+NABİ NOT dosyaları kendiliğinden sunucunuza göndermez. `uploader` işlevi tek bir dosyayı sunucuya yollar ve başarılı olduğunda yalnızca herkese açık veya kimlik doğrulamalı bir `https:` URL'si döndürür. En basit API sözleşmesi şöyledir.
 
 ```text
 POST /api/uploads
@@ -58,7 +58,7 @@ Sunucu yalnızca özgün dosya adına, uzantıya veya tarayıcının gönderdiğ
 
 ## Tarayıcıda yükleyiciyi bağlama
 
-Aşağıdaki örnek, NABI NOTE'un beklediği gerçek bağlantıdır. Tarayıcının standart `fetch()` işlevi yükleme ilerlemesi sağlamadığından `XMLHttpRequest` kullanır. Sunucu yanıtından yalnızca `url` değerini döndürün; görseller görsel bloklarına, diğer dosyalar ek bağlantılarına dönüşür.
+Aşağıdaki örnek, NABİ NOT'un beklediği gerçek bağlantıdır. Tarayıcının standart `fetch()` işlevi yükleme ilerlemesi sağlamadığından `XMLHttpRequest` kullanır. Sunucu yanıtından yalnızca `url` değerini döndürün; görseller görsel bloklarına, diğer dosyalar ek bağlantılarına dönüşür.
 
 ```ts
 import {

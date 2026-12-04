@@ -1,5 +1,6 @@
 export const fr = {
-  title: "NABI NOTE - Nabi Note, un éditeur WYSIWYG open source",
+  productName: 'NABI NOTE',
+  title: "NABI NOTE — un éditeur WYSIWYG open source",
   menu_compare: "Comparaison",
   menu_merge: "Fusion",
   menu_inline_footnote: "Note de bas de page",
@@ -25,6 +26,10 @@ export const fr = {
 
 
   menu_projects: 'Projets',
+  menu_nabi_family: 'Famille NABI',
+  nabi_view_name: 'Nabi Viou',
+  nabi_player_name: 'Nabi Playeur',
+  nabi_screen_name: 'Nabi Scrine',
 
   menu_inline: 'Inline',
   menu_inline_bold: 'Gras',

@@ -63,7 +63,7 @@ JSON speichert `a.side` und `a.w` des `float`-Knotens zusammen mit seinen innere
 <p>Dieser Absatz fließt neben dem Bereich weiter.</p>
 ```
 
-Beim Markdown-Export bleibt der Bereich als HTML erhalten. Beliebige CSS-`float`-Stile werden nicht importiert. Verwenden Sie daher zum Speichern und Wiederherstellen von NABI NOTE erzeugtes JSON oder HTML. Binden Sie in Editor, SSR, Vorschau und veröffentlichter Ansicht dieselben Wings und dasselbe CSS ein, damit Seite und Breite erhalten bleiben.
+Beim Markdown-Export bleibt der Bereich als HTML erhalten. Beliebige CSS-`float`-Stile werden nicht importiert. Verwenden Sie daher zum Speichern und Wiederherstellen von NABI NOTIZ erzeugtes JSON oder HTML. Binden Sie in Editor, SSR, Vorschau und veröffentlichter Ansicht dieselben Wings und dasselbe CSS ein, damit Seite und Breite erhalten bleiben.
 
 ## CSS-Stile
 

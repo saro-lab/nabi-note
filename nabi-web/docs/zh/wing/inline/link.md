@@ -37,7 +37,7 @@ const surface = mountSurface({
   registry,
   root: document.querySelector<HTMLElement>('#editor')!,
   onPasteUrl(url, isSameOrigin, path) {
-    if (isSameOrigin && path === '/guide') return 'NABI NOTE'
+    if (isSameOrigin && path === '/guide') return '纳比笔记'
     return url
   },
 })

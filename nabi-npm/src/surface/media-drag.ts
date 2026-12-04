@@ -231,8 +231,8 @@ export function makeMediaDrag(options: {
   };
 
   const leave = (event: DragEvent): void => {
-    const next = event.relatedTarget as Node | null;
-    if (!next || !root.contains(next)) hide();
+    const next = event.relatedTarget;
+    if (!owner.defaultView || !(next instanceof owner.defaultView.Node) || !root.contains(next)) hide();
   };
   root.addEventListener('dragleave', leave);
   owner.addEventListener('scroll', hide, true);

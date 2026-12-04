@@ -99,6 +99,7 @@ for (const selected of [false, true]) {
     expect(await readDoc(page)).toEqual(before);
     await page.evaluate(() => (globalThis as unknown as { nabi: Nabi }).nabi.redo());
     expect(await readDoc(page)).toEqual([initial[0], initial[2], initial[3], video]);
+    expect(await page.pageErrors()).toEqual([]);
   });
 }
 

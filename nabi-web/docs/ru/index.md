@@ -1,6 +1,6 @@
 ---
 layout: home
-title: NABI NOTE
+title: НАБИ БЛОКНОТ
 description: WYSIWYG-редактор с устойчивой моделью документа.
 ---
 

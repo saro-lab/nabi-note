@@ -41,9 +41,9 @@ viewer.unmount()
 
 如果没有单独的高亮器，或该高亮器无法处理当前语言，就会改用无依赖的内置 tokenizer 着色。高亮器插入的 token span 只存在于画面上，不会写回保存的 JSON 或原始发布 HTML。`refresh()` 和 `unmount()` 会移除这些 span，并从当前原始代码重新连接。
 
-### NABI 网站如何连接 Shiki
+### 纳比笔记网站如何连接 Shiki
 
-NABI 网站会动态加载高亮器，让 Shiki 不进入首屏或 SSR bundle。`nabi-web/docs/.vitepress/src/highlight.ts` 中的 `loadCodeHighlighting()` 会创建 Shiki core，并且只有在真正需要某种语言的代码时才加载该语言 grammar。下面的例子在发布页面中使用同样的连接方式。
+纳比笔记网站会动态加载高亮器，让 Shiki 不进入首屏或 SSR bundle。`nabi-web/docs/.vitepress/src/highlight.ts` 中的 `loadCodeHighlighting()` 会创建 Shiki core，并且只有在真正需要某种语言的代码时才加载该语言 grammar。下面的例子在发布页面中使用同样的连接方式。
 
 ```ts
 import { attachViewer } from 'nabi-note/viewer'
@@ -64,7 +64,7 @@ viewer.unmount()
 
 某种语言第一次出现时，grammar 下载才会开始。在那之前，代码块会用内置 tokenizer 或纯文本显示。grammar 到达后，`onGrammarLoaded()` 会调用 `viewer.refresh()`，再次为代码块着色。这样只下载需要的语言，即使 grammar 晚到，也能在不重新进入页面的情况下应用。
 
-编辑器侧也使用同一个 `highlight` 函数。NABI 网站 demo 只把默认 `codeWing` 的 `attach` 替换为 `makeCodeAttach({ highlight, version })`。每次 grammar 到达时 `version` 都会变化，并作为信号重新绘制已经显示的代码。独立服务可以先实现发布页面连接，只有在编辑中也需要 Shiki 着色时再加入这种方式。
+编辑器侧也使用同一个 `highlight` 函数。纳比笔记网站 demo 只把默认 `codeWing` 的 `attach` 替换为 `makeCodeAttach({ highlight, version })`。每次 grammar 到达时 `version` 都会变化，并作为信号重新绘制已经显示的代码。独立服务可以先实现发布页面连接，只有在编辑中也需要 Shiki 着色时再加入这种方式。
 
 ## CSS 样式
 

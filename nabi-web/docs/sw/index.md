@@ -1,6 +1,6 @@
 ---
 layout: home
-title: NABI NOTE
+title: DAFTARI LA NABI
 description: Kihariri cha WYSIWYG chenye modeli thabiti ya hati.
 ---
 

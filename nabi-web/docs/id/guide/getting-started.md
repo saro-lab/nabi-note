@@ -1,6 +1,6 @@
 ---
 title: Penggunaan dasar
-description: Rangkai editor NABI NOTE berbasis browser, lalu simpan dan pulihkan dokumennya.
+description: Rangkai editor CATATAN NABI berbasis browser, lalu simpan dan pulihkan dokumennya.
 ---
 
 # Penggunaan dasar
@@ -126,7 +126,7 @@ Gunakan `setHtml()` untuk mengimpor HTML eksternal. Editor browser sudah menyedi
 nabi.setHtml('<p>Imported document</p>')
 ```
 
-JSON dan HTML sama-sama merupakan input yang tidak tepercaya. NABI NOTE membacanya melalui wing yang terdaftar dan aturan yang diizinkan, tetapi hal itu tidak menggantikan otorisasi upload atau kebijakan keamanan layanan Anda.
+JSON dan HTML sama-sama merupakan input yang tidak tepercaya. CATATAN NABI membacanya melalui wing yang terdaftar dan aturan yang diizinkan, tetapi hal itu tidak menggantikan otorisasi upload atau kebijakan keamanan layanan Anda.
 
 ## API umum
 

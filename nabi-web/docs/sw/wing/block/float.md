@@ -63,7 +63,7 @@ JSON huhifadhi `a.side` na `a.w` za nodi `float` pamoja na bloku zake za ndani. 
 <p>Aya hii inaendelea kando ya eneo.</p>
 ```
 
-Utoaji wa Markdown huhifadhi eneo kama HTML. Mitindo yoyote ya CSS `float` haiingizwi, kwa hiyo tumia JSON au HTML iliyotengenezwa na NABI NOTE kuhifadhi na kurejesha. Unganisha mabawa na CSS zilezile katika kihariri, SSR, hakikisho na mwonekano uliochapishwa ili kuhifadhi upande na upana.
+Utoaji wa Markdown huhifadhi eneo kama HTML. Mitindo yoyote ya CSS `float` haiingizwi, kwa hiyo tumia JSON au HTML iliyotengenezwa na DAFTARI LA NABI kuhifadhi na kurejesha. Unganisha mabawa na CSS zilezile katika kihariri, SSR, hakikisho na mwonekano uliochapishwa ili kuhifadhi upande na upana.
 
 ## Mitindo ya CSS
 

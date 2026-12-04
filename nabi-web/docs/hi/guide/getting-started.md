@@ -1,6 +1,6 @@
 ---
 title: मूल उपयोग
-description: browser में NABI NOTE editor बनाएँ, फिर उसके दस्तावेज़ save और restore करें।
+description: browser में नाबी नोट editor बनाएँ, फिर उसके दस्तावेज़ save और restore करें।
 ---
 
 # मूल उपयोग
@@ -126,7 +126,7 @@ external HTML import करने के लिए `setHtml()` उपयोग �
 nabi.setHtml('<p>आयात किया गया दस्तावेज़</p>')
 ```
 
-JSON और HTML दोनों untrusted input हैं। NABI NOTE registered wings और allowed rules से उन्हें पढ़ता है, लेकिन यह upload authorization या service security policy की जगह नहीं लेता।
+JSON और HTML दोनों untrusted input हैं। नाबी नोट registered wings और allowed rules से उन्हें पढ़ता है, लेकिन यह upload authorization या service security policy की जगह नहीं लेता।
 
 ## सामान्य API
 

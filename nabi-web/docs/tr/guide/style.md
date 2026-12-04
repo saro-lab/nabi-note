@@ -5,7 +5,7 @@ description: CSS değişkenleriyle düzenleyici ve yayın ekranının renklerini
 
 # CSS teması
 
-NABI NOTE, düzenleyici ve yayın ekranına aynı CSS'yi uygular. Paket CSS'sini bir kez yükledikten sonra,
+NABİ NOT, düzenleyici ve yayın ekranına aynı CSS'yi uygular. Paket CSS'sini bir kez yükledikten sonra,
 hizmet container'ında yalnızca gereken CSS değişkenlerini ezmek en güvenli yoldur.
 
 ```ts

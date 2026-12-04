@@ -1156,7 +1156,8 @@ export function mountSurface(options: SurfaceOptions): Surface {
       if (!path) return;
       tookLump = true;
       pressedMedia = mediaDrag.source(target);
-      if (!pressedMedia) ev.preventDefault();
+      if (pressedMedia) return;
+      ev.preventDefault();
       root.focus({ preventScroll: true });
       nabi.select(selectObject(path));
       writeCaret(nabi.getSelection());

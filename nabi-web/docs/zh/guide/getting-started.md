@@ -1,6 +1,6 @@
 ---
 title: 基本用法
-description: 在浏览器中组装 NABI NOTE 编辑器，并保存、恢复文档的基本流程。
+description: 在浏览器中组装纳比笔记编辑器，并保存、恢复文档的基本流程。
 ---
 
 # 基本用法
@@ -126,7 +126,7 @@ const publishedHtml = nabi.getHtml()
 nabi.setHtml('<p>Imported document</p>')
 ```
 
-JSON 和 HTML 都是不可信输入。NABI NOTE 会通过已注册的 wing 及其允许规则读取它们，但这不能替代上传授权或你的服务安全策略。
+JSON 和 HTML 都是不可信输入。纳比笔记会通过已注册的 wing 及其允许规则读取它们，但这不能替代上传授权或你的服务安全策略。
 
 ## 常用 API
 

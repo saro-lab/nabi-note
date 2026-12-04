@@ -1,6 +1,6 @@
 ---
 layout: home
-title: NABI NOTE
+title: ナビノート
 description: 永続的な文書モデルを持つ WYSIWYG エディター。
 ---
 

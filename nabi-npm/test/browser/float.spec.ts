@@ -1,5 +1,8 @@
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './clipboard.js';
 import type { Nabi } from '../../src/index.js';
+
+const entry = `/@fs${new URL('../../src/index.ts', import.meta.url).pathname}`;
 
 test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 1050 });
@@ -73,6 +76,47 @@ test('property controls edit side and all width steps, preserve focus and undo',
   await expect(region).toHaveCount(1);
 });
 
+test('custom float widths size the region and a single preset hides the width control', async ({ page }) => {
+  await page.evaluate(async (entry) => {
+    const api: typeof import('../../src/index.js') = await import(/* @vite-ignore */ entry);
+    for (const [id, widths] of [
+      ['multiple', [65, 25, 25]],
+      ['single', [50]],
+    ] as const) {
+      const root = document.createElement('section');
+      root.id = id;
+      root.className = 'nabi';
+      root.innerHTML = '<div class="nabi-context"></div><div class="nabi-content"></div>';
+      document.body.prepend(root);
+      const editor = api.createNabiWith(api.wings().use('float', { widths }));
+      const surface = root.querySelector<HTMLElement>('.nabi-content')!;
+      const context = root.querySelector<HTMLElement>('.nabi-context')!;
+      api.injectSheets(document, api.collectSheets(editor.registry));
+      api.mountSurface({ ...editor, root: surface });
+      api.mountContextToolbar({ ...editor, root: context, surface, locale: 'en' });
+      editor.nabi.applyCommand('insertFloat');
+      editor.nabi.applyCommand('insertText', { text: 'Inside the float' });
+    }
+  }, entry);
+  const multiple = page.locator('#multiple');
+  await multiple.getByText('Inside the float').click();
+  const box = multiple.locator('[data-nabi-p]:has(> [data-nabi-float])');
+  await expect(box).toHaveCSS('max-inline-size', '25%');
+  await multiple.getByRole('slider', { name: 'Maximum width' }).press('ArrowRight');
+  await expect(box).toHaveCSS('max-inline-size', '65%');
+  await expect(multiple.locator('.nabi-ctx-readout')).toHaveText('65%');
+
+  const single = page.locator('#single');
+  await single.getByText('Inside the float').click();
+  await expect(single.locator('[data-nabi-float]')).toHaveAttribute('data-nabi-float-width', '50');
+  await expect(single.getByRole('slider')).toHaveCount(0);
+  await expect(single.locator('.nabi-ctx-readout')).toHaveCount(0);
+  await single.getByRole('button', { name: 'Left', exact: true }).click();
+  await expect(single.locator('[data-nabi-float]')).toHaveAttribute('data-nabi-float', 'left');
+  await single.getByRole('button', { name: 'Unwrap float region' }).click();
+  await expect(single.locator('[data-nabi-float]')).toHaveCount(0);
+});
+
 test('narrow containers stack editor and reader but keep comparison floats', async ({ page }, info) => {
   await page.getByRole('button', { name: '좁은 본문', exact: true }).click();
   const box = page.locator('#content > [data-nabi-p]:has(> [data-nabi-float])');
@@ -105,11 +149,11 @@ test('HTML clipboard copy and paste keeps float content and placement', async ({
     nabi.select({ anchor: { path: [1], offset: 0 }, focus: { path: [1], offset: 1 } });
     const surface = document.querySelector<HTMLElement>('#content')!;
     const data = new DataTransfer();
-    surface.dispatchEvent(new ClipboardEvent('copy', { clipboardData: data, bubbles: true, cancelable: true }));
+    surface.dispatchEvent(window.createTestClipboardEvent('copy', data));
     const html = data.getData('text/html');
     nabi.setJson([{ w: 'p', ch: [] }]);
     nabi.select({ anchor: { path: [0], offset: 0 }, focus: { path: [0], offset: 0 } });
-    surface.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+    surface.dispatchEvent(window.createTestClipboardEvent('paste', data));
     return { html, doc: nabi.getHtml() };
   });
   expect(result.html).toContain('data-nabi-float="right"');
@@ -131,17 +175,25 @@ for (const entry of ['drop', 'paste', 'picker'] as const) {
       context.fillRect(0, 0, canvas.width, canvas.height);
       return canvas.toDataURL('image/png').split(',')[1]!;
     });
-    const chooser =
-      entry === 'picker'
-        ? await Promise.all([
-            page.waitForEvent('filechooser'),
-            page.locator('#toolbar').getByRole('button', { name: '파일 업로드', exact: true }).click(),
-          ]).then(([chooser]) => chooser)
-        : null;
     await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') });
     await page.clock.pauseAt(new Date('2026-01-01T00:00:01Z'));
-    if (chooser) {
-      await chooser.setFiles({ name: 'float-upload.png', mimeType: 'image/png', buffer: Buffer.from(image, 'base64') });
+    if (entry === 'picker') {
+      // Firefox가 자동화된 파일 대화상자를 취소하므로 실제 입력 요소에 파일을 넣는다.
+      // Firefox cancels the intercepted picker, so fill the file input directly.
+      await page.evaluate(() => {
+        document.addEventListener('click', (event) => {
+          if (event.target instanceof HTMLInputElement && event.target.type === 'file') {
+            event.preventDefault();
+            event.target.dataset.testid = 'opened-file-picker';
+          }
+        });
+      });
+      await page.locator('#toolbar').getByRole('button', { name: '파일 업로드', exact: true }).click();
+      await page.getByTestId('opened-file-picker').setInputFiles({
+        name: 'float-upload.png',
+        mimeType: 'image/png',
+        buffer: Buffer.from(image, 'base64'),
+      });
     } else {
       await page.evaluate(
         ({ entry, image }) => {
@@ -151,9 +203,7 @@ for (const entry of ['drop', 'paste', 'picker'] as const) {
           const bytes = Uint8Array.from(atob(image), (char) => char.charCodeAt(0));
           transfer.items.add(new File([bytes], 'float-upload.png', { type: 'image/png' }));
           if (entry === 'paste') {
-            root.dispatchEvent(
-              new ClipboardEvent('paste', { clipboardData: transfer, bubbles: true, cancelable: true }),
-            );
+            root.dispatchEvent(window.createTestClipboardEvent('paste', transfer));
           } else {
             const rect = paragraph.getBoundingClientRect();
             paragraph.dispatchEvent(
@@ -187,7 +237,7 @@ for (const entry of ['drop', 'paste', 'picker'] as const) {
       const nabi = (globalThis as unknown as { nabi: Nabi }).nabi;
       nabi.select({ anchor: { path: [2], offset: 0 }, focus: { path: [2], offset: 0 } });
     });
-    await page.clock.runFor(1_500);
+    await page.clock.resume();
     await expect(page.locator('#content nabi-upload')).toHaveCount(0);
     const finished = region.locator(':scope > [data-nabi-p] > img');
     await expect(finished).toBeVisible();

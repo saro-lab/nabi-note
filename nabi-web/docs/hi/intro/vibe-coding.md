@@ -1,6 +1,6 @@
 ---
 title: AI वाइब कोडिंग
-description: coding agents को मौजूदा public API और दस्तावेज़ सीमाएँ पढ़कर NABI NOTE का सही उपयोग करने में मदद करता है।
+description: coding agents को मौजूदा public API और दस्तावेज़ सीमाएँ पढ़कर नाबी नोट का सही उपयोग करने में मदद करता है।
 ---
 
 # AI वाइब कोडिंग
@@ -12,7 +12,7 @@ AI और ऑटोमेशन टूल के लिए [`llms.txt`](/llms.tx
 नीचे के उदाहरण में केवल अपना framework और आवश्यक features भरें।
 
 ```text
-NABI NOTE (nabi-note) से editor बनाएँ।
+नाबी नोट (nabi-note) से editor बनाएँ।
 पहले https://nabi.saro.me/llms.txt पढ़ें और फिर केवल इस काम के लिए आवश्यक दस्तावेज़ पढ़ें।
 
 वातावरण: Vue 3 + TypeScript

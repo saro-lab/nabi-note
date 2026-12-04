@@ -1,6 +1,6 @@
 ---
 layout: home
-title: NABI NOTE
+title: நாபி நோட்டு
 description: நிலைத்த ஆவண மாதிரியைக் கொண்ட WYSIWYG எடிட்டர்.
 ---
 

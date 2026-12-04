@@ -33,7 +33,7 @@ Wird das Dokument während der Dateiauswahl oder asynchronen Verarbeitung bearbe
 
 ## Server-API-Vertrag
 
-NABI NOTE sendet keine Dateien selbst an Ihren Server. Die Funktion `uploader` sendet eine Datei an den Server und gibt im Erfolgsfall nur eine öffentliche oder authentifizierte `https:`-URL zurück. Der einfachste API-Vertrag sieht wie folgt aus.
+NABI NOTIZ sendet keine Dateien selbst an Ihren Server. Die Funktion `uploader` sendet eine Datei an den Server und gibt im Erfolgsfall nur eine öffentliche oder authentifizierte `https:`-URL zurück. Der einfachste API-Vertrag sieht wie folgt aus.
 
 ```text
 POST /api/uploads
@@ -58,7 +58,7 @@ Clientseitige `extensions` und `maxFileSize` sind nur der erste Schritt für sch
 
 ## Uploader im Browser verbinden
 
-Das folgende Beispiel ist die echte Verbindung, die NABI NOTE erwartet. Es verwendet `XMLHttpRequest`, da das Standard-`fetch()` des Browsers keinen Upload-Fortschritt bereitstellt. Geben Sie nur die `url` aus der Serverantwort zurück; Bilder werden zu Bildblöcken, andere Dateien werden zu Anhangslinks.
+Das folgende Beispiel ist die echte Verbindung, die NABI NOTIZ erwartet. Es verwendet `XMLHttpRequest`, da das Standard-`fetch()` des Browsers keinen Upload-Fortschritt bereitstellt. Geben Sie nur die `url` aus der Serverantwort zurück; Bilder werden zu Bildblöcken, andere Dateien werden zu Anhangslinks.
 
 ```ts
 import {

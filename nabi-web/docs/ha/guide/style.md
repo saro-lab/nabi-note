@@ -5,7 +5,7 @@ description: Saita launuka, font, girma, da dark mode na edita da allon wallafaw
 
 # Jigon CSS
 
-NABI NOTE yana amfani da CSS iri ɗaya ga edita da allon wallafawa. Bayan an loda CSS na package sau ɗaya, hanya mafi aminci ita ce a sake saita CSS variables da ake buƙata a container na sabis.
+KUNDIN NABI yana amfani da CSS iri ɗaya ga edita da allon wallafawa. Bayan an loda CSS na package sau ɗaya, hanya mafi aminci ita ce a sake saita CSS variables da ake buƙata a container na sabis.
 
 ```ts
 import 'nabi-note/nabi.css'

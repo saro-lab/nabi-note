@@ -1,6 +1,6 @@
 ---
 title: প্রাথমিক ব্যবহার
-description: ব্রাউজার-ভিত্তিক NABI NOTE editor তৈরি করুন, তারপর নথি সংরক্ষণ ও ফিরিয়ে আনুন।
+description: ব্রাউজার-ভিত্তিক নাবি নোট editor তৈরি করুন, তারপর নথি সংরক্ষণ ও ফিরিয়ে আনুন।
 ---
 
 # প্রাথমিক ব্যবহার
@@ -118,7 +118,7 @@ const publishedHtml = nabi.getHtml()
 nabi.setHtml('<p>আমদানি করা নথি</p>')
 ```
 
-JSON ও HTML দুটোই untrusted input। NABI NOTE নিবন্ধিত wing ও তাদের allowed rule দিয়ে পড়ে, কিন্তু এতে upload authorization বা service-এর security policy-র বিকল্প হয় না।
+JSON ও HTML দুটোই untrusted input। নাবি নোট নিবন্ধিত wing ও তাদের allowed rule দিয়ে পড়ে, কিন্তু এতে upload authorization বা service-এর security policy-র বিকল্প হয় না।
 
 ## সাধারণ API
 

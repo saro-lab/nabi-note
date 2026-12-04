@@ -1,6 +1,6 @@
 ---
 title: Uso básico
-description: Monta un editor NABI NOTE en el navegador y guarda y restaura sus documentos.
+description: Monta un editor NABI NOTA en el navegador y guarda y restaura sus documentos.
 ---
 
 # Uso básico
@@ -126,7 +126,7 @@ Usa `setHtml()` para importar HTML externo. El editor del navegador ya aporta su
 nabi.setHtml('<p>Imported document</p>')
 ```
 
-JSON y HTML son entradas no confiables. NABI NOTE las lee mediante los wings registrados y sus reglas permitidas, pero eso no sustituye la autorización de subida ni la política de seguridad de tu servicio.
+JSON y HTML son entradas no confiables. NABI NOTA las lee mediante los wings registrados y sus reglas permitidas, pero eso no sustituye la autorización de subida ni la política de seguridad de tu servicio.
 
 ## API usadas con frecuencia
 

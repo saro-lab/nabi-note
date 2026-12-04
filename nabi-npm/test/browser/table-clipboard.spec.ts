@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './clipboard.js';
 import type { Nabi } from '../../src/index.js';
 
 test.beforeEach(async ({ page }) => {
@@ -38,14 +39,14 @@ for (const format of ['custom', 'html', 'plain']) {
       });
       const selected = [...root.querySelectorAll('[data-nabi-cell-selected]')].map((cell) => cell.textContent);
       const copied = new DataTransfer();
-      root.dispatchEvent(new ClipboardEvent('copy', { clipboardData: copied, bubbles: true, cancelable: true }));
+      root.dispatchEvent(window.createTestClipboardEvent('copy', copied));
       const transfer = new DataTransfer();
       const types = format === 'custom' ? [...copied.types] : [format === 'html' ? 'text/html' : 'text/plain'];
       for (const type of types) transfer.setData(type, copied.getData(type));
       nabi.setJson([{ w: 'p', ch: [] }]);
       root.focus();
       nabi.select({ anchor: { path: [0], offset: 0 }, focus: { path: [0], offset: 0 } });
-      root.dispatchEvent(new ClipboardEvent('paste', { clipboardData: transfer, bubbles: true, cancelable: true }));
+      root.dispatchEvent(window.createTestClipboardEvent('paste', transfer));
       return {
         selected,
         pasted: root.textContent?.match(/R\dC\d/g) ?? [],
@@ -75,7 +76,7 @@ test('dragged cell selection copies the highlighted cells', async ({ page }) => 
   await expect(page.locator('#content [data-nabi-cell-selected]')).toHaveText(['R2C2', 'R2C3', 'R3C2', 'R3C3']);
   const copied = await page.locator('#content').evaluate((root) => {
     const data = new DataTransfer();
-    root.dispatchEvent(new ClipboardEvent('copy', { clipboardData: data, bubbles: true, cancelable: true }));
+    root.dispatchEvent(window.createTestClipboardEvent('copy', data));
     const html = document.createElement('div');
     html.innerHTML = data.getData('text/html');
     return {
@@ -95,7 +96,7 @@ test('cut adopts the live rectangle, preserves other cells and undoes in one ste
     const before = [...cells].map((cell) => cell.textContent);
     document.getSelection()!.setBaseAndExtent(cells[12]!.firstChild!, 0, cells[6]!.firstChild!, 0);
     const data = new DataTransfer();
-    root.dispatchEvent(new ClipboardEvent('cut', { clipboardData: data, bubbles: true, cancelable: true }));
+    root.dispatchEvent(window.createTestClipboardEvent('cut', data));
     const after = [...root.querySelectorAll('td p')].map((cell) => cell.textContent?.replace(/\u200b/g, ''));
     const undone = nabi.undo();
     return {
@@ -151,13 +152,13 @@ for (const format of ['custom', 'html', 'plain']) {
       const text = root.querySelectorAll('td p')[6]!.firstChild!;
       document.getSelection()!.setBaseAndExtent(text, 1, text, 3);
       const copied = new DataTransfer();
-      root.dispatchEvent(new ClipboardEvent('copy', { clipboardData: copied, bubbles: true, cancelable: true }));
+      root.dispatchEvent(window.createTestClipboardEvent('copy', copied));
       const transfer = new DataTransfer();
       const type = format === 'custom' ? 'application/vnd.nabi.tree+json' : `text/${format}`;
       transfer.setData(type, copied.getData(type));
       nabi.setJson([{ w: 'p', ch: [] }]);
       nabi.select({ anchor: { path: [0], offset: 0 }, focus: { path: [0], offset: 0 } });
-      root.dispatchEvent(new ClipboardEvent('paste', { clipboardData: transfer, bubbles: true, cancelable: true }));
+      root.dispatchEvent(window.createTestClipboardEvent('paste', transfer));
       return root.textContent;
     }, format);
     expect(text).toBe('2C');
@@ -180,11 +181,11 @@ for (const offset of [0, 1]) {
       nabi.select({ anchor: { path: [0], offset }, focus: { path: [0], offset } });
       const outlined = root.querySelector('table')?.hasAttribute('data-nabi-picked');
       const transfer = new DataTransfer();
-      root.dispatchEvent(new ClipboardEvent('cut', { clipboardData: transfer, bubbles: true, cancelable: true }));
+      root.dispatchEvent(window.createTestClipboardEvent('cut', transfer));
       const afterCut = nabi.getJson();
       const tablesAfterCut = root.querySelectorAll('table').length;
       nabi.select({ anchor: { path: [0, 0, 0], offset: 0 }, focus: { path: [0, 0, 0], offset: 0 } });
-      root.dispatchEvent(new ClipboardEvent('paste', { clipboardData: transfer, bubbles: true, cancelable: true }));
+      root.dispatchEvent(window.createTestClipboardEvent('paste', transfer));
       const afterPaste = nabi.getJson();
       const tablesInFloat = root.querySelectorAll('[data-nabi-float] table').length;
       nabi.undo();

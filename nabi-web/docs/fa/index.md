@@ -1,6 +1,6 @@
 ---
 layout: home
-title: NABI NOTE
+title: نابی نوت
 description: یک ویرایشگر WYSIWYG با مدل سند پایدار.
 ---
 

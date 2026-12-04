@@ -1,6 +1,6 @@
 ---
 layout: home
-title: NABI NOTE
+title: NABİ NOT
 description: Dayanıklı bir belge modeline sahip WYSIWYG düzenleyici.
 ---
 

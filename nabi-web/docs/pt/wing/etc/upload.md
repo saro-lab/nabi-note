@@ -33,7 +33,7 @@ Editar ou substituir o documento durante a seleção de arquivos ou o processame
 
 ## Contrato da API do servidor
 
-NABI NOTE não envia arquivos para o seu servidor por conta própria. A função `uploader` envia um arquivo ao servidor e, quando a operação é bem-sucedida, devolve apenas uma URL `https:` pública ou autenticada. O contrato de API mais simples fica assim.
+NABI NOTA não envia arquivos para o seu servidor por conta própria. A função `uploader` envia um arquivo ao servidor e, quando a operação é bem-sucedida, devolve apenas uma URL `https:` pública ou autenticada. O contrato de API mais simples fica assim.
 
 ```text
 POST /api/uploads
@@ -58,7 +58,7 @@ O servidor não deve confiar apenas no nome original do arquivo, na extensão ou
 
 ## Conectar o uploader no navegador
 
-O exemplo abaixo é a conexão real esperada pelo NABI NOTE. Ele usa `XMLHttpRequest` porque o `fetch()` padrão do navegador não oferece progresso de upload. Devolva somente a `url` da resposta do servidor; imagens viram blocos de imagem, e outros arquivos viram links de anexo.
+O exemplo abaixo é a conexão real esperada pelo NABI NOTA. Ele usa `XMLHttpRequest` porque o `fetch()` padrão do navegador não oferece progresso de upload. Devolva somente a `url` da resposta do servidor; imagens viram blocos de imagem, e outros arquivos viram links de anexo.
 
 ```ts
 import {

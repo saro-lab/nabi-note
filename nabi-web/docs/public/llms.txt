@@ -33,7 +33,7 @@ Read the guide for your task.
 
 ## Package facts
 
-- Documented contract: 1.6.3 (2026-11-22). Package and CDN publication are separate.
-- Node.js 20 or newer for tooling and SSR.
+- Documented contract: 1.6.4 (2026-12-04). Package and CDN publication are separate.
+- The published package supports Node.js 20 or newer for SSR. Building and testing the editor from source requires Node.js `^22.22.2 || ^24.15.0 || >=26.0.0`.
 - Browser baseline: Chrome and Edge 120, Firefox 120, Safari 17.
 - Public subpaths: `.`, `./ssr`, `./viewer`, `./diff`, `./merge`, `./nabi.css`, `./icons/*`, `./package.json`.

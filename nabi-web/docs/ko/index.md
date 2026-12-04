@@ -1,6 +1,6 @@
 ---
 layout: home
-title: NABI NOTE
+title: 나비 노트
 description: 저장 가능한 문서 모델을 가진 WYSIWYG 에디터
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Vibe coding na AI
-description: Taimaka wa coding agents su karanta public API na yanzu da iyakokin takardu domin amfani da NABI NOTE daidai.
+description: Taimaka wa coding agents su karanta public API na yanzu da iyakokin takardu domin amfani da KUNDIN NABI daidai.
 ---
 
 # Vibe coding na AI
@@ -12,7 +12,7 @@ Ga AI da kayan aikin sarrafa kansa, ka fara da [`llms.txt`](/llms.txt), sannan k
 Cika framework da ayyukan da ake buƙata kawai a misalin da ke ƙasa.
 
 ```text
-Da fatan za a aiwatar da edita da NABI NOTE (nabi-note).
+Da fatan za a aiwatar da edita da KUNDIN NABI (nabi-note).
 Da farko karanta https://nabi.saro.me/llms.txt, sannan ka karanta takardun da ake bukata don wannan aiki kawai.
 
 Muhalli: Vue 3 + TypeScript
